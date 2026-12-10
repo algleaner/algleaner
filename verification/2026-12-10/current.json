@@ -1,0 +1,522 @@
+{
+  "schema_version": 1,
+  "checker": "lake",
+  "generated_at": "2026-12-10T17:58:42.167636+00:00",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "counts": {
+    "VERIFIED": 15,
+    "EXPECTED_INCOMPLETE": 8,
+    "FAILED": 0
+  },
+  "matches_expectations": true,
+  "all_verified": false,
+  "require_verified": false,
+  "ok": true,
+  "operational_errors": [],
+  "results": [
+    {
+      "file": "runs/02_LeadingOnes_Opus55/final.lean",
+      "library": "current",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 57.7,
+      "sha256": "96c333e53f03b7e462e461d6e116efe5b23aec7d3ec91cc247fae4477f6edb18",
+      "reasons": []
+    },
+    {
+      "file": "runs/03_LeadingOnes_e-1_lemma_Opus55/final.lean",
+      "library": "current",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 27.1,
+      "sha256": "36f8b490bc7da31ac1af7d4ddcae96c046f67c2e5d14a1ec0798819f11fd940a",
+      "reasons": []
+    },
+    {
+      "file": "runs/04_Jumpk_Opus55/final.lean",
+      "library": "current",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 25.2,
+      "sha256": "89b5a115197ff6b2b79375bc50b561d7fc6b6e5ef1350c6a8fead575ae4cfb37",
+      "reasons": []
+    },
+    {
+      "file": "runs/05_Jumpk_e-1_lemma_Opus55/generations/generation_1/final.lean",
+      "library": "current",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 42.3,
+      "sha256": "47b3e01853f20e837a5a145caa807d94611146cf90eb941d18a4b8cb9d5065fb",
+      "reasons": []
+    },
+    {
+      "file": "runs/05_Jumpk_e-1_lemma_Opus55/generations/generation_2/final.lean",
+      "library": "current",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm2_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 70.0,
+      "sha256": "57bf4eb9332bdbe3efbc46450ff2273fe051401e364d5d2159f1258f859c343b",
+      "reasons": []
+    },
+    {
+      "file": "runs/05_Jumpk_e-1_lemma_Opus55/final.lean",
+      "library": "current",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm3_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 106.1,
+      "sha256": "45f76696dae2b485200be251c31ba3e3fc887ff8553736c55a88399758ca3317",
+      "reasons": []
+    },
+    {
+      "file": "runs/07_WellCoveredVC_Fable51/final.lean",
+      "library": "current",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 125.0,
+      "sha256": "dfe31f8de3b6bee5bb57c3bc07c7548665ba8992208cacf394d622f0db42f607",
+      "reasons": []
+    },
+    {
+      "file": "runs/08_WellCoveredVC_anonymised_card_Fable51/final.lean",
+      "library": "current",
+      "status": "EXPECTED_INCOMPLETE",
+      "runtime_proof_expected": "absent",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "absent",
+          "presence": "absent",
+          "axioms": null
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 86.1,
+      "sha256": "338ed22049812b136b29bb6953371724007f13b8d7d8dcd91cf97dcf1e129423",
+      "reasons": []
+    },
+    {
+      "file": "runs/09_WellCoveredVC_anonymised_card_Opus55/final.lean",
+      "library": "current",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 63.4,
+      "sha256": "d82c7529a25fa6209183cdf63472a4c4d70b8aa08a24c636437e0cba25ff2833",
+      "reasons": []
+    },
+    {
+      "file": "runs/12_BandwidthVC_Fable51/final.lean",
+      "library": "current",
+      "status": "EXPECTED_INCOMPLETE",
+      "runtime_proof_expected": "absent",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "absent",
+          "presence": "absent",
+          "axioms": null
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 154.9,
+      "sha256": "1e115998e3936a0568c4b3f53172c025b7c74482c797b43dc164834f0583896b",
+      "reasons": []
+    },
+    {
+      "file": "runs/13_BandwidthVC_Fable51_second_session/final.lean",
+      "library": "current",
+      "status": "EXPECTED_INCOMPLETE",
+      "runtime_proof_expected": "absent",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "absent",
+          "presence": "absent",
+          "axioms": null
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 29.7,
+      "sha256": "b470c003a964c0deb6fcd920e4cc5fcaaeb6b8676a18b1e978a4836307dadbd6",
+      "reasons": []
+    },
+    {
+      "file": "runs/14_BandwidthVC_Opus55/final.lean",
+      "library": "current",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 40.2,
+      "sha256": "f2fc48929d5d9d4e85e8a3546603db311ec77187c7e8aea8a7fca185e57f918d",
+      "reasons": []
+    },
+    {
+      "file": "runs/15_SubmodularMin_integer_valued_Opus55/generations/generation_1/final.lean",
+      "library": "current",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 621.9,
+      "sha256": "d0f8ab0cc81e5e710c833fe2335f623aa96a6260e7c2dfbafa6563eedb68f6d0",
+      "reasons": []
+    },
+    {
+      "file": "runs/15_SubmodularMin_integer_valued_Opus55/generations/generation_2/final.lean",
+      "library": "current",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm2_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 834.7,
+      "sha256": "0260a61d7fcb1d0243df82d5a2d7e97be1a19fff055205d79ba131abd96e8b46",
+      "reasons": []
+    },
+    {
+      "file": "runs/15_SubmodularMin_integer_valued_Opus55/generations/generation_3/final.lean",
+      "library": "current",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm3_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 1349.2,
+      "sha256": "b8e1a6d2ede80723b62b0a3974fdfbac6c38e3fc9ec675fe366283406160dbb0",
+      "reasons": []
+    },
+    {
+      "file": "runs/15_SubmodularMin_integer_valued_Opus55/generations/generation_4/final.lean",
+      "library": "current",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm4_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 1333.1,
+      "sha256": "fa034d055a56537988fe54c6f99a5bd5886d921179e55127698b4c5d486387ae",
+      "reasons": []
+    },
+    {
+      "file": "runs/15_SubmodularMin_integer_valued_Opus55/final.lean",
+      "library": "current",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm5_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 1282.0,
+      "sha256": "b9e106b072238bd4bb194f7f368cd3337a3490b63c4e530752970fee0602c7d9",
+      "reasons": []
+    },
+    {
+      "file": "runs/16_CycleUncover_Fable51_zeroshot/final.lean",
+      "library": "current",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "runtimeBound1_beats_random_search",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 17.3,
+      "sha256": "7681fcf11285d4ef523f38648820fc6fc1c8e1f2c6617d608286a9c72640411e",
+      "reasons": []
+    },
+    {
+      "file": "runs/17_CycleUncover_Sonnet/final.lean",
+      "library": "current",
+      "status": "EXPECTED_INCOMPLETE",
+      "runtime_proof_expected": "absent",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "absent",
+          "presence": "absent",
+          "axioms": null
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 46.2,
+      "sha256": "7881d6faaabeaeb40e48a3b76dbd626f02969b4623c98315bc1b802feb6600cc",
+      "reasons": []
+    },
+    {
+      "file": "runs/18_BandwidthVC_Fable51_zeroshot/final.lean",
+      "library": "current",
+      "status": "EXPECTED_INCOMPLETE",
+      "runtime_proof_expected": "admitted",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "admitted",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound",
+            "sorryAx"
+          ]
+        },
+        {
+          "theorem": "runtimeBound1_beats_random_search",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 1,
+      "time_s": 11.8,
+      "sha256": "12a4a3ae9f1a754387b519fb304f75ec9fd25785676ca76f25050fb69ff89764",
+      "reasons": []
+    },
+    {
+      "file": "runs/19_OneMax_GoedelProverV2_Gemma4_run1/final.lean",
+      "library": "current",
+      "status": "EXPECTED_INCOMPLETE",
+      "runtime_proof_expected": "absent",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "absent",
+          "presence": "absent",
+          "axioms": null
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 21.5,
+      "sha256": "3b593f19c633e9faf56a18e7013bb0c3fd0e59498c66120cda0c8d46488a2fb8",
+      "reasons": []
+    },
+    {
+      "file": "runs/20_OneMax_GoedelProverV2_Gemma4_run2/final.lean",
+      "library": "current",
+      "status": "EXPECTED_INCOMPLETE",
+      "runtime_proof_expected": "absent",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "absent",
+          "presence": "absent",
+          "axioms": null
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 39.6,
+      "sha256": "fa5408a834be7823e9553a1fcdb3a97d9edc9c38aeb3e002a0fc36d2a7e87a07",
+      "reasons": []
+    },
+    {
+      "file": "runs/21_OneMax_GoedelProverV2_Gemma4_run3/final.lean",
+      "library": "current",
+      "status": "EXPECTED_INCOMPLETE",
+      "runtime_proof_expected": "absent",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "absent",
+          "presence": "absent",
+          "axioms": null
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 13.8,
+      "sha256": "cd38c7a0e985999bacd24efa6fb83f7a94a3099a31ea2218c9faaa0d888c1428",
+      "reasons": []
+    }
+  ],
+  "selected_artifacts": 23
+}

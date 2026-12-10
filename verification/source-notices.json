@@ -1,0 +1,910 @@
+{
+  "schema_version": 1,
+  "date": "2026-12-10",
+  "purpose": "Release licence headers; removing each recorded prefix reproduces the pre-header bytes.",
+  "files": {
+    "lean/Leanec4.lean": {
+      "before_sha256": "9ed5e581dd8e498654e70bd8218cc555aab0b0a8e0f8f5b2debabcc67946b12d",
+      "after_sha256": "35a4687e3ca6ed709698069bd5c42f6c389fa599915b43bcc054a6112e2e2695",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/Leanec4/CombinatorialDrift.lean": {
+      "before_sha256": "dc7d66ac94b880ab7785ba54bb78dc7da701f7047ee01b55efd5bacb00af6d65",
+      "after_sha256": "e4fdd2de2142d77d8d5f3c96eb7dc0b422a3d88734a5d2799ed5fb55a46e46a5",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/Leanec4/CombinatorialOptimisation.lean": {
+      "before_sha256": "3b72c7e49371f023eb187b572b43f0f439c4be8337b46e512431d6b73109245a",
+      "after_sha256": "520eb8f923bca04e5ed90e56ec5f966a8dafce0a8486f364e8c5a7c071faf68e",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/Leanec4/CombinatorialRuntime.lean": {
+      "before_sha256": "8c8b92898aa80118acf901ff8ba10e34ad4a6e71f5c423d9d79d1d47468f6928",
+      "after_sha256": "9464fcf26a6d3c3c51939f76cef7774a3f74fc3702b02f514cc4207c838320df",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/Leanec4/Common.lean": {
+      "before_sha256": "b4a600d757f978bc621370a11385748a64477d7dcff9ef51fb643fbb3aee57f4",
+      "after_sha256": "5bdd59d1c79013f5f15247bf48dd764bf7a35d0792e034a0f396855751177d35",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/Leanec4/DriftAnalysis.lean": {
+      "before_sha256": "10931de0a3924b249666f7dc63cd216b16cae7df838c0eab7897e290ea6f2d51",
+      "after_sha256": "a17af9b2f63094efe568cf721bff1a58151ff9f848fde38ee48643439b2e35e2",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/Leanec4/ListDecls.lean": {
+      "before_sha256": "190926bab1224d115d3dbed306557c96d24473979c66e0d13acc360c3f639a77",
+      "after_sha256": "0ba12ec93b99a0d345103b91840bcc9ac50860c7c51685d41b6e3e03499f37e5",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/Leanec4/LogBounds.lean": {
+      "before_sha256": "2a99ee5c1946b01f3dcc76ae283332e031eac2e6eafd62102b9338d59f607dd2",
+      "after_sha256": "4a8be77aab182ba0dbf24d265a512c9dc3f6f6e59a0b2db6f226aed89d299116",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/Leanec4/MeasurableTuple.lean": {
+      "before_sha256": "d3dd43f4331801b2d6ccd08f4bd500912298f9fd2ac6eaf8f1d4ed5c9170c673",
+      "after_sha256": "75854f8623c887c4dc69c2447f771b2af56248f99e04bfe23c60d08c2477fbd5",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/Leanec4/Mutation.lean": {
+      "before_sha256": "ae15dfcdd6fbf4fdf62c09e7a6b5bc092de85d09a6f49ad2ef3db8d29029fdd3",
+      "after_sha256": "3e97a9fca1c7db5e65c27e8eea0acc613451be476b03ff374a5752841cd09de7",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/Leanec4/OnePlusOne.lean": {
+      "before_sha256": "64394d86d5b745abb8804071d5c8326e8f57a62d5d01a00590c676b00a81dcca",
+      "after_sha256": "31403aeab9a8724a81325a636ccb5d6f51f9668c7025ec3b53a3dd2be7bf2e78",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/Leanec4/PmfUtil.lean": {
+      "before_sha256": "72ff8258d44b0a19e206e2d2d93683935fa82c7a0b68eef871abcbc86a1eb751",
+      "after_sha256": "72686fb6f7534f17cddd439741e05a19e2bd1d5b9c72f5c77737b0b299f312af",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/Leanec4/RandomSearch.lean": {
+      "before_sha256": "1d55c94015b2b6fae71eff839f464205b264094fec844f811796ac45bfab4d48",
+      "after_sha256": "82ff069ce876a7435f9bb9009e9c4a8fbad1cadde58b7e5992398f269b0f656e",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/lakefile.lean": {
+      "before_sha256": "e020f42ac4a81d7b9e6668f2cbb4e872508d24e7580e1fc4cfef21b636d0671b",
+      "after_sha256": "b122d7cf202b39857871c65770f0a42391c186e82cc8a3e7bf7555a5fc626b39",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/library_versions/current/Leanec4/CombinatorialRuntime.lean": {
+      "before_sha256": "8c8b92898aa80118acf901ff8ba10e34ad4a6e71f5c423d9d79d1d47468f6928",
+      "after_sha256": "9464fcf26a6d3c3c51939f76cef7774a3f74fc3702b02f514cc4207c838320df",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/library_versions/current/Leanec4/RandomSearch.lean": {
+      "before_sha256": "1d55c94015b2b6fae71eff839f464205b264094fec844f811796ac45bfab4d48",
+      "after_sha256": "82ff069ce876a7435f9bb9009e9c4a8fbad1cadde58b7e5992398f269b0f656e",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/library_versions/legacy/Leanec4/CombinatorialRuntime.lean": {
+      "before_sha256": "b6fc7a925e21f02b33672846673c4d55dd91fb6ddcbe5ab90c4fc243ee21bfd7",
+      "after_sha256": "3a3f4394b892a361e6a7af45d595dcdf8ef1031a177237cd14983978bab187b9",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/library_versions/legacy/Leanec4/RandomSearch.lean": {
+      "before_sha256": "e99d045dffeb594d87cd04297cd500f6d3323f7d4f61687b91200ddbed2201d1",
+      "after_sha256": "dba48402dc535a24a8f6b0f4f3eb5bf6af9cdf1c91103eb809444f5ee11ceacc",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/cards/bandwidth_vertex_cover.lean": {
+      "before_sha256": "c58df4d643a12c6f01e246eadc2fc8668811eddfc3fec4b5a0a38b713b2dbba3",
+      "after_sha256": "0e8adb7be34eeb87c21635afccb4910eae3687951a5b7292b0a287421be2d221",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/cards/bandwidth_vertex_cover_flat_fitness.lean": {
+      "before_sha256": "bd1303149fafd9dcede50ca34395791f69a9bc6c9e9a166e9bb154a5f32ff7cc",
+      "after_sha256": "5dc0ac6362d705fafdf6161a56904141b9f019c6eabeca54b02781aab2856b46",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/cards/fibre_network.lean": {
+      "before_sha256": "4ea76938cccd595a2babfd3eaf49392ea82dfcd779bcb3bf70de9daa6feabca3",
+      "after_sha256": "eb3b8f790b6b45998841f9bb3c412d79fe3cc1f6143e016e8eeae8853544a1c5",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/cards/jump_k.lean": {
+      "before_sha256": "30001965f34913676fde17fb4309494063e8e33271ac2571bacfe2f6c9165e6b",
+      "after_sha256": "a6eadadbcc8f5b34136edc6d952dcdca584714bee9f406dae8842569a4b88a43",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/cards/jump_k_exp.lean": {
+      "before_sha256": "0016c3053a31d4e50603340ad81b7732d01fd4c5d247cfa020a9e45880ba406a",
+      "after_sha256": "1d9fd757a3029169f76164f32d0ce633ca4fc39ccf04967f3018a9bae0895c7f",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/cards/laminate.lean": {
+      "before_sha256": "a0bcfb10dea7bd04996aaa174ee0aef13cab6f30b68cd0fa30f217e11df32be6",
+      "after_sha256": "51a94d127f6dce03bf3599c6c69de7645ab1ad753106a496e226956fcaf069ae",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/cards/leadingones.lean": {
+      "before_sha256": "6d4cbeb3d5e33a5bab5ba6db7126bcbaa485878ffebfff78287fe05bc727075e",
+      "after_sha256": "d86d684af707da2f598760a818d94f83656a6fed2f54d1cd91d73eb40f138130",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/cards/lo.lean": {
+      "before_sha256": "f5beeca445973b13258e8b34409a4839b78ce4a943eaf0306274988ae52df74f",
+      "after_sha256": "de40f5fcc87c8cb445933fffcee5bbcf7b31115621b8a1c92c95c1511ca8e8c8",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/cards/maxsat.lean": {
+      "before_sha256": "038e761c928e81dd08d107a6b13ed514648f325483b39fa975168f5933a1b60b",
+      "after_sha256": "aad8d49efb61c8e3569cee9df5b993033ce2a9c8eceeb402653bad5de4232030",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/cards/onemax.lean": {
+      "before_sha256": "28ac740c4188a0880fab3a4556d606ce5a2d73988905ae66f4258a3dbf4ec2ab",
+      "after_sha256": "29a0f47ee3f569d3ea6e5c36cca71bdb3dd1c1a9118bda3e26346299a0a43153",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/cards/submodular_minimisation.lean": {
+      "before_sha256": "4b4829d0ebef86c68986a5fcbd770dabac3d61bac4f7b1382985f328f1526343",
+      "after_sha256": "f8601ede9f5d7a33be0c99c74d630d2abd00bfd90f1624622afa523f5fab4e41",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/cards/submodular_minimisation_integer_valued.lean": {
+      "before_sha256": "3f66973fa70afef4fd98ed6a4b802ce36e53c8adcf25614a500387e4e1ff4fb4",
+      "after_sha256": "9d3b336a8999128661124e10f616a5319c2052fcff11cabe01342dfca265b682",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/cards/submodular_minimisation_integer_valued_additional_advice.lean": {
+      "before_sha256": "3f66973fa70afef4fd98ed6a4b802ce36e53c8adcf25614a500387e4e1ff4fb4",
+      "after_sha256": "9d3b336a8999128661124e10f616a5319c2052fcff11cabe01342dfca265b682",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/cards/vertex_cover.lean": {
+      "before_sha256": "5ce636a8c24b645ae5f00be443a34bfb9d32cc80edb9e8de178782906c5d167b",
+      "after_sha256": "2fe43089bc6626a9d70ac4f1d9b2ff149ec83f97ff99e7be68f3e4f754aadbdf",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/cards/wcvc.lean": {
+      "before_sha256": "6e2efec69cd08c568b6dbfe3a37df301de2e4621dfcb1bdbe30c3d9fafa8c189",
+      "after_sha256": "5d53c4bbef11fefe0634e9272a5784a15a26bdbfadc6a0c6aef5e285cb91a8be",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/cards/well_covered_vertex_cover.lean": {
+      "before_sha256": "81d9d01c6f20312846c5fcedc64d9d4dc40c912bf6ca856d33439f3202a4474d",
+      "after_sha256": "2273166b15e54f2b2d29a43056381063a9f68a900b85b60fb5ef0ca7a8120117",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/pipeline_claude_opus_48_split_v8.lean": {
+      "before_sha256": "c8b979fc374dbf87e1253c4ae65161d13e3b18c6cee3cf0386ce60a840e29dd9",
+      "after_sha256": "7d4c31302e8c2d0a3e48a710561c61072283b5456169c3fb8b2b39818345db2a",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/pipeline_claude_opus_48_split_v9.lean": {
+      "before_sha256": "ac1ca6a76bd2165128db442aac1acd92f9d01de723324a24127e1faa14154495",
+      "after_sha256": "f00ef14d1144f49212ab80dd88e9328f95a5e8da56f6550e2c2ebe7461b0a453",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/pipeline_optimisation.lean": {
+      "before_sha256": "23a09fe2675045f9459e5c4c75d7aff3bf0c700a235d793381984c9ea8951c49",
+      "after_sha256": "2381eb4322783c7f359fe261995a4cce023553681753bf1651ee41c173c7a0f8",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/pipeline_optimisation_v2.lean": {
+      "before_sha256": "45128a222aa9785b28d0d508d9b67f2c2770ae24c937c1c0ded347bedc60a463",
+      "after_sha256": "108563965cc30d40e3674923b3ad1e89daf226bc80d666bda0c4ae5082b83e68",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/pipeline_optimisation_zeroshot.lean": {
+      "before_sha256": "3d73d8488761984d057535858c903c3ea1bc557b617ebb98b3a931251d97b221",
+      "after_sha256": "b2ec2a2d0631236e7b7a3157028286cbf61667e6d62f53c7da2aed2df274c51d",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "lean/problems/pipeline_problem_card.lean": {
+      "before_sha256": "54cda36db6f84a912225e277561b3b3d32f652f28dac22e0757d0c463677fc2a",
+      "after_sha256": "66993e84b86d59fb67abdf8cce61eb00ac61a5858fcf969f5dd626198966c65c",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 3
+    },
+    "runs/01_OneMax_Opus5/final.lean": {
+      "before_sha256": "c2bf13fa721181a53fd590ccf1a00abfcff1d9ed3603e05b7449e6fdd2fc395d",
+      "after_sha256": "9788d25c350b11ec86816f80e2e820f89f2a91d8b9c7eb4792a0d3a841bd3df0",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/02_LeadingOnes_Opus55/accepted_declarations.lean": {
+      "before_sha256": "b42c47f829a821d8f4d30533b55b105cc5261ba33ba7c4b65ab2f39ae8b0aefe",
+      "after_sha256": "2390b9444b1a054ea5f40535e02aa725a8d6e3cba529974df17c471bc82c2718",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/02_LeadingOnes_Opus55/final.lean": {
+      "before_sha256": "efea378099837c0321e5937bcd21bc8d9a17418083a4b90a0ca32f284b9b4911",
+      "after_sha256": "96c333e53f03b7e462e461d6e116efe5b23aec7d3ec91cc247fae4477f6edb18",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/02_LeadingOnes_Opus55/pipeline_as_used.lean": {
+      "before_sha256": "b3d2ff4a9f4797361fabc2a3346bafb7f6acb43f65df772e0abe279373a7e340",
+      "after_sha256": "6768acc8ff13ecb7297cddbb8d51c4e7fc34cc54a72919795b4953a2058c3c5a",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/02_LeadingOnes_Opus55/problem_card_as_used.lean": {
+      "before_sha256": "70d35a845d4bdc85f6813787112cee6627e04268eecdbc59fa560d35b8b36c6a",
+      "after_sha256": "370bf75d78120a5dce1815ecc9aad2f1b0862d3a8c65b12481d9c1128e6f65f8",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/03_LeadingOnes_e-1_lemma_Opus55/accepted_declarations.lean": {
+      "before_sha256": "8252cd77c28a563ff16f4cde34d24259962d5e5ba1122e2c8f05035ca2219b75",
+      "after_sha256": "9ca884d1c89af92869e9c1c13485bbb69b3d171a53e2205a5446868667ac3034",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/03_LeadingOnes_e-1_lemma_Opus55/final.lean": {
+      "before_sha256": "a4d7962901258a3079d9bc3b7d3e40afb90d6f91eae1919678ff0b01552820b8",
+      "after_sha256": "36f8b490bc7da31ac1af7d4ddcae96c046f67c2e5d14a1ec0798819f11fd940a",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/03_LeadingOnes_e-1_lemma_Opus55/pipeline_as_used.lean": {
+      "before_sha256": "b3d2ff4a9f4797361fabc2a3346bafb7f6acb43f65df772e0abe279373a7e340",
+      "after_sha256": "6768acc8ff13ecb7297cddbb8d51c4e7fc34cc54a72919795b4953a2058c3c5a",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/03_LeadingOnes_e-1_lemma_Opus55/problem_card_as_used.lean": {
+      "before_sha256": "7142ce37beea5fd2a9d37a26e72257ffa67a0a9435c1a07e555780473d5d4c81",
+      "after_sha256": "90754c069f449991f2945ef34bbbef813aa575a3180d4b4072fe11d6a7a21f20",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/04_Jumpk_Opus55/accepted_declarations.lean": {
+      "before_sha256": "21ad803558bb52e71f430722d8381eff7486177de2fc9186a840094d2e518f6a",
+      "after_sha256": "2853e7ed5dac0b9a618f9aa4b5adff61ea05cfc09c993f031e82f7937fe434ce",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/04_Jumpk_Opus55/final.lean": {
+      "before_sha256": "341501e46d19b93a4f749a8b9a6aabab40897f7b008708d936c23998a9a340d0",
+      "after_sha256": "89b5a115197ff6b2b79375bc50b561d7fc6b6e5ef1350c6a8fead575ae4cfb37",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/04_Jumpk_Opus55/pipeline_as_used.lean": {
+      "before_sha256": "b3d2ff4a9f4797361fabc2a3346bafb7f6acb43f65df772e0abe279373a7e340",
+      "after_sha256": "6768acc8ff13ecb7297cddbb8d51c4e7fc34cc54a72919795b4953a2058c3c5a",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/04_Jumpk_Opus55/problem_card_as_used.lean": {
+      "before_sha256": "15d26ac49cf0e36573462b797dbd684bc47f45b78ade9312b77e38a88df83c73",
+      "after_sha256": "931e72a56f9d2a3033e66d135306ab9602e1fa9c1dd60bc768430f4c1747b5ac",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/05_Jumpk_e-1_lemma_Opus55/accepted_declarations.lean": {
+      "before_sha256": "61f0d991245fc09c31941643848acade7c4f08dda1ece6c136f13ee2e9559bc4",
+      "after_sha256": "16079db0b4f9a89c14e1ef4b815997ccfd6b320818024f22a3dde56a660abfed",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/05_Jumpk_e-1_lemma_Opus55/final.lean": {
+      "before_sha256": "5ed9050d4b340354d4a254233c950c0714faeff63863b7d5121874c368aaa54a",
+      "after_sha256": "45f76696dae2b485200be251c31ba3e3fc887ff8553736c55a88399758ca3317",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/05_Jumpk_e-1_lemma_Opus55/generations/generation_1/accepted_declarations.lean": {
+      "before_sha256": "0c6b05bd7f0eca946ac6afe93e4c8bd5e761b94c963dc1a09c106db877533caf",
+      "after_sha256": "46bb557d750c1d68b1cae2b98a0f4e565fb3d5ac7c412655f9a5882aa06fa56d",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/05_Jumpk_e-1_lemma_Opus55/generations/generation_1/final.lean": {
+      "before_sha256": "cb9ec09dcf2e315bd8cd70b2dcc4a723ac2c14eee2a172b8e3b6498096bea7fb",
+      "after_sha256": "47b3e01853f20e837a5a145caa807d94611146cf90eb941d18a4b8cb9d5065fb",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/05_Jumpk_e-1_lemma_Opus55/generations/generation_1/handoff.lean": {
+      "before_sha256": "4d291be4759dc4a76a638c84504f6aba62ef698e838b2b91e38ece7e39bc8c97",
+      "after_sha256": "509ace4c6f2ac4d4008a810707c9fa7860fb303f936e21c0cc7edc136c50b116",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/05_Jumpk_e-1_lemma_Opus55/generations/generation_2/accepted_declarations.lean": {
+      "before_sha256": "4873f5aed9184d705975576f2ddbeaeb5554d4a4b31602d722f87494039fc198",
+      "after_sha256": "b7fe188af197b1c410583a780ce4f135a83902ff326326d0f1032fbb5cbd8021",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/05_Jumpk_e-1_lemma_Opus55/generations/generation_2/final.lean": {
+      "before_sha256": "c088d6708b2fae651a988a157b4cb49a9e9094845f6e29f6ce87cf14c935298c",
+      "after_sha256": "57bf4eb9332bdbe3efbc46450ff2273fe051401e364d5d2159f1258f859c343b",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/05_Jumpk_e-1_lemma_Opus55/generations/generation_2/handoff.lean": {
+      "before_sha256": "de54cb76e6f176f96cfde76e479335b3b570e8085cb59e3a6081e62f09d83972",
+      "after_sha256": "1715cb544e138ae6224995aa99790e6ce9a15a6f7cf4b6f6f8e90fc98acd4b37",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/05_Jumpk_e-1_lemma_Opus55/generations/generation_3/handoff.lean": {
+      "before_sha256": "336f61032630b9e2dac477d8f7ddd5479312eca96391edefebc450d898a45b2a",
+      "after_sha256": "112babfa2b6cfbf8aa9551dd8e6233b7e61b2ba3bc9019b5f05d5facb5c28e53",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/05_Jumpk_e-1_lemma_Opus55/pipeline_as_used.lean": {
+      "before_sha256": "044722d2f2a77a74b93167a80fc6b967adcd20667ede8c5719ba9ab9e236d983",
+      "after_sha256": "9bdb783a12dcf991af599bbc4b3383299dfc0f09d7b4b0ba476625a1d538bfbc",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/05_Jumpk_e-1_lemma_Opus55/problem_card_as_used.lean": {
+      "before_sha256": "3cc0cbc4600dbb70cfec89e763fcc800954ede9e410419081a356d2e41352eee",
+      "after_sha256": "338c03ad399853d5eff60e5b13c3583c186fb0e52f6e50f5262ebf46e4c529fb",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/06_CycleUncover_Fable51/final.lean": {
+      "before_sha256": "7988c206288fc86531a8860d55ba413a2f96290cbf86952fac5e0e0a2f23aeb7",
+      "after_sha256": "0e80122df445688404827967947d72f8921f4c45e805ea8b246f46d33f89edbe",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/07_WellCoveredVC_Fable51/final.lean": {
+      "before_sha256": "b186d6a00b0b7a5ded1f0ee594d7682c1f6e1b0436d22a733427dc9343471683",
+      "after_sha256": "dfe31f8de3b6bee5bb57c3bc07c7548665ba8992208cacf394d622f0db42f607",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/07_WellCoveredVC_Fable51/pipeline_as_used.lean": {
+      "before_sha256": "b3d2ff4a9f4797361fabc2a3346bafb7f6acb43f65df772e0abe279373a7e340",
+      "after_sha256": "6768acc8ff13ecb7297cddbb8d51c4e7fc34cc54a72919795b4953a2058c3c5a",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/07_WellCoveredVC_Fable51/problem_card_as_used.lean": {
+      "before_sha256": "6342f1463f42d2987c9b81537113c6f86ffdecd31149a8d1daf6726ec79a19a5",
+      "after_sha256": "02e23f1d82a869379e378c4d34690c9f0a09a17661c0ca628aab4fad69d0f43c",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/08_WellCoveredVC_anonymised_card_Fable51/accepted_declarations.lean": {
+      "before_sha256": "7cbcf8fce90fb3faeb9c0a173bd73ec22676570b65a687f2ee77df77a9cb8bd1",
+      "after_sha256": "8c023c6e01428f117b2f93f8545c58c473864a576d44add7bf9cc90d4fc86b63",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/08_WellCoveredVC_anonymised_card_Fable51/final.lean": {
+      "before_sha256": "d5ede0f658fb7c9dc451f106c5e4fe1873eccc5b67468da2836852097f51742e",
+      "after_sha256": "338ed22049812b136b29bb6953371724007f13b8d7d8dcd91cf97dcf1e129423",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/08_WellCoveredVC_anonymised_card_Fable51/pipeline_as_used.lean": {
+      "before_sha256": "b3d2ff4a9f4797361fabc2a3346bafb7f6acb43f65df772e0abe279373a7e340",
+      "after_sha256": "6768acc8ff13ecb7297cddbb8d51c4e7fc34cc54a72919795b4953a2058c3c5a",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/08_WellCoveredVC_anonymised_card_Fable51/problem_card_as_used.lean": {
+      "before_sha256": "eda0467bf2f7e2d424a07225b693663b3b86aebafd5fa3d1e92ab269685aa540",
+      "after_sha256": "b248cd7ea9b659cb39bd7b3d0d9ae4ab6dbe15e61d602bc3c2d5857eca98c399",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/09_WellCoveredVC_anonymised_card_Opus55/accepted_declarations.lean": {
+      "before_sha256": "82527f4ef6a177e7ab397bb3f21de9a0721a1fc0c53926aa998466a2438f70a0",
+      "after_sha256": "2113bf2e532ec36ca4073e6c5af430b786a6e685858e5034efdcd17253e6ac25",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/09_WellCoveredVC_anonymised_card_Opus55/final.lean": {
+      "before_sha256": "78f889f35a0598d4753775c461be3842697a99a83b8bae13b0f28af714819657",
+      "after_sha256": "d82c7529a25fa6209183cdf63472a4c4d70b8aa08a24c636437e0cba25ff2833",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/09_WellCoveredVC_anonymised_card_Opus55/pipeline_as_used.lean": {
+      "before_sha256": "b3d2ff4a9f4797361fabc2a3346bafb7f6acb43f65df772e0abe279373a7e340",
+      "after_sha256": "6768acc8ff13ecb7297cddbb8d51c4e7fc34cc54a72919795b4953a2058c3c5a",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/09_WellCoveredVC_anonymised_card_Opus55/problem_card_as_used.lean": {
+      "before_sha256": "eda0467bf2f7e2d424a07225b693663b3b86aebafd5fa3d1e92ab269685aa540",
+      "after_sha256": "b248cd7ea9b659cb39bd7b3d0d9ae4ab6dbe15e61d602bc3c2d5857eca98c399",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/10_VertexCover_flat_fitness_Fable51/final.lean": {
+      "before_sha256": "6e24d2f6cf90f5deb31bcc67f85b9a1c52198b643e12a682de87745280d59fb3",
+      "after_sha256": "c2773529a52327712e154ffcf3cd48349382ba2f7f69394af0b92b0eda5bc305",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/10_VertexCover_flat_fitness_Fable51/problem_card_as_used.lean": {
+      "before_sha256": "8b432aaa60cb21a2a3ecdce760fdca25d7fad9a639c42262fd92cc6fef789fea",
+      "after_sha256": "eb6b9253da73283e9b909a104301bfccd55ce1c2267424d2c920bd218ff47dd7",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/11_BandwidthVC_flat_fitness_Fable51/discovery/inputs/pipeline_as_used.lean": {
+      "before_sha256": "67b762e9ee8b6a64c9404861d3704b9ece2fb405809290f597c8b4196b253c53",
+      "after_sha256": "98dd1a0ba3678e7c26744fe703bf3eb76da68e3cd99f7862b591812b2c082299",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/11_BandwidthVC_flat_fitness_Fable51/discovery/inputs/problem_card_as_used.lean": {
+      "before_sha256": "3316840ca26d3af32286d23b76b0019632545fd032789612be4569d9a1594834",
+      "after_sha256": "3ed9b016c858b7b2c341f33e61aee06f34903525b0fce3635bc67638ba73ff8c",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/11_BandwidthVC_flat_fitness_Fable51/discovery/snapshots/original_consolidated.lean": {
+      "before_sha256": "7ff25355055c6c8f6d9fc5639b55806b06119edddb752f1bfd1c60396fc6d173",
+      "after_sha256": "3715873415672cf93db019011b18ad8cf8ed0e21512b92d774e188be3ea669ff",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/11_BandwidthVC_flat_fitness_Fable51/discovery/snapshots/r002-checked.lean": {
+      "before_sha256": "31a96e27a29c35baed06f3ba564e0d8964e33b6e3de16885a0739e37e3ae5202",
+      "after_sha256": "1ac8a0d16c14df6d928f0ee1f870a50bebc9048e691467ceede716b866c792b8",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/11_BandwidthVC_flat_fitness_Fable51/discovery/snapshots/r008-checked.lean": {
+      "before_sha256": "1ac34a73580188b8d53f92a084cfc949eb4e9ffd056057a9821b1e26af05b028",
+      "after_sha256": "a7a1350c9216f00bbe71c6492ba1d56267fba9f00885acbe47bb32cdf3a47a57",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/11_BandwidthVC_flat_fitness_Fable51/discovery/snapshots/r036-checked.lean": {
+      "before_sha256": "14c18c0c39f39f25ed6df7d4ebc5350e855f817ef761d0c813113cef7d3a771e",
+      "after_sha256": "131881209b11fb535c2a0cbe8dd9103d1289e881bbb62d96a4c8792b6f74545e",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/11_BandwidthVC_flat_fitness_Fable51/discovery/snapshots/r042-checked.lean": {
+      "before_sha256": "96de8ae3307374f771fadbc58be9a85cf1c38b5889d0d66a09a4ab6f26d66db4",
+      "after_sha256": "e82390fbb0312a65387d1545aa56da3acc11797656912cff2e25b361e1855738",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/11_BandwidthVC_flat_fitness_Fable51/discovery/snapshots/r071-checked.lean": {
+      "before_sha256": "e3f12c9f33fc4f37f36eeb616763d2804ca3feb3f74fbbdae7e55e368d781a0c",
+      "after_sha256": "7679ddaa7d16355b23ff02a34d17da9fb8d2d56a88449017bc666d05d8be17c1",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/11_BandwidthVC_flat_fitness_Fable51/final.lean": {
+      "before_sha256": "b6161b0dab909aa8ce7076800367f20ac8c9f62345bc14f3ba7e8c8270885563",
+      "after_sha256": "8190fee248ade7ce662ce42417266536fc4615c5c5b1837d56d9f31723341d00",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/11_BandwidthVC_flat_fitness_Fable51/problem_card_as_used.lean": {
+      "before_sha256": "3316840ca26d3af32286d23b76b0019632545fd032789612be4569d9a1594834",
+      "after_sha256": "3ed9b016c858b7b2c341f33e61aee06f34903525b0fce3635bc67638ba73ff8c",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/12_BandwidthVC_Fable51/accepted_declarations.lean": {
+      "before_sha256": "76f2d522d306d96f854e3b60b248a9ee8b59f7459c0f519114b3f8020e229530",
+      "after_sha256": "3bc129a98468663e02bae2026410ca16eac480ca2cbf215ba09def64eb644ba3",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/12_BandwidthVC_Fable51/final.lean": {
+      "before_sha256": "b585ed3c531767415ba343ac529ed22ab922fc728d670ed9ec5cfa733951a917",
+      "after_sha256": "1e115998e3936a0568c4b3f53172c025b7c74482c797b43dc164834f0583896b",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/12_BandwidthVC_Fable51/pipeline_as_used.lean": {
+      "before_sha256": "0695ff31e38d56839165045d9b610d49d04799961ef10cab52001be2c1f2569b",
+      "after_sha256": "5ba9d335484891921241c59455a9f493481a91b32dcf8ebfed92c04860d029e4",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/12_BandwidthVC_Fable51/problem_card_as_used.lean": {
+      "before_sha256": "136fa6c5f860d5b01fb20f46e3fdc86440ec4ca025d4e4e59e099f39af0b34f9",
+      "after_sha256": "4372c1cc454fa6cc2339fb102c9fef9c6147f7d62ac76821c71d2f71673d5238",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/13_BandwidthVC_Fable51_second_session/accepted_declarations.lean": {
+      "before_sha256": "44a8ec733baef82454e724951bbace3bd4049983bb595b272217071070614f2f",
+      "after_sha256": "bff11adb645fc95afb8e32f0d78ce821ffb7912a654104d07b38b8cd2bf5f670",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/13_BandwidthVC_Fable51_second_session/final.lean": {
+      "before_sha256": "9d787c3d40ff4532c410471553c595a821d807560c6c15b431f2546905a2a424",
+      "after_sha256": "b470c003a964c0deb6fcd920e4cc5fcaaeb6b8676a18b1e978a4836307dadbd6",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/13_BandwidthVC_Fable51_second_session/pipeline_as_used.lean": {
+      "before_sha256": "b3d2ff4a9f4797361fabc2a3346bafb7f6acb43f65df772e0abe279373a7e340",
+      "after_sha256": "6768acc8ff13ecb7297cddbb8d51c4e7fc34cc54a72919795b4953a2058c3c5a",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/13_BandwidthVC_Fable51_second_session/problem_card_as_used.lean": {
+      "before_sha256": "136fa6c5f860d5b01fb20f46e3fdc86440ec4ca025d4e4e59e099f39af0b34f9",
+      "after_sha256": "4372c1cc454fa6cc2339fb102c9fef9c6147f7d62ac76821c71d2f71673d5238",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/14_BandwidthVC_Opus55/accepted_declarations.lean": {
+      "before_sha256": "9fc4e9360bea5b68c663b4620f3578de5e8c200bc8cd396f619d4f6ae4b34a4b",
+      "after_sha256": "1a363bffec080642df090e8225cc40781c208503c5fcc8a7ef991ac7f73d10ae",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/14_BandwidthVC_Opus55/final.lean": {
+      "before_sha256": "42ca4b9992ecb19913163c3a5f904bdce8f242704b4cbb384921bfb3eeefbf1e",
+      "after_sha256": "f2fc48929d5d9d4e85e8a3546603db311ec77187c7e8aea8a7fca185e57f918d",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/14_BandwidthVC_Opus55/pipeline_as_used.lean": {
+      "before_sha256": "b3d2ff4a9f4797361fabc2a3346bafb7f6acb43f65df772e0abe279373a7e340",
+      "after_sha256": "6768acc8ff13ecb7297cddbb8d51c4e7fc34cc54a72919795b4953a2058c3c5a",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/14_BandwidthVC_Opus55/problem_card_as_used.lean": {
+      "before_sha256": "136fa6c5f860d5b01fb20f46e3fdc86440ec4ca025d4e4e59e099f39af0b34f9",
+      "after_sha256": "4372c1cc454fa6cc2339fb102c9fef9c6147f7d62ac76821c71d2f71673d5238",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/15_SubmodularMin_integer_valued_Opus55/accepted_declarations.lean": {
+      "before_sha256": "6b5049ca4eb9eff232432e8c083a951eb504a24a7f5dd162e27a1b848be0bf58",
+      "after_sha256": "db2e1de760a89ab16912d93964858433dc598aa114c05c6fe658540f2149707b",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/15_SubmodularMin_integer_valued_Opus55/final.lean": {
+      "before_sha256": "fdb0bfbc85a6e3819486a5a55554e4b2ce98e592a1df58c31b149a5f053d9a02",
+      "after_sha256": "b9e106b072238bd4bb194f7f368cd3337a3490b63c4e530752970fee0602c7d9",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/15_SubmodularMin_integer_valued_Opus55/generations/generation_1/accepted_declarations.lean": {
+      "before_sha256": "43889954ce12d8b3ad3345e0ef0bc76c5029efea9adc709b253f631ca3865f76",
+      "after_sha256": "c74250f816d91e4341323a880f424f1ca515f9d9a5e7532af13476ade6c776cd",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/15_SubmodularMin_integer_valued_Opus55/generations/generation_1/final.lean": {
+      "before_sha256": "1b5511a23d115bebcf52e3ea84f1d7db389e31e7472ce83af54a0622ec550162",
+      "after_sha256": "d0f8ab0cc81e5e710c833fe2335f623aa96a6260e7c2dfbafa6563eedb68f6d0",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/15_SubmodularMin_integer_valued_Opus55/generations/generation_2/accepted_declarations.lean": {
+      "before_sha256": "91ea1cdd19475f55b16a89ffd150be5abc93896581626b85692df1b79c5240f5",
+      "after_sha256": "c4f49f6c8a68ef5ec4dd6dc8e990915559959ded4c48aabc4c463ae8b757d0eb",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/15_SubmodularMin_integer_valued_Opus55/generations/generation_2/final.lean": {
+      "before_sha256": "b6f31a4c967caa53d77573c868e7e0368481bcb80093eb883c797384677524d9",
+      "after_sha256": "0260a61d7fcb1d0243df82d5a2d7e97be1a19fff055205d79ba131abd96e8b46",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/15_SubmodularMin_integer_valued_Opus55/generations/generation_2/handoff.lean": {
+      "before_sha256": "0e2077bd50a6bef7a0d7d4d0373e971d5385198954837805bdb83387e77ae7f4",
+      "after_sha256": "72d9cd462b02b7ae3cb7a462e097f450f8ec05fa46914a5ead41d0856f3b55d2",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/15_SubmodularMin_integer_valued_Opus55/generations/generation_3/accepted_declarations.lean": {
+      "before_sha256": "c33cd14bfbf79a8decf1294bd0c509a177ca089de4e649432c7b38b98fb933eb",
+      "after_sha256": "aeeeafd32236b0e618a0fcaf3a39ded3eced0dcd049ee5f7b217489e6c2d913c",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/15_SubmodularMin_integer_valued_Opus55/generations/generation_3/final.lean": {
+      "before_sha256": "6519323c286c862073233bf2500300e60e2bc78fa53a5319cc90620d98c34051",
+      "after_sha256": "b8e1a6d2ede80723b62b0a3974fdfbac6c38e3fc9ec675fe366283406160dbb0",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/15_SubmodularMin_integer_valued_Opus55/generations/generation_3/handoff.lean": {
+      "before_sha256": "2c33257cce4847ca8edffb5a025df2fb813f7b6ac45be8e1e5d68c6ec8be2778",
+      "after_sha256": "d8b0ff1de1797d250737366ec2d84229aeb851d819ce6bcb72aded5eb417afec",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/15_SubmodularMin_integer_valued_Opus55/generations/generation_4/accepted_declarations.lean": {
+      "before_sha256": "91c9a9b2ff78ec2c3118804390c12d49dc95df7e9a57aee2dc210e747500e013",
+      "after_sha256": "f650cb4d796ba2fafa21c6d563dc7dd786b801eaacfdcdc6f25e36e70629501e",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/15_SubmodularMin_integer_valued_Opus55/generations/generation_4/final.lean": {
+      "before_sha256": "c57a446dd5d105184427f022573fb28eda06747c154e4739c6d3533087ac8fc3",
+      "after_sha256": "fa034d055a56537988fe54c6f99a5bd5886d921179e55127698b4c5d486387ae",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/15_SubmodularMin_integer_valued_Opus55/generations/generation_4/handoff.lean": {
+      "before_sha256": "0f24a500753f2087ea20b49938e215c9d89f4c73d6f8d625f96f0079dc3afe4d",
+      "after_sha256": "8c25bc17ac6f08b6ff411c302ef43981cce521dbdff0436a604d5158d2124900",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/15_SubmodularMin_integer_valued_Opus55/generations/generation_5/handoff.lean": {
+      "before_sha256": "6944aba868414564bf73b8d5dd35755c874e3e03ce4796169ddf260c1b7d165c",
+      "after_sha256": "d93744e4df62bbb67cf3fd55b33cfa1a2849726100da56c47c46cf1123eac5e0",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/15_SubmodularMin_integer_valued_Opus55/pipeline_as_used.lean": {
+      "before_sha256": "b3d2ff4a9f4797361fabc2a3346bafb7f6acb43f65df772e0abe279373a7e340",
+      "after_sha256": "6768acc8ff13ecb7297cddbb8d51c4e7fc34cc54a72919795b4953a2058c3c5a",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/15_SubmodularMin_integer_valued_Opus55/problem_card_as_used.lean": {
+      "before_sha256": "3f66973fa70afef4fd98ed6a4b802ce36e53c8adcf25614a500387e4e1ff4fb4",
+      "after_sha256": "db158dbd3994b42dcb4425953b685fb42f0494d6f7b302903271b9fa9886cb11",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/16_CycleUncover_Fable51_zeroshot/final.lean": {
+      "before_sha256": "8c6b68ce9e468d0499fc0718862d1cadd49a9bac12700ed8129b5e374b78cb83",
+      "after_sha256": "7681fcf11285d4ef523f38648820fc6fc1c8e1f2c6617d608286a9c72640411e",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/17_CycleUncover_Sonnet/accepted_declarations.lean": {
+      "before_sha256": "37c57942ae72a2e9cc9bfa8fe6f5f616cb430f516c06f1f3879582e86c4b83fa",
+      "after_sha256": "4df6b9358dfe5801812159ed4f5562eea25a0f397d377bc34c7359e01b3f3c89",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/17_CycleUncover_Sonnet/final.lean": {
+      "before_sha256": "43c818de3b25f86e1c681a4a65cfffb35faff05e955d72b0e357bdebad89f15d",
+      "after_sha256": "7881d6faaabeaeb40e48a3b76dbd626f02969b4623c98315bc1b802feb6600cc",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/18_BandwidthVC_Fable51_zeroshot/accepted_declarations.lean": {
+      "before_sha256": "be6231f2912089031482c763b5f65f2e3ec13b5c60455fd16705778b4117437f",
+      "after_sha256": "2c0c86c8caf3fb43252acbcc52180f967d0548e7b87f803839e2eb7a0bf755a1",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/18_BandwidthVC_Fable51_zeroshot/final.lean": {
+      "before_sha256": "448d912a5ce35b625848db7e69ad760905b847107821fa46f3d65a5c490d9f1c",
+      "after_sha256": "12a4a3ae9f1a754387b519fb304f75ec9fd25785676ca76f25050fb69ff89764",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/18_BandwidthVC_Fable51_zeroshot/pipeline_as_used.lean": {
+      "before_sha256": "b12bda35d587e32a5255764a79bebb384abd116cf293ffc2eb2a48176d4c96ef",
+      "after_sha256": "b83c85507bee28685dc53b84cd7242e56a4aca762ff07978c786bc6e33c368ad",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/18_BandwidthVC_Fable51_zeroshot/problem_card_as_used.lean": {
+      "before_sha256": "136fa6c5f860d5b01fb20f46e3fdc86440ec4ca025d4e4e59e099f39af0b34f9",
+      "after_sha256": "4372c1cc454fa6cc2339fb102c9fef9c6147f7d62ac76821c71d2f71673d5238",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/19_OneMax_GoedelProverV2_Gemma4_run1/accepted_declarations.lean": {
+      "before_sha256": "c28f4bc6a5b2f154ffa90238f6ea36bf80d1b7fd003154b4e1eee8b3c09bd472",
+      "after_sha256": "4f8cc8c051f2c8ce6f9b2b56d0d5b6cf5924afd38e854cf4b182092d9adf3cb1",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/19_OneMax_GoedelProverV2_Gemma4_run1/final.lean": {
+      "before_sha256": "38838bd0e43e23255314185113ffc68786943e7fc1a3ad903cbbe312442eb4dd",
+      "after_sha256": "3b593f19c633e9faf56a18e7013bb0c3fd0e59498c66120cda0c8d46488a2fb8",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/20_OneMax_GoedelProverV2_Gemma4_run2/accepted_declarations.lean": {
+      "before_sha256": "6f351b0aaee50640cffa4fb6c02d2dbfb2c4f84a1b0b242b57c1306f20713b21",
+      "after_sha256": "e0fe92b4a0833c6fb7831febda82a3aa554b65ecbcf1b9ee682e7f4f0e006b94",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/20_OneMax_GoedelProverV2_Gemma4_run2/final.lean": {
+      "before_sha256": "b72471a9a3a7cf002dde59e9646ceb9c5e0782884b7d355c8d72852c2ca758de",
+      "after_sha256": "fa5408a834be7823e9553a1fcdb3a97d9edc9c38aeb3e002a0fc36d2a7e87a07",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/21_OneMax_GoedelProverV2_Gemma4_run3/accepted_declarations.lean": {
+      "before_sha256": "5213a8621440e68971f1e0281edd23b55c71d6d4b96e00f3440ea6ff783cbcb4",
+      "after_sha256": "ee32f9b9bbe1737b78c30e862e161a8886b74ce62265430d64ef06e591bd271d",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    },
+    "runs/21_OneMax_GoedelProverV2_Gemma4_run3/final.lean": {
+      "before_sha256": "b89ec6cc62054c10c7e3af767aedb148c233ac9b189f7ad285c6872307cec74d",
+      "after_sha256": "cd38c7a0e985999bacd24efa6fb83f7a94a3099a31ea2218c9faaa0d888c1428",
+      "header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n-- Release header added 2026-12-10; provenance is recorded in NOTICE and the run documentation.\n-- The recorded Lean source below is unchanged by this header.\n\n",
+      "insert_byte_offset": 0,
+      "added_lines": 5
+    }
+  }
+}

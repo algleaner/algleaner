@@ -1,0 +1,10 @@
+{
+  "exit_code": 0,
+  "report_generated_at": "2026-12-10T16:10:00.960088+00:00",
+  "counts": {
+    "VERIFIED": 4,
+    "EXPECTED_INCOMPLETE": 0,
+    "FAILED": 0
+  },
+  "evidence": "The verification driver required a successful checker exit before combining the group reports."
+}

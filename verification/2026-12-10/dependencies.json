@@ -1,0 +1,55 @@
+[
+  {
+    "name": "batteries",
+    "expected_revision": "f96a34401de084c73c787ecb45b85d4fb47bb981",
+    "actual_revision": "f96a34401de084c73c787ecb45b85d4fb47bb981",
+    "tracked_changes": []
+  },
+  {
+    "name": "Qq",
+    "expected_revision": "a7bfa63f5dddbcab2d4e0569c4cac74b2585e2c6",
+    "actual_revision": "a7bfa63f5dddbcab2d4e0569c4cac74b2585e2c6",
+    "tracked_changes": []
+  },
+  {
+    "name": "aesop",
+    "expected_revision": "7e3bd939c6badfcb1e607c0fddb509548baafd05",
+    "actual_revision": "7e3bd939c6badfcb1e607c0fddb509548baafd05",
+    "tracked_changes": []
+  },
+  {
+    "name": "proofwidgets",
+    "expected_revision": "e6b6247c61280c77ade6bbf0bc3c66a44fe2e0c5",
+    "actual_revision": "e6b6247c61280c77ade6bbf0bc3c66a44fe2e0c5",
+    "tracked_changes": []
+  },
+  {
+    "name": "Cli",
+    "expected_revision": "a11566029bd9ec4f68a65394e8c3ff1af74c1a29",
+    "actual_revision": "a11566029bd9ec4f68a65394e8c3ff1af74c1a29",
+    "tracked_changes": []
+  },
+  {
+    "name": "importGraph",
+    "expected_revision": "7983e959f8f4a79313215720de3ef1eca2d6d474",
+    "actual_revision": "7983e959f8f4a79313215720de3ef1eca2d6d474",
+    "tracked_changes": []
+  },
+  {
+    "name": "mathlib",
+    "expected_revision": "d1d1e4b72c6e009edd97cabe1d661b021fe8eeae",
+    "actual_revision": "d1d1e4b72c6e009edd97cabe1d661b021fe8eeae",
+    "tracked_changes": []
+  },
+  {
+    "name": "REPL",
+    "expected_revision": "7df77c0a1c9188ab58c76d4138a06ae5e0c32282",
+    "actual_revision": "7df77c0a1c9188ab58c76d4138a06ae5e0c32282",
+    "tracked_changes": [
+      "M REPL/Main.lean"
+    ],
+    "patch_file": "repl-local.patch",
+    "patch_sha256": "ce331bf8506a404429711d3e8b8073c419f4049d59c8036f127c17436bcbe924",
+    "used_for_this_check": false
+  }
+]

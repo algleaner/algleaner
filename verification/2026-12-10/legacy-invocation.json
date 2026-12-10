@@ -1,0 +1,18 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "scripts/check_runs.py",
+    "--generations",
+    "--report",
+    "legacy.json",
+    "runs/01_OneMax_Opus5",
+    "runs/06_CycleUncover_Fable51",
+    "runs/10_VertexCover_flat_fitness_Fable51",
+    "runs/11_BandwidthVC_flat_fitness_Fable51"
+  ],
+  "working_directory": "independent legacy-library copy of the release source snapshot",
+  "source_snapshot": "source-snapshot.json",
+  "started_at": "2026-12-10T15:42:16+00:00",
+  "start_time_source": "Observed using ps lstart while the checker process was running.",
+  "path_note": "The Python interpreter came from the release checkout; checker paths and output destinations are normalized for publication."
+}

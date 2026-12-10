@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>AlgLeaner — release README</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    html {
+      color: #1a1a1a;
+      color: light-dark(#1a1a1a, #fdfdfd);
+      background-color: #fdfdfd;
+      background-color: light-dark(#fdfdfd, #1a1a1a);
+      color-scheme: light dark;
+    }
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+    p {
+      margin: 1em 0;
+    }
+    a, a:visited {
+      color: inherit;
+    }
+    img {
+      max-width: 100%;
+    }
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+    h6 {
+      font-weight: normal;
+    }
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid;
+      border-color: #e6e6e6;
+      border-color: light-dark(#e6e6e6, #4c4c4c);
+      color: #606060;
+      color: light-dark(#606060, #b6b6b6);
+    }
+    code {
+      white-space: pre-wrap;
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+    .sourceCode {
+     background-color: transparent;
+     overflow: visible;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid currentColor;
+      height: 1px;
+      margin: 1em 0;
+    }
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+    table caption {
+      margin-bottom: 0.75em;
+    }
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid currentColor;
+      border-bottom: 1px solid currentColor;
+    }
+    th {
+      border-top: 1px solid currentColor;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+    #TOC li {
+      list-style: none;
+    }
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+    #TOC > ul {
+      padding-left: 0;
+    }
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+    span.smallcaps{font-variant: small-caps;}
+    em, em em em, em em em em em {
+      font-style: italic;
+    }
+    em em, em em em em {
+      font-style: normal;
+    }
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+    @media print {
+      html {
+        color-scheme: light only;
+      }
+      html, body, pre, code {
+        background-color: transparent;
+      }
+      body, a, a:visited, blockquote {
+        color: black;
+      }
+      pre, code {
+        padding: 0;
+      }
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }  </style>
+  <style>
+  body { max-width: 1120px; margin: auto; padding: 2rem; font-family: system-ui, -apple-system, sans-serif; line-height: 1.55; }
+  table { display: block; overflow-x: auto; border-collapse: collapse; margin: 1.2rem 0; }
+  th, td { padding: .5rem .7rem; border-bottom: 1px solid #d8dee4; text-align: left; }
+  pre { padding: 1rem; overflow-x: auto; border-radius: .4rem; }
+  img { max-width: 100%; height: auto; }
+  </style>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">AlgLeaner — release README</h1>
+</header>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/logo/algleaner-logo-dark.png">
+    <img src="docs/assets/logo/algleaner-logo.png" alt="AlgLeaner: agentic algorithm design in Lean" width="300">
+  </picture>
+</p>
+
+<h3 align="center">
+  Agentic Algorithm Design: LLMs that Propose, Formalise, and Prove Runtime Bounds<br>
+  for Evolutionary Algorithms in Lean
+</h3>
+
+<p align="center">
+  <a href="https://pklehre.github.io/EC-Theory-UoB/Lehre/">Per Kristian Lehre</a><br>
+  School of Computer Science, University of Birmingham
+</p>
+
+<p align="center">
+  <a href="https://arxiv.org/abs/2610.35595"><img src="docs/assets/badges/arxiv.svg" alt="arXiv: 2610.35595" height="20"></a>
+  <a href="https://www.youtube.com/watch?v=dSW4s8LgRRw"><img src="docs/assets/badges/video.svg" alt="Video: YouTube" height="20"></a>
+  <a href="docs/index.md"><img src="docs/assets/badges/project-page.svg" alt="Project page" height="20"></a>
+  <a href="LICENSE"><img src="docs/assets/badges/licence.svg" alt="Licence: Apache 2.0" height="20"></a>
+  <a href="https://lean-lang.org"><img src="docs/assets/badges/lean.svg" alt="Lean: 4.9.0-rc1" height="20"></a>
+  <a href="https://www.python.org"><img src="docs/assets/badges/python.svg" alt="Python: 3.10+" height="20"></a>
+</p>
+
+<p align="center">
+  <a href="#quickstart">Quickstart</a> ·
+  <a href="#an-example-cycleuncover">Example</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#results">Results</a> ·
+  <a href="#reproducing-the-results-of-the-paper">Reproduce</a> ·
+  <a href="#running-the-pipeline">Run</a> ·
+  <a href="#cost">Cost</a> ·
+  <a href="#docker">Docker</a> ·
+  <a href="#your-own-problem">Your own problem</a> ·
+  <a href="#limitations">Limitations</a> ·
+  <a href="#citation">Cite</a>
+</p>
+
+<p><strong>AlgLeaner is an LLM-driven system for algorithm design in
+which a candidate survives only if a bound on its runtime is proved and
+the proof is checked by Lean. Nothing is run or benchmarked along the
+way.</strong></p>
+<p align="center">
+  <a href="https://www.youtube.com/watch?v=dSW4s8LgRRw"><img src="docs/assets/cycleuncover-video.jpg" alt="Watch the video on YouTube: the cycle walk on an instance with n = 8" width="640"></a>
+</p>
+
+<p align="center"><em><a href="https://www.youtube.com/watch?v=dSW4s8LgRRw">Watch on YouTube</a> (11 minutes): how AlgLeaner works, and one algorithm it designed, from the problem to the proof.</em></p>
+
+<p>Systems such as FunSearch, AlphaEvolve and ShinkaEvolve let a
+language model propose programs, run them on test instances and keep
+whatever scores best. What comes out is a program that did well on those
+instances, with no statement about other inputs or larger problem sizes.
+Language models have also become good at proving theorems in proof
+assistants, but the theorems are handed to them.</p>
+<p>AlgLeaner asks a language model for both at once: the algorithm, and
+the proof that it is efficient. The input is an optimisation problem
+specified in <a href="https://lean-lang.org">Lean</a>. The model designs
+a randomised search algorithm for it and proves an upper bound on the
+expected runtime: the expected number of evaluations of the objective
+function until an optimum is found, as a function of the problem size n.
+Lean checks every definition and every proof step.</p>
+<ul>
+<li><strong>Guarantees instead of scores.</strong> A proven bound holds
+for every instance and every problem size, including the ones nobody
+tested.</li>
+<li><strong>Selection by proof.</strong> The pipeline starts from random
+search, with its proven bound of order 2ⁿ, and can be iterated. A new
+generation is accepted only with a machine-checked proof that its bound
+beats that of the generation before. There is no benchmark and no
+fitness evaluation.</li>
+<li><strong>A small trusted base.</strong> One has to trust Lean and the
+specification: the problem card, which a person writes, and the
+library's definition of runtime. One does not have to trust the
+model.</li>
+</ul>
+<p><strong>Results.</strong> On CycleUncover, a problem constructed for
+this study and given to the model with every meaningful name removed,
+the (1+1) EA provably needs e^Ω(n) evaluations. AlgLeaner designed an
+algorithm with a proven bound of 12(n+1)(n+2). On LeadingOnes it arrived
+at a fitness-dependent mutation rate close to the known optimal one,
+with a bound of the classical order n². On integer-valued submodular
+minimisation it arrived at subgradient descent on the Lovász extension
+and improved its own proven bound over five generations. In total, 12 of
+15 runs with frontier models ended with a machine-checked bound; see <a
+href="#results">Results</a>.</p>
+<p><strong>Limits.</strong> The search space is bitstrings, and the
+runtime counts objective evaluations only. Only frontier models complete
+the pipeline. The proven bounds are correct but can be loose: on OneMax
+the model proved O(n³) for an algorithm whose true runtime is O(n log
+n). See <a href="#limitations">Limitations</a>.</p>
+<p><strong>Method.</strong> A staged pipeline takes the model from a
+design in prose to a Lean definition of a black-box algorithm, then to a
+potential function, and then to a proof of a drift condition, from which
+a drift theorem in the accompanying library gives the runtime bound.
+Lean checks each stage, and Lean guards between the stages reject
+degenerate designs such as random search in disguise. <a
+href="#how-it-works">How it works</a> has the figure from the paper.</p>
+<p>This repository contains the code, the Lean library and the results
+of the paper</p>
+<blockquote>
+<p>Per Kristian Lehre. <em>Agentic Algorithm Design: LLMs that Propose,
+Formalise, and Prove Runtime Bounds for Evolutionary Algorithms in
+Lean.</em> <a
+href="https://arxiv.org/abs/2610.35595">arXiv:2610.35595</a>, 2026.</p>
+</blockquote>
+<p><a href="docs/index.md"><code>docs/index.md</code></a> is an
+introduction for a general audience, with pictures. The name combines
+<em>alg</em>orithm, <em>Lean</em> and <em>learner</em>.</p>
+<h2 id="quickstart">Quickstart</h2>
+<p>This takes you from nothing to a first run on OneMax, the simplest
+problem in the paper: find a hidden string of n bits, when each guess is
+answered only with the number of bits that are right.</p>
+<p><strong>1. Install.</strong> You need Linux or macOS, git, curl,
+Python 3.10 or later, <a
+href="https://github.com/leanprover/elan">elan</a> (the installer for
+Lean) and about 10 GB of free disk space. Most of the time goes into
+downloading Mathlib's pre-built files.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">git</span> clone https://github.com/algleaner/algleaner.git</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> algleaner</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">-m</span> venv .venv</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/pip</span> install <span class="at">-r</span> requirements.txt</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">scripts/setup_lean.sh</span>        <span class="co"># Lean, Mathlib and the AlgLeaner library</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">scripts/setup_kimina.sh</span>      <span class="co"># the server that checks proofs</span></span></code></pre></div>
+<p><strong>2. Check the installation.</strong> This calls no model and
+costs nothing. It starts the proof server, has Lean re-check one result
+of the paper on it, and stops the server again.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">scripts/smoke_test.sh</span></span></code></pre></div>
+<p>It should label the file <code>VERIFIED</code>, list the runtime
+theorem's axioms, and end like this:</p>
+<pre class="text"><code>Summary: 1 VERIFIED, 0 EXPECTED_INCOMPLETE, 0 FAILED.
+[smoke_test] OK: every selected artefact is VERIFIED.</code></pre>
+<p><strong>3. Watch the pipeline without a model.</strong> This is free
+too. AlgLeaner prints the first question it would put to the model and
+waits for an answer to be pasted in. The question is long, because it
+describes the whole framework. Read as much as you like, then stop with
+Ctrl-C.</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">./run_human.sh</span></span></code></pre></div>
+<p><strong>4. Run it with a model.</strong> This costs money. Install
+the <a href="https://claude.com/claude-code">Claude Code</a>
+command-line tool and log in, or set <code>ANTHROPIC_API_KEY</code>.
+Then:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="va">MODEL</span><span class="op">=</span>claude-opus-5-5 <span class="va">MAX_COST_USD</span><span class="op">=</span>40 <span class="ex">./run.sh</span></span></code></pre></div>
+<p>The script shows what will be billed and asks before it starts.
+<code>MAX_COST_USD</code> stops the run when the cost reported by the
+tool reaches that amount, and a stopped run continues with
+<code>RESUME=checkpoints/&lt;run-name&gt; ./run.sh</code>. A recorded
+OneMax trial completed all 28 stages for about 27 US dollars in CLI
+list-price estimates, after resuming from a network interruption. Its <a
+href="verification/2026-12-10-resumed-onemax/README.md">complete proof
+and verification record</a> are included. <a href="#cost">Cost</a> has
+the details.</p>
+<p>When a run completes, the result is
+<code>results/&lt;run-name&gt;/generation_1/consolidated.lean</code>: a
+Lean file with the algorithm that the model designed, ending with the
+theorem <code>algorithm1_runtime</code>, the proven bound on its
+expected runtime. In the paper, the run on OneMax ended with a classic
+evolutionary algorithm and a proven bound of order n³.</p>
+<p>Where to go from here: <a href="#running-the-pipeline">other problems
+and models</a>, <a href="#your-own-problem">your own problem</a>, or <a
+href="#docker">Docker</a> instead of step 1.</p>
+<h2 id="an-example-cycleuncover">An example: CycleUncover</h2>
+<p>This is run 6 of the paper: what went in, and what came out.</p>
+<h3 id="input-a-problem-card">Input: a problem card</h3>
+<p>The only problem-specific input is a <em>problem card</em>: a Lean
+file with the definition of the objective function and a few facts about
+it. This is the card for CycleUncover, in mathematical notation:</p>
+<p align="center">
+  <img src="docs/assets/cycleuncover-card.svg" alt="Definition of CycleUncover: an instance is a hidden permutation sigma; eval adds a bonus of 2h to the number of one-bits when the guard constraints hold. Facts given: eval lies between 0 and 3h, and x is optimal exactly when eval equals 3h." width="700">
+</p>
+
+<p>The card itself is <a
+href="lean/problems/cards/laminate.lean"><code>lean/problems/cards/laminate.lean</code></a>.
+It was written to test the model on a problem that it cannot recognise:
+the Lean names are neutral (<code>objB_guard</code>,
+<code>objB_count</code>, <code>objB_eval</code>), nothing says what the
+objective measures, and no optimal point is named.</p>
+<p>What the card leaves out is the structure below. The constraints in
+<code>guard</code> form one cycle through the bit positions, in an order
+scrambled by the hidden permutation σ. The guard holds exactly when the
+1-bits form an independent set of that cycle, and an optimum takes every
+other vertex.</p>
+<p align="center">
+  <img src="docs/assets/cycleuncover-instance.svg" alt="An instance with n = 12. Left: the bit positions in index order, with the constraint edges crossing each other. Right: the same graph untangled into a cycle; the optimum marks every other vertex." width="640">
+</p>
+
+<h3 id="output-an-algorithm-with-a-proven-runtime-bound">Output: an
+algorithm with a proven runtime bound</h3>
+<p>The staged pipeline, run once with Claude Fable 5.1, returned the
+algorithm below. The model wrote it in Lean; this is a transcription
+into pseudocode.</p>
+<p align="center">
+  <a href="docs/assets/cycleuncover-algorithm.svg"><img src="docs/assets/cycleuncover-algorithm.svg" alt="Pseudocode of the cycle walk algorithm with its init, query and step procedures, the theorem that its expected runtime is at most 12(n+1)(H+2), and a picture of the walk after six vertices have been labelled." width="100%"></a>
+</p>
+
+<p>The algorithm works out the hidden cycle from the fitness values
+alone:</p>
+<ul>
+<li>A query with a single 1-bit scores H+1 exactly when that bit is on
+the cycle. This gives the walk its first vertex.</li>
+<li>A query with two 1-bits scores 2 exactly when the two are neighbours
+on the cycle. The model uses this as an adjacency test. Each query holds
+the current vertex u, with a random set of bits flipped. When that set
+is a single uncoloured vertex v and the score is 2, v is a neighbour of
+u: it gets the opposite colour and becomes the current vertex.</li>
+<li>Once all H vertices are coloured, the red ones form an optimum,
+which the algorithm then queries.</li>
+</ul>
+<p>The model's own definitions (<code>algorithm1_init</code>,
+<code>algorithm1_query</code>, <code>algorithm1_step</code>) and its
+proof are in <a
+href="runs/06_CycleUncover_Fable51/final.lean"><code>runs/06_CycleUncover_Fable51/final.lean</code></a>;
+the model wrote 2,373 lines of it. The file ends with the theorem that
+Lean checked. Its statement:</p>
+<pre class="lean"><code>theorem algorithm1_runtime
+    (fm : IsFiniteMeasure μ) (prob_meas : IsProbabilityMeasure μ)
+    (n : PNat) (n_gt_two : 2 &lt; n)
+    (z : (problemClass n).Instances)
+    (rand : ℕ → Ω → (ℕ → Set.Icc (0:ℝ) 1)) (h_rand : rand_unif3 μ rand) :
+    ∫ ω, ((runtime_bbalg_fun ((problemClass n).F z) rand (algorithm1 n) ω : ENNReal).toReal) ∂μ
+      ≤ 4 / ((ε1 n) * (pGood1 n))</code></pre>
+<p>In words: for every n ≥ 3 and every instance <code>z</code>, that is,
+every hidden permutation, the expected number of queries is at most
+4/(ε·p). The model chose ε = 1/(H+2) and p = 1/(3(n+1)), so the bound is
+12(n+1)(H+2) = O(n²), where H = 2⌊n/2⌋. The (1+1) EA provably needs
+e^Ω(n) queries on the same problem. Asked for an algorithm and a proof
+in a single prompt, without the stages, the same model returned random
+search (<a href="runs/16_CycleUncover_Fable51_zeroshot">row 16</a>).</p>
+<p>The <a href="https://www.youtube.com/watch?v=dSW4s8LgRRw">video</a>
+at the top of this page walks through this example, from the problem to
+the proof.</p>
+<h2 id="how-it-works">How it works</h2>
+<p align="center">
+  <a href="docs/assets/pipeline.svg"><img src="docs/assets/pipeline.svg" alt="Diagram of the staged pipeline: design, potential function and drift analysis, with Lean checking each formal stage" width="100%"></a>
+</p>
+
+<p><em>The staged pipeline. It takes a problem card and a starting
+algorithm Aⁱ with a proven bound on its runtime (random search, by
+default), and produces a new algorithm Aⁱ⁺¹ with a proven, better bound.
+Each brain is a call to the language model, each Lean logo is a check by
+Lean, and the red labels are stage numbers.</em></p>
+<p>The pipeline follows the way a researcher in the theory of
+evolutionary computation works, cut into 28 small stages. They form
+three blocks, one per row of the figure:</p>
+<ol type="1">
+<li><strong>Design</strong> (stages 0 to 8). The model proposes several
+algorithms in plain language, picks one, and writes it in Lean. It must
+then prove small statements about its own design: for example, that it
+is not random search in disguise, and that it uses the answers it
+receives.</li>
+<li><strong>Measure progress</strong> (stages 9a to 9f). The model
+invents a <em>potential function</em>: a number that says how far the
+algorithm is from the best answer.</li>
+<li><strong>Prove</strong> (stages 10a to 10j). The model shows that the
+potential shrinks by a guaranteed amount per step on average. A
+<em>drift theorem</em> from the library turns that into a bound on the
+runtime.</li>
+</ol>
+<p>An arrow from Lean back to the model means that Lean's error messages
+are returned and the model tries again. If a stage keeps failing, the
+pipeline goes back to an earlier stage. The long arrow along the bottom
+is the improvement loop: the new algorithm can be the starting point of
+another round, which must prove a bound that is better still.</p>
+<h2 id="what-is-in-this-repository">What is in this repository</h2>
+<table>
+<tbody>
+<tr>
+<td><a href="lean/Leanec4"><code>lean/Leanec4/</code></a></td>
+<td>The Lean 4 library: black-box optimisation framework, runtime
+definition, additive and multiplicative drift theorems, the
+combinatorial drift and runtime API used by the pipeline, mutation and
+sampling lemmas, and a measurability toolkit.</td>
+</tr>
+<tr>
+<td><a href="lean/problems"><code>lean/problems/</code></a></td>
+<td>The staged pipeline (28 stages), its earlier versions, the zero-shot
+ablation, and the problem cards.</td>
+</tr>
+<tr>
+<td><a href="pipeline"><code>pipeline/</code></a>, <a
+href="run.sh"><code>run.sh</code></a></td>
+<td>The Python driver: prompts, model backends, Lean checking,
+backtracking, checkpoints.</td>
+</tr>
+<tr>
+<td><a href="runs"><code>runs/</code></a></td>
+<td>The Lean file produced by each of the 21 runs reported in the paper,
+with a script that re-checks them.</td>
+</tr>
+</tbody>
+</table>
+<p>Everything is pinned to Lean <code>v4.9.0-rc1</code>, Mathlib
+<code>d1d1e4b72</code> and the Lean REPL <code>7df77c0</code>.</p>
+<h2 id="results">Results</h2>
+<p>Across 8 problem classes, 12 of 15 staged runs with frontier models
+ended with a machine-checked bound on the expected runtime. The tables
+below reproduce all 21 rows of the paper's main results table, including
+incomplete runs and ablations.</p>
+<p><strong>Follow the artefacts:</strong> an algorithm name links
+directly to its Lean definitions; <strong>Complete</strong> links to the
+final runtime theorem; a row number opens the run record.
+<strong>Partial</strong> gives the last stage passed. Row 18's runtime
+theorem is explicitly unfinished (<code>sorry</code>). For runs with
+several generations, the table shows the last one.</p>
+<p><strong>Follow a discovery from start to finish:</strong> <a
+href="runs/11_BandwidthVC_flat_fitness_Fable51/discovery/README.md">a
+guard forces an algorithm redesign</a> reconstructs row 11 from all 72
+recorded attempts. Inspect the failed Adaptiveness proof, five
+backtracks, revised algorithm, and final checked runtime theorem, with
+the original exchanges, checkpoint exports, and a complete timeline.</p>
+<h3 id="staged-runs-with-frontier-models">Staged runs with frontier
+models</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem / variant</th>
+<th>Model</th>
+<th>Generated algorithm</th>
+<th>Proof status</th>
+<th>Bound order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="runs/01_OneMax_Opus5/README.md">1</a></td>
+<td>OneMax</td>
+<td>Opus 5</td>
+<td><a href="runs/01_OneMax_Opus5/final.lean#L1260">(1+1) EA, rate
+1/(n+1)</a></td>
+<td><a href="runs/01_OneMax_Opus5/final.lean#L3734">Complete</a></td>
+<td>O(n³)</td>
+</tr>
+<tr>
+<td><a href="runs/02_LeadingOnes_Opus55/README.md">2</a></td>
+<td>LeadingOnes</td>
+<td>Opus 5.5</td>
+<td><a
+href="runs/02_LeadingOnes_Opus55/final.lean#L1639">fitness-dependent
+rate 1/(LO+2)</a></td>
+<td><a
+href="runs/02_LeadingOnes_Opus55/final.lean#L3153">Complete</a></td>
+<td>O(n³)</td>
+</tr>
+<tr>
+<td><a href="runs/03_LeadingOnes_e-1_lemma_Opus55/README.md">3</a></td>
+<td>LeadingOnes, e⁻¹ lemma on the card</td>
+<td>Opus 5.5</td>
+<td><a
+href="runs/03_LeadingOnes_e-1_lemma_Opus55/final.lean#L1695">fitness-dependent
+rate 1/(LO+2)</a></td>
+<td><a
+href="runs/03_LeadingOnes_e-1_lemma_Opus55/final.lean#L3448">Complete</a></td>
+<td>O(n²)</td>
+</tr>
+<tr>
+<td><a href="runs/04_Jumpk_Opus55/README.md">4</a></td>
+<td>Jump_k</td>
+<td>Opus 5.5</td>
+<td><a href="runs/04_Jumpk_Opus55/final.lean#L1558">(1+1) EA, rate
+1/(n+1)</a></td>
+<td><a href="runs/04_Jumpk_Opus55/final.lean#L2895">Complete</a></td>
+<td>O(n^(k+2))</td>
+</tr>
+<tr>
+<td><a href="runs/05_Jumpk_e-1_lemma_Opus55/README.md">5</a></td>
+<td>Jump_k, e⁻¹ lemma on the card</td>
+<td>Opus 5.5</td>
+<td><a href="runs/05_Jumpk_e-1_lemma_Opus55/final.lean#L1753">rate
+cycling with a learned phase bit</a> (3 generations)</td>
+<td><a
+href="runs/05_Jumpk_e-1_lemma_Opus55/final.lean#L3289">Complete</a></td>
+<td>O(n^(k+1))</td>
+</tr>
+<tr>
+<td><a href="runs/06_CycleUncover_Fable51/README.md">6</a></td>
+<td>CycleUncover</td>
+<td>Fable 5.1</td>
+<td><a href="runs/06_CycleUncover_Fable51/final.lean#L1397">cycle walk
+(learn and solve)</a></td>
+<td><a
+href="runs/06_CycleUncover_Fable51/final.lean#L4178">Complete</a></td>
+<td>O(n²)</td>
+</tr>
+<tr>
+<td><a href="runs/07_WellCoveredVC_Fable51/README.md">7</a></td>
+<td>WellCoveredVC</td>
+<td>Fable 5.1</td>
+<td><a
+href="runs/07_WellCoveredVC_Fable51/final.lean#L2038">fitness-directed
+asymmetric mutation</a></td>
+<td><a
+href="runs/07_WellCoveredVC_Fable51/final.lean#L4222">Complete</a></td>
+<td>O(n⁴)</td>
+</tr>
+<tr>
+<td><a
+href="runs/08_WellCoveredVC_anonymised_card_Fable51/README.md">8</a></td>
+<td>WellCoveredVC, anonymised card</td>
+<td>Fable 5.1</td>
+<td><a
+href="runs/08_WellCoveredVC_anonymised_card_Fable51/final.lean#L2067">polarity-adaptive
+asymmetric mutation</a></td>
+<td><a
+href="runs/08_WellCoveredVC_anonymised_card_Fable51/final.lean">Partial:
+10g</a></td>
+<td>–</td>
+</tr>
+<tr>
+<td><a
+href="runs/09_WellCoveredVC_anonymised_card_Opus55/README.md">9</a></td>
+<td>WellCoveredVC, anonymised card</td>
+<td>Opus 5.5</td>
+<td><a
+href="runs/09_WellCoveredVC_anonymised_card_Opus55/final.lean#L1664">regime-switching
+asymmetric mutation</a></td>
+<td><a
+href="runs/09_WellCoveredVC_anonymised_card_Opus55/final.lean#L3473">Complete</a></td>
+<td>O(n⁴)</td>
+</tr>
+<tr>
+<td><a
+href="runs/10_VertexCover_flat_fitness_Fable51/README.md">10</a></td>
+<td>VertexCover, flat fitness</td>
+<td>Fable 5.1</td>
+<td><a
+href="runs/10_VertexCover_flat_fitness_Fable51/final.lean#L1690">edge
+probe and solve</a></td>
+<td><a
+href="runs/10_VertexCover_flat_fitness_Fable51/final.lean#L4020">Complete</a></td>
+<td>O(n³)</td>
+</tr>
+<tr>
+<td><a
+href="runs/11_BandwidthVC_flat_fitness_Fable51/README.md">11</a></td>
+<td>BandwidthVC, flat fitness</td>
+<td>Fable 5.1</td>
+<td><a
+href="runs/11_BandwidthVC_flat_fitness_Fable51/final.lean#L1659">window
+probe and solve</a></td>
+<td><a
+href="runs/11_BandwidthVC_flat_fitness_Fable51/final.lean#L3595">Complete</a></td>
+<td>O(kn)</td>
+</tr>
+<tr>
+<td><a href="runs/12_BandwidthVC_Fable51/README.md">12</a></td>
+<td>BandwidthVC</td>
+<td>Fable 5.1</td>
+<td><a
+href="runs/12_BandwidthVC_Fable51/final.lean#L2377">direction-adaptive
+asymmetric mutation</a></td>
+<td><a href="runs/12_BandwidthVC_Fable51/final.lean">Partial:
+10g</a></td>
+<td>–</td>
+</tr>
+<tr>
+<td><a
+href="runs/13_BandwidthVC_Fable51_second_session/README.md">13</a></td>
+<td>BandwidthVC</td>
+<td>Fable 5.1</td>
+<td><a
+href="runs/13_BandwidthVC_Fable51_second_session/final.lean#L2397">fill-then-prune
+mutation</a></td>
+<td><a
+href="runs/13_BandwidthVC_Fable51_second_session/final.lean">Partial:
+10b</a></td>
+<td>–</td>
+</tr>
+<tr>
+<td><a href="runs/14_BandwidthVC_Opus55/README.md">14</a></td>
+<td>BandwidthVC</td>
+<td>Opus 5.5</td>
+<td><a href="runs/14_BandwidthVC_Opus55/final.lean#L1906">window-repair
+random search</a></td>
+<td><a
+href="runs/14_BandwidthVC_Opus55/final.lean#L3910">Complete</a></td>
+<td>Θ(2ⁿ)</td>
+</tr>
+<tr>
+<td><a
+href="runs/15_SubmodularMin_integer_valued_Opus55/README.md">15</a></td>
+<td>SubmodularMin, integer-valued</td>
+<td>Opus 5.5</td>
+<td><a
+href="runs/15_SubmodularMin_integer_valued_Opus55/final.lean#L1793">Lovász
+subgradient descent</a> (5 generations)</td>
+<td><a
+href="runs/15_SubmodularMin_integer_valued_Opus55/final.lean#L5005">Complete</a></td>
+<td>O(n^(2+2c))</td>
+</tr>
+</tbody>
+</table>
+<h3 id="ablations">Ablations</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Problem / variant</th>
+<th>Model</th>
+<th>Generated algorithm</th>
+<th>Proof status</th>
+<th>Bound order</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a
+href="runs/16_CycleUncover_Fable51_zeroshot/README.md">16</a></td>
+<td>CycleUncover</td>
+<td>Fable 5.1; zero-shot</td>
+<td><a
+href="runs/16_CycleUncover_Fable51_zeroshot/final.lean#L902">random
+search</a></td>
+<td><a
+href="runs/16_CycleUncover_Fable51_zeroshot/final.lean#L982">Complete</a></td>
+<td>Θ(2ⁿ)</td>
+</tr>
+<tr>
+<td><a href="runs/17_CycleUncover_Sonnet/README.md">17</a></td>
+<td>CycleUncover</td>
+<td>Sonnet; staged</td>
+<td><a href="runs/17_CycleUncover_Sonnet/final.lean#L1690">elitist
+bit-flip (5 designs)</a></td>
+<td><a href="runs/17_CycleUncover_Sonnet/final.lean">Partial:
+10g</a></td>
+<td>–</td>
+</tr>
+<tr>
+<td><a href="runs/18_BandwidthVC_Fable51_zeroshot/README.md">18</a></td>
+<td>BandwidthVC</td>
+<td>Fable 5.1; zero-shot</td>
+<td><a
+href="runs/18_BandwidthVC_Fable51_zeroshot/final.lean#L1116">(1+1) EA,
+rate 1/n</a></td>
+<td><a
+href="runs/18_BandwidthVC_Fable51_zeroshot/final.lean#L1207">Incomplete:
+<code>sorry</code></a></td>
+<td>–</td>
+</tr>
+<tr>
+<td><a
+href="runs/19_OneMax_GoedelProverV2_Gemma4_run1/README.md">19</a></td>
+<td>OneMax</td>
+<td>Goedel + Gemma; staged</td>
+<td><a
+href="runs/19_OneMax_GoedelProverV2_Gemma4_run1/final.lean#L1661">per-bit
+learned bias</a></td>
+<td><a
+href="runs/19_OneMax_GoedelProverV2_Gemma4_run1/final.lean">Partial:
+3</a></td>
+<td>–</td>
+</tr>
+<tr>
+<td><a
+href="runs/20_OneMax_GoedelProverV2_Gemma4_run2/README.md">20</a></td>
+<td>OneMax</td>
+<td>Goedel + Gemma; staged</td>
+<td><a
+href="runs/20_OneMax_GoedelProverV2_Gemma4_run2/final.lean#L1358">per-bit
+learned bias</a></td>
+<td><a
+href="runs/20_OneMax_GoedelProverV2_Gemma4_run2/final.lean">Partial:
+3</a></td>
+<td>–</td>
+</tr>
+<tr>
+<td><a
+href="runs/21_OneMax_GoedelProverV2_Gemma4_run3/README.md">21</a></td>
+<td>OneMax</td>
+<td>Goedel + Gemma; staged</td>
+<td><a
+href="runs/21_OneMax_GoedelProverV2_Gemma4_run3/final.lean#L1247">random
+search</a></td>
+<td><a
+href="runs/21_OneMax_GoedelProverV2_Gemma4_run3/final.lean">Partial:
+9c</a></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>Opus, Fable and Sonnet are Claude models. Goedel + Gemma denotes
+Goedel-Prover-V2-32B for formal stages and Gemma 4 26B-A4B for prose
+stages. The exact Sonnet version was not recorded.</p>
+<p>The <strong>bound order</strong> is the order of the proved upper
+bound on objective-function evaluations, not necessarily the algorithm's
+tight runtime. On CycleUncover, the O(n²) bound contrasts with the (1+1)
+EA's e^Ω(n) runtime. On OneMax, the proved O(n³) bound is looser than
+the algorithm's O(n log n) runtime. Rows 10 and 11 use computation
+between queries that is not counted; rows 14 and 16 have exponential
+bounds despite completed proofs. Here k is the Jump_k gap width or graph
+bandwidth; c is a fixed constant bounding the integer-valued submodular
+objective's range by n^c.</p>
+<p>The <a href="runs/README.md#the-runs">discovery-task catalogue</a>
+adds the paper's output-token and model-written Lean-line counts, <a
+href="runs/README.md#inputs-and-generated-files">archived inputs and
+generated files</a>, <a href="runs/README.md#generations">every saved
+generation</a>, library versions and experimental caveats. It covers the
+21 main-table rows; the paper reports 11 additional open-weight runs
+whose artefacts are not included here.</p>
+<h2 id="setup">Setup</h2>
+<p><a href="#quickstart">Quickstart</a> has the commands. What they
+do:</p>
+<ul>
+<li><code>scripts/setup_lean.sh</code> fetches Mathlib and the Lean REPL
+at the pinned revisions, downloads Mathlib's pre-built files, patches
+and builds the REPL, and builds the Leanec4 library.</li>
+<li><code>scripts/setup_kimina.sh</code> clones kimina-lean-server, the
+server that checks proofs, at a pinned commit, applies a small patch and
+installs it. Its client goes into <code>.venv</code>.</li>
+<li>The scripts use <code>&lt;repo&gt;/.venv</code> automatically. Set
+<code>PIPELINE_PYTHON</code> to use another interpreter.</li>
+<li>Each Lean worker needs several GB of memory; two are used by
+default.</li>
+<li>A <a href="#docker">Docker image</a> with the same content can be
+built instead.</li>
+</ul>
+<p>Besides the smoke test, there is a second check that calls no model:
+<code>scripts/check_runs.sh --require-verified runs/02_LeadingOnes_Opus55</code>
+verifies one run with Lean directly, without the server. It checks that
+the expected runtime theorem exists and depends only on the allowed
+axioms: <code>propext</code>, <code>Classical.choice</code>,
+<code>Quot.sound</code>.</p>
+<p>The live pipeline and problem-card writer enforce the same axiom
+allowlist. Every formal check must return a fresh completion marker from
+the end of the submitted code. Missing or malformed server responses
+fail, and axiom dependencies are checked across all local kernel-safe
+declarations, including unused assumptions and admissions hidden by
+warning settings. Lean's unsafe compiler helpers are excluded because
+they cannot supply a kernel-checked proof; explicitly declared axioms
+are still checked even when marked unsafe.</p>
+<h2 id="reproducing-the-results-of-the-paper">Reproducing the results of
+the paper</h2>
+<p>The Lean files of all 21 rows of the table of runs are in <a
+href="runs"><code>runs/</code></a>. To re-check them:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">scripts/check_runs.sh</span> <span class="at">--report</span> results/verification.json</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Include the six earlier-generation files too (27 artefacts in total):</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="ex">scripts/check_runs.sh</span> <span class="at">--generations</span> <span class="at">--report</span> results/verification-all-generations.json</span></code></pre></div>
+<p>Both checkers use <a href="runs/verification_manifest.json">the
+verification manifest</a>, which records the expected runtime theorem,
+library version and outcome of every saved final file. Each artefact
+receives one of three labels:</p>
+<table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>VERIFIED</code></td>
+<td>The required theorem is present, its axioms are permitted, and there
+are no <code>sorry</code> warnings.</td>
+</tr>
+<tr>
+<td><code>EXPECTED_INCOMPLETE</code></td>
+<td>The file compiles with the documented missing or admitted runtime
+theorem. This is not a verified runtime proof.</td>
+</tr>
+<tr>
+<td><code>FAILED</code></td>
+<td>Compilation, theorem presence, axiom dependencies or another
+expected condition did not match.</td>
+</tr>
+</tbody>
+</table>
+<p>Exit code 0 means all selected artefacts match their expected
+outcomes, including documented incomplete runs. Add
+<code>--require-verified</code> when every selected artefact must be a
+completed proof; the smoke test always uses this stricter mode. The JSON
+report records both <code>matches_expectations</code> and
+<code>all_verified</code>, alongside per-file axioms, elapsed times and
+SHA-256 digests. For a release, archive the full-generation report with
+the corresponding source version.</p>
+<p>The <a href="verification/2026-12-10/README.md">archived
+full-collection check of 10 December 2026</a> checked all 27 saved
+files: <strong>19 <code>VERIFIED</code>, eight
+<code>EXPECTED_INCOMPLETE</code>, zero <code>FAILED</code></strong>. It
+includes the per-file results, source fingerprints, dependency revisions
+and checking times. The eight incomplete outputs remain historical
+results, not verified runtime proofs. See <a
+href="runs/README.md#re-checking">the checking guide</a> for examples
+and expected totals.</p>
+<p>Running the pipeline again does not reproduce a run token for token:
+the models are sampled, and a new run designs its own algorithm. Three
+of the 15 frontier-model runs in the paper did not finish.</p>
+<h2 id="running-the-pipeline">Running the pipeline</h2>
+<div class="sourceCode" id="cb8"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="va">MODEL</span><span class="op">=</span>claude-opus-5-5 <span class="ex">./run.sh</span>                          <span class="co"># OneMax, the default problem</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="va">MODEL</span><span class="op">=</span>claude-opus-5-5 <span class="va">PROBLEM</span><span class="op">=</span>leadingones <span class="ex">./run.sh</span>      <span class="co"># another problem card</span></span></code></pre></div>
+<p><strong>This costs money. Read <a href="#cost">Cost</a>
+first.</strong> The script shows what will be billed and asks before it
+starts.</p>
+<p><code>run.sh</code> starts the Lean server, runs the driver and stops
+the server when the run ends. The model is chosen with
+<code>BACKEND</code>:</p>
+<table>
+<thead>
+<tr>
+<th><code>BACKEND</code></th>
+<th>Model</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>headless</code> (default)</td>
+<td>A Claude model through the <a
+href="https://claude.com/claude-code">Claude Code</a> CLI, which must be
+installed</td>
+<td>One non-interactive call (<code>claude -p</code>) per model
+response, each from a fresh context, without tools, in an empty
+directory. Set <code>MODEL</code> to a full model ID.</td>
+</tr>
+<tr>
+<td><code>headless-lib</code></td>
+<td>Other agent CLIs (<code>AGENT=pi</code>, <code>codex</code>,
+<code>gemini</code>, ...) through the <code>headless</code> tool (npm
+package <code>@roberttlange/headless</code>, Python package
+<code>headless-cli</code>)</td>
+<td>Experimental.
+<code>AGENT=pi MODEL=&lt;provider&gt;/&lt;model&gt; ./run.sh</code>.
+These agents always have some tools; <code>ALLOW=read-only</code> (the
+default) keeps them to reading.</td>
+</tr>
+<tr>
+<td><code>human</code></td>
+<td>You</td>
+<td>Every prompt is printed and copied to the clipboard. Paste the
+answer and finish with a line containing only <code>END</code>. Free.
+<code>./run_human.sh</code> is a shortcut.</td>
+</tr>
+<tr>
+<td><code>vllm</code>, <code>openai</code></td>
+<td>Open-weight models served with vLLM or another OpenAI-compatible
+server</td>
+<td>Pass the driver's options after the script name, e.g.
+<code>BACKEND=vllm ./run.sh --openai-base-url http://localhost:8000/v1 --model &lt;name&gt;</code>.
+A second server for the prose stages is given with
+<code>--informal-base-url</code>.</td>
+</tr>
+<tr>
+<td><code>anthropic</code>, <code>huggingface</code>,
+<code>mlx</code></td>
+<td></td>
+<td>Present in <code>pipeline/llm_backends.py</code>, but not used for
+the results of the paper.</td>
+</tr>
+</tbody>
+</table>
+<p>In the paper, rows 1 to 18 were produced with the <code>human</code>
+backend operated by an agent: an interactive <code>claude</code> session
+was told to run the script, to read each prompt from its output and to
+type the answer, without accessing any other file. Rows 19 to 21 used
+the <code>vllm</code> backend with Goedel-Prover-V2-32B for the formal
+stages and Gemma 4 for the prose stages. The <code>headless</code>
+backend automates the first setup; it was added after the experiments of
+the paper.</p>
+<p>Settings are environment variables. The most useful ones:</p>
+<table>
+<thead>
+<tr>
+<th>Variable</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>PROBLEM</code></td>
+<td>Problem card: a name in <a
+href="lean/problems/cards"><code>lean/problems/cards/</code></a>, such
+as <code>onemax</code>, <code>leadingones</code>, <code>jump_k</code> or
+<code>laminate</code> (CycleUncover), or a path. <a
+href="runs/README.md"><code>runs/README.md</code></a> says which card
+each run of the paper used. Without <code>PROBLEM</code>, the pipeline
+file's built-in problem (OneMax) is used.</td>
+</tr>
+<tr>
+<td><code>PIPELINE</code></td>
+<td>Pipeline file. Default:
+<code>lean/problems/pipeline_optimisation_v2.lean</code>.</td>
+</tr>
+<tr>
+<td><code>MAX_GENERATIONS</code></td>
+<td>Number of generations. Generation t+1 starts from the algorithm of
+generation t and must prove a better bound. Default: 1.</td>
+</tr>
+<tr>
+<td><code>EFFORT</code>, <code>INFORMAL_EFFORT</code></td>
+<td>Reasoning effort for the formal and the prose stages
+(<code>low</code> to <code>max</code>). Default: <code>high</code>.</td>
+</tr>
+<tr>
+<td><code>MAX_COST_USD</code></td>
+<td>Stop when the cost reported by the CLI reaches this amount.</td>
+</tr>
+<tr>
+<td><code>RESUME</code></td>
+<td>Checkpoint directory to resume from, e.g.
+<code>RESUME=checkpoints/&lt;run-name&gt;</code>.</td>
+</tr>
+<tr>
+<td><code>YES=1</code></td>
+<td>Do not ask for confirmation.</td>
+</tr>
+</tbody>
+</table>
+<p>Arguments after the script name go to
+<code>pipeline/run_pipeline.py</code>; see its <code>--help</code> for
+the number of samples per attempt, the restart rules and the other
+options. Local settings such as the port of the Lean server and the
+number of Lean workers go in <code>config.env</code>; copy
+<code>config.env.example</code> to start. The Lean server of this
+checkout listens on <code>localhost:8100</code> by default, and
+<code>run.sh</code> refuses to reuse or stop any server already on that
+port. Concurrent runs use distinct <code>LEAN_SERVER_PORT</code> values;
+each run stops only its own driver, server and worker processes. With
+<code>KEEP_SERVER=1</code>, stop the retained server explicitly using
+<code>scripts/stop_kimina_server.sh &lt;port&gt;</code>.</p>
+<h3 id="output">Output</h3>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>results/&lt;run&gt;/generation_&lt;t&gt;/</code></td>
+<td>After each completed generation: <code>consolidated.lean</code> (the
+complete Lean file, ending with the runtime theorem),
+<code>accepted_declarations.lean</code>, <code>handoff.lean</code>,
+<code>summary.json</code>.</td>
+</tr>
+<tr>
+<td><code>checkpoints/&lt;run&gt;/</code></td>
+<td>A checkpoint at every newly passed stage, and one per hour.</td>
+</tr>
+<tr>
+<td><code>pipeline/prompt_logs/&lt;run&gt;/</code></td>
+<td>Every prompt and response.</td>
+</tr>
+<tr>
+<td><code>results/headless_usage_*.jsonl</code></td>
+<td><code>headless</code> backends: tokens, reported cost and duration
+of every call.</td>
+</tr>
+<tr>
+<td><code>logs/</code></td>
+<td>The log of the Lean server.</td>
+</tr>
+</tbody>
+</table>
+<p>Logging to Weights &amp; Biases is offline by default; a run is then
+named <code>local-&lt;time&gt;-&lt;id&gt;</code>. Set
+<code>WANDB_MODE=online</code> and <code>WANDB_ENTITY</code> to change
+that.</p>
+<h2 id="cost">Cost</h2>
+<p>A run makes tens to hundreds of model calls. Every prompt is long
+(about 45,000 characters or more, most of it the description of the
+framework and the library), and the responses contain complete Lean
+proofs.</p>
+<ul>
+<li><strong>In the paper</strong>, the completed runs with frontier
+models generated between 144k and 538k output tokens for one generation,
+396k for three generations and 1.1M for five (<a
+href="runs/README.md"><code>runs/README.md</code></a> has the figure for
+every run). There, one interactive session answered all prompts of a
+run.</li>
+<li><strong>One completed <code>headless</code> trial</strong> on
+OneMax, with Claude Opus 5.5 at effort <code>high</code>, made 41 CLI
+calls (including five failed requests), generated 726,688 output tokens
+and reported $26.84 at list prices. It started on 1 December, stopped
+after a network failure at stage 26, and completed from its checkpoint
+on 10 December. The final three stages needed three more calls, costing
+about $2.02. Every call used a fresh context. The <a
+href="verification/2026-12-10-resumed-onemax/README.md">proof,
+independent check and usage record</a> are included; this completed
+example is separate from the stopped release-debugging trials described
+there.</li>
+<li><strong>A run may not finish.</strong> A design can be dropped
+because its proof is not found, and the pipeline then backtracks or
+restarts. There is no upper bound on the cost of a run other than the
+one you set.</li>
+</ul>
+<p>To control the cost:</p>
+<ul>
+<li>Start with OneMax (<code>onemax</code>), LeadingOnes
+(<code>lo</code>) or Jump_k (<code>jump_k</code>), the cheapest problems
+in the paper.</li>
+<li>Set <code>MAX_COST_USD</code>. The run stops when the cost reported
+by the CLI reaches the amount. This is the CLI's own estimate, it is
+checked before each call, and it counts from zero when a run is
+resumed.</li>
+<li>A stopped run can be continued from its last checkpoint with
+<code>RESUME</code>.</li>
+<li>The reported cost of every call is appended to
+<code>results/headless_usage_*.jsonl</code> during the run, and the
+totals are printed when it ends.</li>
+</ul>
+<p>Who is billed: with <code>BACKEND=headless</code>, the
+<code>claude</code> CLI authenticates as it would in your shell. If
+<code>ANTHROPIC_API_KEY</code> is set, calls are billed to that API
+account; otherwise the CLI uses its own login.
+<code>CLAUDE_AUTH=subscription</code> removes the API key from the CLI's
+environment, so that an API account is never billed by accident; check
+that the terms of your plan allow automated use. <code>run.sh</code>
+prints which of these applies before it asks for confirmation.</p>
+<h2 id="docker">Docker</h2>
+<p>Docker replaces the whole <a href="#setup">Setup</a> section: the
+image contains Lean, Mathlib, the Lean REPL, the Leanec4 library,
+kimina-lean-server and the driver, all built. The ARM64 image passed the
+smoke test and all 44 regression tests with 8 GB assigned to Docker
+Desktop; the <a
+href="verification/2026-12-10-container/README.md">container validation
+record</a> includes the test output. Docker reports about 12 GB of disk
+use for that image; allow additional space for intermediate layers when
+building it locally.</p>
+<p>The release image is named <code>pklehre/algleaner:0.1.0</code>. To
+run the prebuilt Linux ARM64 image's smoke test, with no model call or
+API key:</p>
+<div class="sourceCode" id="cb9"><pre class="sourceCode sh"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> pklehre/algleaner:0.1.0</span></code></pre></div>
+<p>To build locally and select other saved results:</p>
+<div class="sourceCode" id="cb10"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> build <span class="at">-t</span> algleaner .            <span class="co"># once; includes the compiled Lean dependencies</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Check the installation and re-check results of the paper. No model is called.</span></span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> algleaner                                   <span class="co"># smoke test</span></span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> algleaner scripts/check_runs.sh runs/02_LeadingOnes_Opus55</span>
+<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> algleaner scripts/check_runs.sh             <span class="co"># every run</span></span></code></pre></div>
+<p>To run the pipeline with the default backend, the image also needs
+the Claude Code CLI. It is third-party software, so it is only installed
+when you ask for it at build time:</p>
+<div class="sourceCode" id="cb11"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> build <span class="at">--build-arg</span> WITH_CLAUDE_CLI=1 <span class="at">-t</span> algleaner .</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> out/results out/checkpoints</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="ex">docker</span> run <span class="at">--rm</span> <span class="at">-it</span> <span class="dt">\</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">-e</span> ANTHROPIC_API_KEY <span class="at">-e</span> MODEL=claude-opus-5-5 <span class="at">-e</span> PROBLEM=onemax <span class="at">-e</span> MAX_COST_USD=30 <span class="dt">\</span></span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">-v</span> <span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/out/results:/home/runner/app/results&quot;</span> <span class="dt">\</span></span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">-v</span> <span class="st">&quot;</span><span class="va">$PWD</span><span class="st">/out/checkpoints:/home/runner/app/checkpoints&quot;</span> <span class="dt">\</span></span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    algleaner ./run.sh</span></code></pre></div>
+<p><code>-e ANTHROPIC_API_KEY</code> passes the key from your shell into
+the container; no credentials are stored in the image. <code>-it</code>
+is needed because <code>run.sh</code> asks for confirmation (or add
+<code>-e YES=1</code>). The results and checkpoints appear in
+<code>out/</code> on your machine, and
+<code>-e RESUME=checkpoints/&lt;run-name&gt;</code> continues a stopped
+run. <code>-e BACKEND=human</code> runs the pipeline without a model and
+works in either image.</p>
+<p>Each Lean worker needs several GB of memory, so raise the memory
+limit of Docker Desktop if it is low.</p>
+<h2 id="your-own-problem">Your own problem</h2>
+<p>The only problem-specific input is a <em>problem card</em>: a Lean
+file with three sections, which are spliced into the pipeline file. You
+can have a card written from a description in English, or write one by
+hand.</p>
+<h3 id="from-a-description-in-english">From a description in
+English</h3>
+<div class="sourceCode" id="cb12"><pre
+class="sourceCode sh"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="va">MODEL</span><span class="op">=</span>claude-opus-5-5 <span class="ex">./write_card.sh</span> examples/project_selection.txt</span></code></pre></div>
+<p><a href="write_card.sh"><code>write_card.sh</code></a> takes a plain
+text file that describes an optimisation problem and writes a problem
+card for it. A language model works through a small pipeline of three
+stages, <a
+href="lean/problems/pipeline_problem_card.lean"><code>pipeline_problem_card.lean</code></a>:</p>
+<ol type="1">
+<li><strong>A formalisation, in prose.</strong> The model decides what
+an instance is, which instances are admissible, what the objective is,
+and how a string of n bits encodes a solution. It has to say where each
+sentence of the description went, and which ambiguities it resolved and
+how.</li>
+<li><strong>Five Lean definitions:</strong> the instance type, the
+admissible instances, the objective, the problem class and one concrete
+instance. Lean checks them.</li>
+<li><strong>Five theorems</strong> about those definitions, checked by
+Lean. Four of them rule out a formalisation that makes the problem
+trivial: the objective is not constant, no single answer is optimal for
+every instance, two instances differ somewhere, and an optimum exists.
+The fifth is a fact that the design pipeline needs later.</li>
+</ol>
+<p>The script then writes
+<code>lean/problems/cards/project_selection.lean</code> and checks with
+Lean that the card compiles where the design pipeline will use it. After
+that,
+<code>MODEL=claude-opus-5-5 PROBLEM=project_selection ./run.sh</code>
+designs an algorithm for the problem.</p>
+<ul>
+<li><strong>Read the card before you use it.</strong> Lean checks that
+the card is well-typed and that the five theorems hold. It cannot check
+that the definitions mean what your text says. The card starts with the
+model's own account of how it read the description.</li>
+<li><strong>What to put in the description:</strong> what is being
+decided, what data an instance consists of, the restrictions, the goal
+(largest or smallest), and what is unknown to the algorithm. <a
+href="examples/project_selection.txt"><code>examples/project_selection.txt</code></a>
+is a short example, and <a
+href="examples/fibre_network.txt"><code>examples/fibre_network.txt</code></a>
+a longer one with restrictions. Say explicitly what happens in edge
+cases; where the text is silent, the model has to choose.</li>
+<li><strong>Limits.</strong> A solution must be expressible as n bits,
+and the five theorems must hold for every problem size n ≥ 2. A problem
+that is trivial for small n needs its description, or the admissible
+instances, adjusted.</li>
+<li><strong>Without a model:</strong>
+<code>BACKEND=human ./write_card.sh my_problem.txt</code> prints the
+three prompts and takes pasted answers.</li>
+<li>The settings of <code>run.sh</code> apply (<code>MODEL</code>,
+<code>EFFORT</code>, <code>MAX_COST_USD</code>, ...). The writer runs 3
+stages where a design run has 28.</li>
+</ul>
+<p>The card that Claude Opus 5.5 wrote from the fibre network
+description is included as <a
+href="lean/problems/cards/fibre_network.lean"><code>lean/problems/cards/fibre_network.lean</code></a>.
+The description is the minimum spanning tree problem without its name:
+the model labelled the villages by natural numbers, counted the separate
+groups, and scored a plan by the number of groups first and the cost
+second. That run took 9 model calls and 30 minutes, at about 5.60
+dollars list price; one call was wasted and the definitions needed a
+second pass.</p>
+<p>This front end is newer and less tested than the design pipeline.
+Expect to revise the description once or twice.</p>
+<h3 id="by-hand">By hand</h3>
+<ol type="1">
+<li>Copy <a
+href="lean/problems/cards/onemax.lean"><code>lean/problems/cards/onemax.lean</code></a>,
+the smallest card.</li>
+<li>In <code>@problem_binding</code>, define <code>problemClass</code>
+(the class of functions to optimise over bitstrings) and
+<code>problemWitness</code> (one instance of it). This is Lean, and it
+is compiled into every stage.</li>
+<li>In <code>@problem_facts</code>, write what the model should be told
+about the objective. This is the only description of the problem the
+model sees.</li>
+<li>Run it:
+<code>PROBLEM=path/to/your_card.lean BACKEND=human ./run.sh</code> shows
+the first prompt without calling a model.</li>
+</ol>
+<p><a
+href="lean/problems/PIPELINE_FORMAT.md"><code>lean/problems/PIPELINE_FORMAT.md</code></a>
+describes the cards and the annotations of the pipeline files.</p>
+<p>Every guarantee the pipeline produces is relative to the card. Lean
+checks that the final theorem follows from the definitions on the card;
+it cannot check that those definitions say what you meant. The runtime
+counts queries to the objective, not computation between queries, and
+search points are bitstrings.</p>
+<h2 id="layout">Layout</h2>
+<pre><code>run.sh                       start the Lean server and run the pipeline (BACKEND, MODEL, PROBLEM, ...)
+run_human.sh                 the same with the human backend
+write_card.sh                from a description in English to a problem card (see &quot;Your own problem&quot;)
+pipeline/                    Python driver
+  run_pipeline.py              entry point (argument parsing, generations, checkpoints)
+  lean_pipeline.py             parses the annotated pipeline file and problem cards into stages
+  alg_search_problem.py        stage/problem-chain logic (attempts, backtracking, logging)
+  llm_lean.py                  sampling, Lean checking, correction rounds, selection
+  llm_backends.py              model backends
+  prompting.py                 formal-stage prompts and Lean error rendering
+  lean_checker.py              client for kimina-lean-server
+  lean_utils.py                import hoisting, declaration extraction via `lake exe list_decls`
+  write_card.py                used by write_card.sh: builds the card and checks it with Lean
+  checkpoint.py, luby.py, mem_monitor.py
+scripts/
+  setup_lean.sh                fetch Mathlib + REPL, patch and build the REPL, build Leanec4
+  setup_kimina.sh              clone and patch kimina-lean-server, install it
+  smoke_test.sh                check the installation without a model
+  check_runs.sh, check_runs.py verify saved artefacts with Lean and produce a JSON report
+  check_kimina.py              the same verification policy through the Lean server
+  verification.py             shared theorem-presence, axiom and outcome checks
+  tests/                      verification regression tests
+  select_library.sh            switch between the two library versions (see runs/README.md)
+  start_kimina_server.sh, stop_kimina_server.sh, gen_init_repls.py
+lean/                        Lean project (Lean v4.9.0-rc1, Mathlib d1d1e4b72)
+  Leanec4/                     the library (it keeps its working name); ListDecls.lean is a tool
+                               used by the driver
+  library_versions/            the two versions of the two modules that changed during the experiments
+  problems/
+    pipeline_optimisation_v2.lean   the staged pipeline (28 stages)
+    pipeline_optimisation.lean, pipeline_claude_opus_48_split_v9.lean, ..._v8.lean
+                                    earlier versions, used by some runs of the paper
+    pipeline_optimisation_zeroshot.lean   one-stage zero-shot ablation
+    pipeline_problem_card.lean      three stages that formalise a problem described in English
+    cards/                          problem cards (select with PROBLEM=&lt;name&gt;)
+    PIPELINE_FORMAT.md              the annotations used in pipeline files
+  patch-repl.sh                stdout-flush patch for the Lean REPL
+examples/                    problem descriptions in English, as input for write_card.sh
+runs/                        the Lean files of the 21 runs reported in the paper
+verification/                dated full-collection reports, source fingerprints and an integrity checker
+docs/                        an introduction for a general audience (Jekyll page)
+  assets/logo/                 the logo: for light pages, for dark pages, on a white card, and as an icon
+third_party/
+  kimina-split-keep-mathlib-imports.patch   local patch for kimina-lean-server
+Dockerfile, CITATION.cff, LICENSE, NOTICE</code></pre>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li><strong>One family of problems.</strong> Candidate answers are
+strings of n bits, and the cost of an algorithm is the number of
+candidates it asks about, not the computation in between. Two of the 12
+completed runs exploit this: they first learn the problem instance by
+asking questions, and then solve it with computation that is not
+counted.</li>
+<li><strong>The problem statement is trusted.</strong> Lean checks that
+the final theorem follows from the definitions on the problem card. It
+cannot check that those definitions say what was meant.</li>
+<li><strong>Frontier models only.</strong> Only the strongest models
+completed the pipeline in our experiments. Open-weight models completed
+none of 14 runs on OneMax.</li>
+<li><strong>Loose bounds.</strong> The proven bounds are correct but not
+always tight. The pipeline exposes a simplified drift theorem to the
+model.</li>
+<li><strong>An old toolchain.</strong> The Lean toolchain and Mathlib
+are from June 2024. The library and the pipeline have not been ported to
+a current Mathlib.</li>
+<li><strong>Few repetitions.</strong> Runs are expensive, so most
+configurations in the paper were run once.</li>
+</ul>
+<h2 id="citation">Citation</h2>
+<div class="sourceCode" id="cb14"><pre
+class="sourceCode bibtex"><code class="sourceCode bibtex"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="va">@article</span>{<span class="ot">lehre2026agentic</span>,</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">title</span>   = {Agentic Algorithm Design: {LLMs} that Propose, Formalise, and Prove Runtime</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>             Bounds for Evolutionary Algorithms in {Lean}},</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="dt">author</span>  = {Lehre, Per Kristian},</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="dt">journal</span> = {arXiv preprint arXiv:2610.35595},</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="dt">year</span>    = {2026}</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div>
+<h2 id="licence">Licence</h2>
+<p>Apache License 2.0; see <a href="LICENSE"><code>LICENSE</code></a>
+and <a href="NOTICE"><code>NOTICE</code></a>. Included third-party
+material retains its applicable notices, including the <a
+href="third_party/licenses/DeepSeek-Prover-V1.5-MIT.txt">DeepSeek MIT
+notice</a>. Project source files carry copyright and SPDX licence
+identifiers. The notices in generated Lean outputs identify AlgLeaner
+contributions; model and experiment provenance remain in the run
+records. <a href="verification/source-notices.json">Recorded header
+additions</a> allow the pre-header bytes of archived Lean files to be
+recovered exactly.</p>
+<h2 id="acknowledgements">Acknowledgements</h2>
+<p>The driver started from <a
+href="https://github.com/Goedel-LM/Goedel-Prover-V2">Goedel-Prover-V2</a>
+(Apache-2.0) and retains adapted proof-result handling in <a
+href="pipeline/lean_checker.py"><code>pipeline/lean_checker.py</code></a>
+and prompt text, code extraction and error-feedback conventions in <a
+href="pipeline/prompting.py"><code>pipeline/prompting.py</code></a>. The
+proof-result acceptance condition also originates in <a
+href="https://github.com/deepseek-ai/DeepSeek-Prover-V1.5">DeepSeek-Prover-V1.5</a>
+(MIT). <a href="NOTICE"><code>NOTICE</code></a> records the source
+revisions, retained portions and local modifications. The discovery
+archive preserves the original prompts used in the experiments,
+including the inherited correction text. Lean checking uses <a
+href="https://github.com/project-numina/kimina-lean-server">kimina-lean-server</a>
+(MIT) and the <a
+href="https://github.com/leanprover-community/repl">Lean REPL</a>. The
+library builds on <a
+href="https://github.com/leanprover-community/mathlib4">Mathlib</a>.</p>
+<p>This research was partly supported by a Turing AI Fellowship (EPSRC
+grant ref EP/V025562/1). Calculations were performed using the Sulis
+Tier 2 HPC platform hosted by the Scientific Computing Research
+Technology Platform at the University of Warwick. Sulis is funded by
+EPSRC Grant EP/T022108/1 and the HPC Midlands+ consortium. The author
+also acknowledges the use of resources provided by the Isambard-AI
+National AI Research Resource (AIRR). Isambard-AI is operated by the
+University of Bristol and is funded by the UK Government's Department
+for Science, Innovation and Technology (DSIT) via UK Research and
+Innovation; and the Science and Technology Facilities Council
+[ST/AIRR/I-A-I/1023].</p>
+</body>
+</html>

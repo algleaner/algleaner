@@ -1,0 +1,233 @@
+{
+  "schema_version": 1,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "artifacts": [
+    {
+      "path": "runs/01_OneMax_Opus5/final.lean",
+      "run": 1,
+      "generation": 1,
+      "library": "legacy",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "proved"
+    },
+    {
+      "path": "runs/02_LeadingOnes_Opus55/final.lean",
+      "run": 2,
+      "generation": 1,
+      "library": "current",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "proved"
+    },
+    {
+      "path": "runs/03_LeadingOnes_e-1_lemma_Opus55/final.lean",
+      "run": 3,
+      "generation": 1,
+      "library": "current",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "proved"
+    },
+    {
+      "path": "runs/04_Jumpk_Opus55/final.lean",
+      "run": 4,
+      "generation": 1,
+      "library": "current",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "proved"
+    },
+    {
+      "path": "runs/05_Jumpk_e-1_lemma_Opus55/generations/generation_1/final.lean",
+      "run": 5,
+      "generation": 1,
+      "library": "current",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "proved"
+    },
+    {
+      "path": "runs/05_Jumpk_e-1_lemma_Opus55/generations/generation_2/final.lean",
+      "run": 5,
+      "generation": 2,
+      "library": "current",
+      "runtime_theorem": "algorithm2_runtime",
+      "runtime_proof": "proved"
+    },
+    {
+      "path": "runs/05_Jumpk_e-1_lemma_Opus55/final.lean",
+      "run": 5,
+      "generation": 3,
+      "library": "current",
+      "runtime_theorem": "algorithm3_runtime",
+      "runtime_proof": "proved"
+    },
+    {
+      "path": "runs/06_CycleUncover_Fable51/final.lean",
+      "run": 6,
+      "generation": 1,
+      "library": "legacy",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "proved"
+    },
+    {
+      "path": "runs/07_WellCoveredVC_Fable51/final.lean",
+      "run": 7,
+      "generation": 1,
+      "library": "current",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "proved"
+    },
+    {
+      "path": "runs/08_WellCoveredVC_anonymised_card_Fable51/final.lean",
+      "run": 8,
+      "generation": 1,
+      "library": "current",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "absent"
+    },
+    {
+      "path": "runs/09_WellCoveredVC_anonymised_card_Opus55/final.lean",
+      "run": 9,
+      "generation": 1,
+      "library": "current",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "proved"
+    },
+    {
+      "path": "runs/10_VertexCover_flat_fitness_Fable51/final.lean",
+      "run": 10,
+      "generation": 1,
+      "library": "legacy",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "proved"
+    },
+    {
+      "path": "runs/11_BandwidthVC_flat_fitness_Fable51/final.lean",
+      "run": 11,
+      "generation": 1,
+      "library": "legacy",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "proved"
+    },
+    {
+      "path": "runs/12_BandwidthVC_Fable51/final.lean",
+      "run": 12,
+      "generation": 1,
+      "library": "current",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "absent"
+    },
+    {
+      "path": "runs/13_BandwidthVC_Fable51_second_session/final.lean",
+      "run": 13,
+      "generation": 1,
+      "library": "current",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "absent"
+    },
+    {
+      "path": "runs/14_BandwidthVC_Opus55/final.lean",
+      "run": 14,
+      "generation": 1,
+      "library": "current",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "proved"
+    },
+    {
+      "path": "runs/15_SubmodularMin_integer_valued_Opus55/generations/generation_1/final.lean",
+      "run": 15,
+      "generation": 1,
+      "library": "current",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "proved"
+    },
+    {
+      "path": "runs/15_SubmodularMin_integer_valued_Opus55/generations/generation_2/final.lean",
+      "run": 15,
+      "generation": 2,
+      "library": "current",
+      "runtime_theorem": "algorithm2_runtime",
+      "runtime_proof": "proved"
+    },
+    {
+      "path": "runs/15_SubmodularMin_integer_valued_Opus55/generations/generation_3/final.lean",
+      "run": 15,
+      "generation": 3,
+      "library": "current",
+      "runtime_theorem": "algorithm3_runtime",
+      "runtime_proof": "proved"
+    },
+    {
+      "path": "runs/15_SubmodularMin_integer_valued_Opus55/generations/generation_4/final.lean",
+      "run": 15,
+      "generation": 4,
+      "library": "current",
+      "runtime_theorem": "algorithm4_runtime",
+      "runtime_proof": "proved"
+    },
+    {
+      "path": "runs/15_SubmodularMin_integer_valued_Opus55/final.lean",
+      "run": 15,
+      "generation": 5,
+      "library": "current",
+      "runtime_theorem": "algorithm5_runtime",
+      "runtime_proof": "proved"
+    },
+    {
+      "path": "runs/16_CycleUncover_Fable51_zeroshot/final.lean",
+      "run": 16,
+      "generation": 1,
+      "library": "current",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "proved",
+      "additional_theorems": [
+        "runtimeBound1_beats_random_search"
+      ]
+    },
+    {
+      "path": "runs/17_CycleUncover_Sonnet/final.lean",
+      "run": 17,
+      "generation": 1,
+      "library": "current",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "absent"
+    },
+    {
+      "path": "runs/18_BandwidthVC_Fable51_zeroshot/final.lean",
+      "run": 18,
+      "generation": 1,
+      "library": "current",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "admitted",
+      "additional_theorems": [
+        "runtimeBound1_beats_random_search"
+      ],
+      "sorry_warnings": 1
+    },
+    {
+      "path": "runs/19_OneMax_GoedelProverV2_Gemma4_run1/final.lean",
+      "run": 19,
+      "generation": 1,
+      "library": "current",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "absent"
+    },
+    {
+      "path": "runs/20_OneMax_GoedelProverV2_Gemma4_run2/final.lean",
+      "run": 20,
+      "generation": 1,
+      "library": "current",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "absent"
+    },
+    {
+      "path": "runs/21_OneMax_GoedelProverV2_Gemma4_run3/final.lean",
+      "run": 21,
+      "generation": 1,
+      "library": "current",
+      "runtime_theorem": "algorithm1_runtime",
+      "runtime_proof": "absent"
+    }
+  ]
+}

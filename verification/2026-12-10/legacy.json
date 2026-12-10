@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "checker": "lake",
+  "generated_at": "2026-12-10T16:10:00.960088+00:00",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "counts": {
+    "VERIFIED": 4,
+    "EXPECTED_INCOMPLETE": 0,
+    "FAILED": 0
+  },
+  "matches_expectations": true,
+  "all_verified": true,
+  "require_verified": false,
+  "ok": true,
+  "operational_errors": [],
+  "results": [
+    {
+      "file": "runs/01_OneMax_Opus5/final.lean",
+      "library": "legacy",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 168.1,
+      "sha256": "9788d25c350b11ec86816f80e2e820f89f2a91d8b9c7eb4792a0d3a841bd3df0",
+      "reasons": []
+    },
+    {
+      "file": "runs/06_CycleUncover_Fable51/final.lean",
+      "library": "legacy",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 805.1,
+      "sha256": "0e80122df445688404827967947d72f8921f4c45e805ea8b246f46d33f89edbe",
+      "reasons": []
+    },
+    {
+      "file": "runs/10_VertexCover_flat_fitness_Fable51/final.lean",
+      "library": "legacy",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 30.3,
+      "sha256": "c2773529a52327712e154ffcf3cd48349382ba2f7f69394af0b92b0eda5bc305",
+      "reasons": []
+    },
+    {
+      "file": "runs/11_BandwidthVC_flat_fitness_Fable51/final.lean",
+      "library": "legacy",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 34.7,
+      "sha256": "8190fee248ade7ce662ce42417266536fc4615c5c5b1837d56d9f31723341d00",
+      "reasons": []
+    }
+  ],
+  "selected_artifacts": 4
+}

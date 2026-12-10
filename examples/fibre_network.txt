@@ -1,0 +1,23 @@
+A rural district wants to connect its villages to a fibre-optic network.
+
+A survey has identified n possible cable routes. Each route runs between two different villages,
+and each has a laying cost, which is a positive amount of money. Several routes may run between
+the same pair of villages. The villages, the routes and the costs come from the survey, and they
+differ from district to district. There are at least two villages, and the surveyed routes are
+sufficient in the following sense: if all n routes were laid, a signal could travel from every
+village to every other village, possibly passing through other villages on the way.
+
+A plan says, for each of the n routes, whether it is laid or not. Under a plan, two villages
+belong to the same group if a signal can travel from one to the other along laid routes, possibly
+through other villages. A plan therefore splits the villages into one or more separate groups.
+
+The district compares plans as follows. A plan that leaves fewer separate groups is always better
+than a plan that leaves more. Of two plans that leave the same number of groups, the one whose
+laid routes cost less in total is better.
+
+The goal is to find a best plan: one that joins all villages into a single group and, among such
+plans, has the smallest total cost.
+
+The search for a plan is carried out without access to the survey. Which villages a route joins
+and what it costs are not known. The only way to learn about them is to propose a plan and be
+told a score that reflects the comparison above.

@@ -1,0 +1,321 @@
+[
+  {
+    "file": "checkpoints/latest.json.gz",
+    "original_name": "latest.pkl.gz",
+    "saved_at": 1789310802.2674508,
+    "reasons": [
+      "best-level-27"
+    ],
+    "current_stage_index": 27,
+    "last_round": 71,
+    "last_check_complete": true
+  },
+  {
+    "file": "checkpoints/level_00.json.gz",
+    "original_name": "level_00.pkl.gz",
+    "saved_at": 1789301556.317568,
+    "reasons": [
+      "best-level-0"
+    ],
+    "current_stage_index": 0,
+    "last_round": 0,
+    "last_check_complete": null
+  },
+  {
+    "file": "checkpoints/level_01.json.gz",
+    "original_name": "level_01.pkl.gz",
+    "saved_at": 1789301736.26417,
+    "reasons": [
+      "best-level-1"
+    ],
+    "current_stage_index": 1,
+    "last_round": 1,
+    "last_check_complete": false
+  },
+  {
+    "file": "checkpoints/level_02.json.gz",
+    "original_name": "level_02.pkl.gz",
+    "saved_at": 1789302312.733595,
+    "reasons": [
+      "best-level-2"
+    ],
+    "current_stage_index": 2,
+    "last_round": 3,
+    "last_check_complete": null
+  },
+  {
+    "file": "checkpoints/level_03.json.gz",
+    "original_name": "level_03.pkl.gz",
+    "saved_at": 1789302543.183307,
+    "reasons": [
+      "best-level-3"
+    ],
+    "current_stage_index": 3,
+    "last_round": 4,
+    "last_check_complete": false
+  },
+  {
+    "file": "checkpoints/level_04.json.gz",
+    "original_name": "level_04.pkl.gz",
+    "saved_at": 1789302813.266721,
+    "reasons": [
+      "best-level-4"
+    ],
+    "current_stage_index": 4,
+    "last_round": 6,
+    "last_check_complete": null
+  },
+  {
+    "file": "checkpoints/level_05.json.gz",
+    "original_name": "level_05.pkl.gz",
+    "saved_at": 1789303237.732501,
+    "reasons": [
+      "best-level-5"
+    ],
+    "current_stage_index": 5,
+    "last_round": 7,
+    "last_check_complete": null
+  },
+  {
+    "file": "checkpoints/level_06.json.gz",
+    "original_name": "level_06.pkl.gz",
+    "saved_at": 1789303516.5948422,
+    "reasons": [
+      "best-level-6"
+    ],
+    "current_stage_index": 6,
+    "last_round": 8,
+    "last_check_complete": false
+  },
+  {
+    "file": "checkpoints/level_07.json.gz",
+    "original_name": "level_07.pkl.gz",
+    "saved_at": 1789305115.780153,
+    "reasons": [
+      "best-level-7"
+    ],
+    "current_stage_index": 7,
+    "last_round": 43,
+    "last_check_complete": null
+  },
+  {
+    "file": "checkpoints/level_08.json.gz",
+    "original_name": "level_08.pkl.gz",
+    "saved_at": 1789305261.238436,
+    "reasons": [
+      "best-level-8"
+    ],
+    "current_stage_index": 8,
+    "last_round": 44,
+    "last_check_complete": null
+  },
+  {
+    "file": "checkpoints/level_09.json.gz",
+    "original_name": "level_09.pkl.gz",
+    "saved_at": 1789305371.965727,
+    "reasons": [
+      "best-level-9"
+    ],
+    "current_stage_index": 9,
+    "last_round": 45,
+    "last_check_complete": null
+  },
+  {
+    "file": "checkpoints/level_10.json.gz",
+    "original_name": "level_10.pkl.gz",
+    "saved_at": 1789305476.750892,
+    "reasons": [
+      "best-level-10"
+    ],
+    "current_stage_index": 10,
+    "last_round": 46,
+    "last_check_complete": null
+  },
+  {
+    "file": "checkpoints/level_11.json.gz",
+    "original_name": "level_11.pkl.gz",
+    "saved_at": 1789305575.907189,
+    "reasons": [
+      "best-level-11"
+    ],
+    "current_stage_index": 11,
+    "last_round": 47,
+    "last_check_complete": null
+  },
+  {
+    "file": "checkpoints/level_12.json.gz",
+    "original_name": "level_12.pkl.gz",
+    "saved_at": 1789305768.6467059,
+    "reasons": [
+      "best-level-12"
+    ],
+    "current_stage_index": 12,
+    "last_round": 48,
+    "last_check_complete": null
+  },
+  {
+    "file": "checkpoints/level_13.json.gz",
+    "original_name": "level_13.pkl.gz",
+    "saved_at": 1789305784.4868119,
+    "reasons": [
+      "best-level-13"
+    ],
+    "current_stage_index": 13,
+    "last_round": 49,
+    "last_check_complete": false
+  },
+  {
+    "file": "checkpoints/level_14.json.gz",
+    "original_name": "level_14.pkl.gz",
+    "saved_at": 1789306234.948511,
+    "reasons": [
+      "best-level-14"
+    ],
+    "current_stage_index": 14,
+    "last_round": 52,
+    "last_check_complete": false
+  },
+  {
+    "file": "checkpoints/level_15.json.gz",
+    "original_name": "level_15.pkl.gz",
+    "saved_at": 1789306727.6439931,
+    "reasons": [
+      "best-level-15"
+    ],
+    "current_stage_index": 15,
+    "last_round": 55,
+    "last_check_complete": null
+  },
+  {
+    "file": "checkpoints/level_16.json.gz",
+    "original_name": "level_16.pkl.gz",
+    "saved_at": 1789306873.2818592,
+    "reasons": [
+      "best-level-16"
+    ],
+    "current_stage_index": 16,
+    "last_round": 56,
+    "last_check_complete": null
+  },
+  {
+    "file": "checkpoints/level_17.json.gz",
+    "original_name": "level_17.pkl.gz",
+    "saved_at": 1789306989.5932071,
+    "reasons": [
+      "best-level-17"
+    ],
+    "current_stage_index": 17,
+    "last_round": 57,
+    "last_check_complete": null
+  },
+  {
+    "file": "checkpoints/level_18.json.gz",
+    "original_name": "level_18.pkl.gz",
+    "saved_at": 1789307255.6364758,
+    "reasons": [
+      "best-level-18"
+    ],
+    "current_stage_index": 18,
+    "last_round": 58,
+    "last_check_complete": null
+  },
+  {
+    "file": "checkpoints/level_19.json.gz",
+    "original_name": "level_19.pkl.gz",
+    "saved_at": 1789307359.088953,
+    "reasons": [
+      "best-level-19"
+    ],
+    "current_stage_index": 19,
+    "last_round": 59,
+    "last_check_complete": null
+  },
+  {
+    "file": "checkpoints/level_20.json.gz",
+    "original_name": "level_20.pkl.gz",
+    "saved_at": 1789307653.453495,
+    "reasons": [
+      "best-level-20"
+    ],
+    "current_stage_index": 20,
+    "last_round": 60,
+    "last_check_complete": false
+  },
+  {
+    "file": "checkpoints/level_21.json.gz",
+    "original_name": "level_21.pkl.gz",
+    "saved_at": 1789308139.10056,
+    "reasons": [
+      "best-level-21"
+    ],
+    "current_stage_index": 21,
+    "last_round": 63,
+    "last_check_complete": null
+  },
+  {
+    "file": "checkpoints/level_22.json.gz",
+    "original_name": "level_22.pkl.gz",
+    "saved_at": 1789308285.6755111,
+    "reasons": [
+      "best-level-22"
+    ],
+    "current_stage_index": 22,
+    "last_round": 64,
+    "last_check_complete": null
+  },
+  {
+    "file": "checkpoints/level_23.json.gz",
+    "original_name": "level_23.pkl.gz",
+    "saved_at": 1789309520.5823019,
+    "reasons": [
+      "best-level-23"
+    ],
+    "current_stage_index": 23,
+    "last_round": 65,
+    "last_check_complete": false
+  },
+  {
+    "file": "checkpoints/level_24.json.gz",
+    "original_name": "level_24.pkl.gz",
+    "saved_at": 1789310136.747178,
+    "reasons": [
+      "best-level-24"
+    ],
+    "current_stage_index": 24,
+    "last_round": 68,
+    "last_check_complete": null
+  },
+  {
+    "file": "checkpoints/level_25.json.gz",
+    "original_name": "level_25.pkl.gz",
+    "saved_at": 1789310448.3572228,
+    "reasons": [
+      "best-level-25"
+    ],
+    "current_stage_index": 25,
+    "last_round": 69,
+    "last_check_complete": null
+  },
+  {
+    "file": "checkpoints/level_26.json.gz",
+    "original_name": "level_26.pkl.gz",
+    "saved_at": 1789310645.38978,
+    "reasons": [
+      "best-level-26"
+    ],
+    "current_stage_index": 26,
+    "last_round": 70,
+    "last_check_complete": null
+  },
+  {
+    "file": "checkpoints/level_27.json.gz",
+    "original_name": "level_27.pkl.gz",
+    "saved_at": 1789310802.2674508,
+    "reasons": [
+      "best-level-27"
+    ],
+    "current_stage_index": 27,
+    "last_round": 71,
+    "last_check_complete": true
+  }
+]

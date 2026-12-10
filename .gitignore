@@ -1,0 +1,48 @@
+# Lean build output and fetched dependencies
+lean/.lake/
+*.olean
+*.ilean
+
+# kimina-lean-server checkout (created by scripts/setup_kimina.sh)
+third_party/kimina-lean-server/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv*/
+
+# Run outputs
+checkpoints/
+results/
+logs/
+pipeline/prompt_logs/
+prompt_logs/
+wandb/
+*.log
+
+.DS_Store
+
+# Local PDF exports; not part of the release.
+/README.pdf
+/all-markdown-files.pdf
+
+# Local settings and Lean scratch files
+config.env
+lean/tmp/
+# Written by scripts/select_library.sh while the legacy library version is selected
+lean/.library_version
+# Suggested host directory for the outputs of Docker runs
+out/
+
+# written by the driver into the working directory at the end of a run
+final_pipeline_output.lean
+
+# Deliberately published evidence for the row-11 discovery case study.
+!runs/11_BandwidthVC_flat_fitness_Fable51/discovery/logs/
+!runs/11_BandwidthVC_flat_fitness_Fable51/discovery/logs/**
+!runs/11_BandwidthVC_flat_fitness_Fable51/discovery/checkpoints/
+!runs/11_BandwidthVC_flat_fitness_Fable51/discovery/checkpoints/**
+
+# local Jekyll build of the website page
+docs/_site/

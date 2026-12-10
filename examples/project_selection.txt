@@ -1,0 +1,14 @@
+A company has a list of n candidate projects and must decide which of them to carry out.
+
+Each project has a net profit: the money it brings in minus what it costs. The net profit of a
+project can be positive or negative, but it is never exactly zero. The net profits are fixed
+numbers, one per project, and they differ from one company to the other.
+
+A plan says, for every project, whether it is carried out or not. The total profit of a plan is
+the sum of the net profits of the projects that are carried out. A plan that carries out no
+project has total profit zero.
+
+The goal is to find a plan with the largest possible total profit.
+
+The net profits are not known in advance. The only way to learn about them is to propose a plan
+and be told its total profit.

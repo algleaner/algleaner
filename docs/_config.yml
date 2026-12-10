@@ -1,0 +1,6 @@
+# Jekyll configuration for the blog post in this folder.
+# Preview locally:  cd docs && jekyll serve   (then open http://localhost:4000)
+# No theme and no plugins: the only layout is _layouts/default.html.
+title: Agentic Algorithm Design
+description: AI that invents algorithms and proves how fast they run
+markdown: kramdown

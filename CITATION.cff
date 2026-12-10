@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the paper given under preferred-citation."
+type: software
+title: "AlgLeaner: a staged pipeline for designing optimisation algorithms with machine-checked runtime bounds"
+abstract: >-
+  AlgLeaner is a staged pipeline in which a language model designs a black-box optimisation algorithm for a
+  problem stated in Lean and proves a bound on its expected runtime with drift analysis, together
+  with the Lean library the pipeline builds on (black-box optimisation framework, runtime
+  definition, drift theorems), saved Lean outputs for all 21 runs in the paper's main
+  results table (27 final files including earlier generations), and one complete discovery
+  trace. Appendix-only runs are not included in this collection.
+authors:
+  - family-names: Lehre
+    given-names: Per Kristian
+    affiliation: "School of Computer Science, University of Birmingham, UK"
+license: Apache-2.0
+keywords:
+  - AlgLeaner
+  - Lean 4
+  - algorithm design
+  - runtime analysis
+  - drift analysis
+  - evolutionary algorithms
+  - large language models
+  - formal verification
+repository-code: "https://github.com/algleaner/algleaner"
+url: "https://algleaner.github.io/"
+version: "0.1.0"
+preferred-citation:
+  type: article
+  title: "Agentic Algorithm Design: LLMs that Propose, Formalise, and Prove Runtime Bounds for Evolutionary Algorithms in Lean"
+  authors:
+    - family-names: Lehre
+      given-names: Per Kristian
+      affiliation: "School of Computer Science, University of Birmingham, UK"
+  year: 2026
+  journal: "arXiv preprint arXiv:2610.35595"
+  url: "https://arxiv.org/abs/2610.35595"

@@ -1,0 +1,1176 @@
+STATUS: PASS  type=PROSE  sample=0/1  correction=0
+
+============================================================ CONVERSATION
+
+--- USER ---
+
+-- You are formally verifying properties of algorithm1 on a class of maximisation problems over
+-- bitstrings in Lean 4. The algorithm definitions are fixed for this iteration; your task is to prove
+-- the property stated in each @task block. The baseline algorithm0, available API, and proof cookbook
+-- follow.
+-- 
+-- THE PROBLEM CLASS IS A PARAMETER OF THIS PIPELINE. It is named `problemClass n` throughout, and
+-- everything you may assume about it is stated in the PROBLEM CLASS and FITNESS RANGE blocks of the
+-- API below, ending with a THE PROBLEM block that names the concrete problem for THIS run. For an
+-- unknown instance z we maximise `(problemClass n).F z : Bitstring n → ℝ` over `x : Bitstring n`.
+-- The SEARCH SPACE is always `Bitstring n`; the OBJECTIVE is not fixed, so do not assume a particular
+-- formula for it, a unique optimum, or that the instance index z is itself a bitstring — read THE
+-- PROBLEM for what is true this run, and prefer the problem-independent route wherever both exist.
+-- 
+-- Black-box interaction (identical to algorithm0): from rand0 the algorithm builds state0 and query
+-- x0; the oracle returns f0 = f z x0; then state_1 = algorithm1_step (rand_t, state_{t-1},
+-- f_{t-1}), x_t = algorithm1_query n state_t, etc. The algorithm sees only fitness values, never z.
+-- 
+-- Baseline algorithm0 (random search; exponential time):
+--   abbrev Alg0State (n : PNat) := (Bitstring n × Bool × Bitstring n × ℝ)
+--   -- components: (nextQuery, isInitialised, bestSoFar, bestFitnessSoFar)
+--   def algorithm0_query (n : PNat) (state : Alg0State n) : Bitstring n := state.1
+--   def algorithm0_init  (n : PNat) (rand : ℕ → Set.Icc (0:ℝ) 1) : Alg0State n :=
+--     (rand_bits_of_rand2 n (1/2) rand, false, all_zeros_bitstring n, 0)
+--   def algorithm0_step  (n : PNat) (p : (ℕ → Set.Icc (0:ℝ) 1) × Alg0State n × ℝ) : Alg0State n :=
+--     let (rand, state, fx') := p
+--     let (x', isInitialised, x, fx) := state
+--     let nextQuery := rand_bits_of_rand2 n (1/2) rand
+--     let (current_best, current_best_fitness) :=
+--       if isInitialised then
+--         (if fx' ≥ fx then (x', fx') else (x, fx))
+--       else
+--         (x', fx')
+--     (nextQuery, true, current_best, current_best_fitness)
+--   -- NOTE: the outer branch is `if isInitialised` (the POSITIVE guard, NOT `if ¬ isInitialised`).
+--   -- ALWAYS use the positive guard in your own step. It avoids the stuck `Decidable.rec …
+--   -- instDecidableNot` term entirely (see C1) and is the single biggest proof-tax saver.
+--   -- When isInitialised=true the inner branch picks the better of (x',fx') and (x,fx);
+--   -- when isInitialised=false (first call) the current query becomes the new best unconditionally.
+-- 
+-- ──────────────────────────────────────────────────────────────────────────────
+-- AVAILABLE API (imported from Leanec4.OnePlusOne / Leanec4.Common / Leanec4.MeasurableTuple / Leanec4.RandomSearch)
+-- ── Signatures below are MACHINE-CHECKED against the actual build; trust them verbatim. ──
+-- ──────────────────────────────────────────────────────────────────────────────
+-- def rand_bits_of_rand2 (n : ℕ+) (p : ENNReal) (rand) : Bitstring n :=
+--   bitstring_ofFn (fun i => if rand i ≤ p.toReal then true else false)
+-- lemma measurable_rand_bits_of_rand2 (n : ℕ+) (p : ENNReal) :
+--   Measurable (rand_bits_of_rand2 n p)
+-- 
+-- -- State-dependent biased sampling (USE THIS for a fitness-tracking design — a fixed bias p stays
+-- -- Θ(2⁻ⁿ) at the optimum and cannot prove Stage 10d; only a state-dependent bias that TRACKS fitness
+-- -- can beat 2⁻ⁿ while still satisfying completeness1):
+-- -- rand_bits_of_rand2 takes p : ENNReal as an explicit argument, so a per-step bias p(state) is
+-- -- expressed simply as `rand_bits_of_rand2 n (biasOf state) rand`. completeness1 still holds for any
+-- -- such p as long as biasOf state < 1 (use rand_inverse_general). For per-BIT biases, see
+-- -- rand_bits_of_rand2_vec below.
+-- -- NOTE: `biasOf`/`biasVecOf` are NOT real lemmas or definitions — they do not exist in the imported
+-- -- API. They are placeholder names for whatever YOUR OWN state type uses to carry its bias.
+-- -- Wherever `biasOf state` / `biasVecOf state` appears below, substitute your own field; do not try
+-- -- to `exact` or `apply` them as if they were declared elsewhere. PREFER destructuring to counting
+-- -- projections: `obtain ⟨q, isInit, best, fbest, ps⟩ := state` gives you `ps` by name, whereas
+-- -- hand-written `state.2.2.1` chains are the single most common source of "function expected at …"
+-- -- errors in the property stages. (The exception is a goal you must `induction hreach` on, where
+-- -- `state` has to stay a bare variable — see Stage 2 CASE B.)
+-- 
+-- def Bitstring (n) := Vector Bool n
+-- def getBit / setBit / flipBit / bitstring_ofFn / all_ones_bitstring / all_zeros_bitstring
+-- lemma getBit_ofFn (n : PNat) (g : Fin n → Bool) (i) : getBit (bitstring_ofFn g) i = g i
+--   -- NAMING: this is `getBit_ofFn`. `Vector.getElem_ofFn` does NOT exist. For a raw Vector use
+--   -- `Vector.get_ofFn`; for a Bitstring use `getBit_ofFn`.
+-- lemma all_ones_ne_all_zeros (n : ℕ+) : all_ones_bitstring n ≠ all_zeros_bitstring n
+-- lemma bitstring_uneq (x y) (h : ∃ i, getBit x i ≠ getBit y i) : x ≠ y
+-- def xorBitstring (x y) : Bitstring n
+-- lemma xor_bitstring_xyx : xorBitstring (xorBitstring x y) x = y
+-- lemma xor_bitstring_xxy : xorBitstring x (xorBitstring x y) = y
+-- lemma xor_bitstring_assoc / xor_bitstring_symm / xor_bitstring_self / xor_bitstring_all_zeros
+-- 
+-- -- BIT-LEVEL COMPUTATION (use these instead of `decide` on a symbolic n):
+-- lemma getBit_flipBit_same (x) (i)        : getBit (flipBit x i) i = ¬ getBit x i
+-- lemma getBit_flipBit_ne   (x) (i j) (h : i ≠ j) : getBit (flipBit x i) j = getBit x j
+-- lemma getBit_xorBitstring (x y) (i)      : getBit (xorBitstring x y) i = xor (getBit x i) (getBit y i)
+-- lemma getBit_all_ones  (n : PNat) (i)    : getBit (all_ones_bitstring n) i = true
+-- lemma getBit_all_zeros (n : PNat) (i)    : getBit (all_zeros_bitstring n) i = false
+-- 
+-- def bitstringCompl / invBitstring ; lemma ne_invBitstring : x ≠ invBitstring x
+-- def rand_of_bitstring (n) (x) : (ℕ → Set.Icc (0:ℝ) 1)
+-- def rand_unif2 μ G rand : Prop
+-- -- ⚠ v8: rand_unif2 is the FILTRATION-CONDITIONAL stream spec, used by Stages 1c–9d only. The drift
+-- --   stages (10d–10j) take the filtration-free `rand_unif3` instead — see the COMBINATORIAL RUNTIME
+-- --   FRAMEWORK block below. Do not mix them: a Stage-10 goal never mentions G, hm or filt.
+-- lemma rand_inverse        (n : PNat) (x : Bitstring n) : x = rand_bits_of_rand2 n (1/2) (rand_of_bitstring n x)
+-- lemma rand_inverse'       (n : PNat) (x : Bitstring n) : rand_bits_of_rand2 n (1/2) (rand_of_bitstring n x) = x
+-- lemma rand_inverse_general  (n : PNat) (p : ENNReal) (p_lt_one : p < 1) (x : Bitstring n) : x = rand_bits_of_rand2 n p (rand_of_bitstring n x)
+-- lemma rand_inverse_general' (n : PNat) (p : ENNReal) (p_lt_one : p < 1) (x : Bitstring n) : rand_bits_of_rand2 n p (rand_of_bitstring n x) = x
+-- lemma rand_bits_of_rand2_neq (neq : p ≠ q) (p_le_one) (q_le_one) :
+--   ∃ rand, rand_bits_of_rand2 n p rand ≠ rand_bits_of_rand2 n q rand
+-- 
+-- -- Generalisation of the above to per-bit biases
+-- def rand_bits_of_rand2_vec (n : ℕ+) (ps : Fin n → ENNReal) (rand : (ℕ → Set.Icc (0:ℝ) 1)) : Bitstring n. -- Sample i-th bit with probability (ps i)
+-- lemma rand_bits_of_rand2_vec_const (n : ℕ+) (p : ENNReal) (rand) : rand_bits_of_rand2_vec n (fun _ => p) rand = rand_bits_of_rand2 n p rand
+-- lemma rand_bits_of_rand2_vec_stronglyMeasurable (n : ℕ+) (ps : Fin n → ENNReal) : StronglyMeasurable (rand_bits_of_rand2_vec n ps)
+-- lemma measurable_rand_bits_of_rand2_vec (n : ℕ+) (ps : Fin n → ENNReal) : Measurable (rand_bits_of_rand2_vec n ps)
+-- -- Joint version: bias vector comes from the state (state-dependent sampling):
+-- lemma measurable_rand_bits_of_rand2_vec_joint (n : ℕ+) {α} [MeasurableSpace α]
+--     {f : α → Fin n → ENNReal} {g : α → ℕ → Set.Icc (0:ℝ) 1} (hf : Measurable f) (hg : Measurable g) :
+--     Measurable (fun a => rand_bits_of_rand2_vec n (f a) (g a))
+-- -- Clamped-then-ofReal: for each index of a Fin n → ENNReal bias-update component:
+-- lemma measurable_ENNReal_ofReal_clamp {α} [MeasurableSpace α] {f : α → ℝ} (hf : Measurable f) (lo hi : ℝ) :
+--     Measurable (fun a => if f a > hi then ENNReal.ofReal hi else if f a < lo then ENNReal.ofReal lo else ENNReal.ofReal (f a))
+-- -- Pi-type decomposition (already available): Fin n → β output is measurable iff each index is:
+-- lemma measurable_pi_iff_forall_measurable {α ι} {m : MeasurableSpace α} {β : ι → Type*} [Fintype ι]
+--     [∀ i, MeasurableSpace (β i)] (f : α → ∀ i, β i) : Measurable f ↔ ∀ i, Measurable (fun a => f a i)
+-- lemma rand_inverse_vec (n : ℕ+) (ps : Fin n → ENNReal) (hps : ∀ i, ps i < 1) (x : Bitstring n) : rand_bits_of_rand2_vec n ps (rand_of_bitstring n x) = x
+-- -- (`rand_bits_vec_state_dependent_prob` existed here in v8. It is a CONDITIONAL EXPECTATION
+-- --  under rand_unif2 — exactly the machinery the combinatorial framework removed — and no stage
+-- --  uses it. Listing it made the API block the last place `condexp` and `rand_unif2` appeared in
+-- --  model-facing text, inviting the reasoning v8 was built to avoid. For the probability of a
+-- --  state-dependent draw, use prob_rand_bits_of_unif3_toReal / prob_rand_bits_vec_of_unif3_toReal
+-- --  in the COMBINATORIAL RUNTIME FRAMEWORK block below.)
+-- 
+-- -- For PROPERTY STAGES quantifying over `∀ state` that need an invariant only true for states the
+-- -- algorithm can actually reach (e.g. a per-step bias staying < 1 — see GUARANTEEING completeness1
+-- -- below): quantify over reachable states only, using ReachableState (defined generically from
+-- -- whatever init/step functions YOUR design has, with no assumption about the state's shape):
+-- inductive ReachableState {S : Type*}
+--     (init : (ℕ → Set.Icc (0:ℝ) 1) → S) (step : (ℕ → Set.Icc (0:ℝ) 1) × S × ℝ → S) : S → Prop
+--   | base (rand : ℕ → Set.Icc (0:ℝ) 1) : ReachableState init step (init rand)
+--   | next {state : S} (rand : ℕ → Set.Icc (0:ℝ) 1) (f : ℝ) :
+--       ReachableState init step state → ReachableState init step (step (rand, state, f))
+-- -- Usage: `ReachableState (algorithm1_init n) (algorithm1_step n) state`. Discharge by
+-- -- `induction hreach` — the `base` case is one concrete value (from init); the `next` case need
+-- -- only show your invariant survives one application of `step` (typically one line from a clamp
+-- -- in your update formula). No reasoning about unconstrained/adversarial states is ever needed.
+-- 
+-- -- THE PROBLEM CLASS.  Stages 9b–9f and 10d–10j all state their obligations over
+-- -- `z : (problemClass n).Instances`, so the exact shape of that type matters.  The declaration
+-- -- below is the real one (Leanec4.Common), not a paraphrase:
+-- structure FunctionClass (X : Type) [MeasurableSpace X] where
+--   indexType  : Type
+--   Instances  : Set indexType             -- a SET of indices, NOT a type
+--   nonempty   : Instances.Nonempty
+--   F          : ↑Instances → X → ℝ
+--   measurable : ∀ i : ↑Instances, Measurable (F i)
+-- 
+-- -- ⚠ `problemClass n` IS A PARAMETER OF THIS PIPELINE, not a fixed function. Everything you may
+-- --   assume about it is (a) the `FunctionClass` shape above and (b) THE PROBLEM block at the end of
+-- --   this section, which names the concrete problem for THIS run and lists the lemmas available
+-- --   about it. Do not assume the objective is any particular function, that the optimum is unique,
+-- --   or that `indexType` is the search space — for some classes an instance is a permutation, a
+-- --   weight vector or a clause list rather than a bitstring. The SEARCH SPACE is always
+-- --   `Bitstring n`.
+-- -- ⚠ OPTIMALITY NEEDS NO EXTRA MACHINERY, and this is why the obligations below are already
+-- --   problem-independent. "The query is optimal" is `is_optimal (A.query s) (P.F z)` (Leanec4.
+-- --   Common), which is BY DEFINITION `∀ y, P.F z y ≤ P.F z (A.query s)` — the exact right-hand side
+-- --   the `Potential.opt` field and the Stage-9c stub are written with, and the same condition
+-- --   `runtime_bbalg_fun` uses to define the hitting time. So no stage ever has to name WHERE the
+-- --   optimum is in order to STATE its obligation. Naming it is only ever a proof convenience, and
+-- --   what is available for that this run is in THE PROBLEM.
+-- -- ⚠ THE TRAP THAT COSTS WHOLE STAGES: `z : (problemClass n).Instances` is an element of a coerced
+-- --   SET — a SUBTYPE. It is NOT itself a value of `indexType`. Write `z.val` (which PRINTS as `↑z`)
+-- --   wherever the underlying index is expected. Every goal mentioning z will display `↑z`; that
+-- --   coercion is correct, expected, and must NOT be "fixed" or eliminated. Do not try to discover
+-- --   what `.Instances` unfolds to — nothing beyond THE PROBLEM block is needed to use it.
+-- --   NOTE `↑z` only elaborates where the expected type is ALREADY known. In a position where it is
+-- --   not — typically an argument whose length index is still a metavariable, e.g. the argument of
+-- --   `bitstringCompl` — the coercion fails to resolve and the error surfaces as a whnf TIMEOUT
+-- --   rather than a type error. Write `z.val` there and the timeout disappears.
+-- -- ⚠ TO BUILD AN INSTANCE (Stage 9d must exhibit a concrete witness), use `problemWitness n`,
+-- --   which THE PROBLEM block defines as one concrete element of `(problemClass n).Instances`,
+-- --   chosen to keep the arithmetic small. Do NOT reach for `Classical.arbitrary` or `Nonempty`:
+-- --   there is no `Nonempty` INSTANCE for this subtype (nonemptiness is the `.nonempty` FIELD), so
+-- --   `Nonempty ↑(problemClass n).Instances` fails to synthesize. If you genuinely need it as a
+-- --   `Nonempty`, it is `(problemClass n).nonempty.to_subtype`.
+-- 
+-- -- WORKED EXAMPLE of the Stage-9b/9c opt-iff pattern — the baseline's own potential, in
+-- -- Leanec4.RandomSearch, which you may read as a template:
+-- --   potential0_fun n z state := if (algorithm0 n).query state = <the optimum of z> then 0 else 1
+-- --   potential0_fun_opt       -- the Stage-9c obligation, in ~8 lines
+-- -- Read it for the SHAPE of the opt-iff only: it is a 0/1 INDICATOR, so it would fail Stage 9d.
+-- 
+-- -- ╔═════════════════════════════════════════════════════════════════════════════════════════════╗
+-- -- ║ THE PROBLEM — the only problem-specific block in this prompt. Everything above and every     ║
+-- -- ║ stage below is stated against `problemClass` / `problemWitness` and is unchanged when the    ║
+-- -- ║ pipeline is pointed at a different optimisation problem. These are the facts you may use     ║
+-- -- ║ about the objective; there are no others.                                                    ║
+-- -- ╚═════════════════════════════════════════════════════════════════════════════════════════════╝
+-- -- @problem_facts_begin
+-- -- THIS RUN'S PROBLEM IS MINIMUM VERTEX COVER ON GRAPHS OF BOUNDED BANDWIDTH. The hidden instance
+-- -- z is a simple graph on the vertices `Fin n` all of whose edges `uv` satisfy `|u - v| ≤ k` where
+-- -- k = `bandwidthBound`. A search point x : Bitstring n encodes a vertex set (bit i set = vertex i
+-- -- chosen). We maximise, over x,
+-- --   F z x := if isCover n bandwidthBound z x then -(onemax x) else onemax x - 2*n
+-- -- where `isCover n k z x := ∀ e ∈ z.G.edgeFinset, ∃ v ∈ e, getBit x v = true` (decidable), and
+-- -- `onemax x` is the number of chosen vertices. So a cover scores minus its size, and every
+-- -- non-cover scores strictly below every cover. The class (`bandwidthClass n k`) has
+-- --   indexType := BandwidthInstance n k         -- fields G, decAdj, bandwidth_le
+-- --   Instances := Set.univ                     -- EVERY such instance qualifies
+-- --   -- (`nonempty` and `measurable` are discharged in the card; you never supply them.)
+-- -- BOUND TO THE PIPELINE (in the Lean preamble, so these names are always in scope):
+-- --   class BandwidthBound where k : ℕ
+-- --   abbrev bandwidthBound [BandwidthBound] : ℕ := BandwidthBound.k
+-- --   variable [BandwidthBound]
+-- --   abbrev problemClass (n : PNat) := bandwidthClass n bandwidthBound
+-- --   def problemWitness (n : PNat) : (problemClass n).Instances := trivialInstance n bandwidthBound
+-- --
+-- -- THE PARAMETER k = `bandwidthBound`:
+-- --  · k is ARBITRARY. It is a typeclass variable of the preamble, so every declaration you write that
+-- --    mentions `problemClass n`, `problemWitness n` or `bandwidthBound` silently takes a
+-- --    `[BandwidthBound]` argument and must hold for EVERY k. Nothing is known about k's value (it may
+-- --    be 0, in which case there are no edges, or larger than n).
+-- --  · Your declared runtime bound is still a function of n alone, but it MAY mention
+-- --    `bandwidthBound`, e.g. `2 ^ bandwidthBound * n ^ 2`. In the beats-random-search theorem k is
+-- --    fixed before n₀ is chosen, so n₀ may depend on k (a fixed-parameter bound f(k)·poly(n)).
+-- --  · THE PROMISE IS USABLE BY THE ALGORITHM: unlike a hidden tree decomposition, the window
+-- --    structure "edges only between vertices at distance ≤ k" is the SAME for every instance, so the
+-- --    algorithm knows in advance (i) which pairs can be edges — only the ≈ k·n pairs (a, b) with
+-- --    a < b ≤ a + k — and (ii) a path decomposition with bags {i, …, i+k}, over which an exact
+-- --    vertex-cover dynamic programme runs in 2^(k+1)·n time with tables of at most 2^k entries
+-- --    (partial covers of a prefix that agree on the last k vertices are interchangeable).
+-- --  · In a proof about an instance z, the promise is
+-- --      lemma vc_bandwidth  (u v) (h : z.val.G.Adj u v) : (v:ℕ) ≤ u + bandwidthBound
+-- --      lemma vc_bandwidth' (u v) (h : z.val.G.Adj u v) : (u:ℕ) ≤ v + bandwidthBound
+-- --      lemma vc_no_edge_far (u v) (h : (u:ℕ) + bandwidthBound < v) : ¬ z.val.G.Adj u v
+-- --  · THE ALGORITHM IS BLACK-BOX: it observes only fitness values `(problemClass n).F z x`. The
+-- --    graph is part of the HIDDEN instance and is available in the ANALYSIS only, never to
+-- --    `query`/`step`. Adjacency is `z.val.G.Adj u v` (symmetric, irreflexive: `.symm`, `.ne`).
+-- --
+-- -- FACTS AVAILABLE ABOUT THIS OBJECTIVE (all proved in the preamble, stated against `problemClass n`):
+-- --  · `(problemClass n).F z x` is DEFINITIONALLY the `if` above (`bandwidthClass` and
+-- --    `problemClass` are both `abbrev`s): `rfl` and `show` see through it. In term position write
+-- --    `z.val`, not `↑z` (see the coercion warning above); the two branches are the rewrite rules
+-- --      lemma vc_F_of_cover     (h :   isCover n bandwidthBound z.val x) : F z x = -(onemax x)
+-- --      lemma vc_F_of_not_cover (h : ¬ isCover n bandwidthBound z.val x) : F z x = onemax x - 2*n
+-- --    (F abbreviates `(problemClass n).F` throughout this block.)
+-- --  · COVER-NESS WITHOUT Sym2:
+-- --      lemma vc_isCover_iff (n) (z) (x) : isCover n bandwidthBound z.val x ↔
+-- --          ∀ u v : Fin n, z.val.G.Adj u v → getBit x u = true ∨ getBit x v = true
+-- --  · RANGE:  lemma vc_F_ub : F z x ≤ 0            lemma vc_F_lb : -(2*n) ≤ F z x
+-- --    Covers lie in [-n, 0]:  lemma vc_F_cover_ge      (h : isCover …)   : -n ≤ F z x
+-- --    Non-covers in [-2n, -n-1]: lemma vc_F_not_cover_le (h : ¬ isCover …) : F z x ≤ -n - 1
+-- --    and the two regions are separated by at least 1:
+-- --      lemma vc_cover_gt_not_cover (hx : isCover … x) (hy : ¬ isCover … y) : F z y + 1 ≤ F z x
+-- --    So the Boolean `decide (F z x < -n)` is exactly "x is NOT a cover", for every x.
+-- --  · THE ALL-ONES STRING is a cover of every instance, and the worst one:
+-- --      lemma vc_allOnes_isCover : isCover n bandwidthBound z.val (all_ones_bitstring n)
+-- --      lemma vc_F_allOnes       : F z (all_ones_bitstring n) = -n
+-- --  · OPTIMALITY: x is fitness-maximal iff it is a MINIMUM vertex cover —
+-- --      lemma vc_optimality (n) (z : (problemClass n).Instances) (x : Bitstring n) :
+-- --        (∀ y, F z y ≤ F z x) ↔ isCover n bandwidthBound z.val x ∧
+-- --                               ∀ y, isCover n bandwidthBound z.val y → onemax x ≤ onemax y
+-- --    Its LEFT-hand side is exactly the `is_optimal` condition. The optimum is NOT unique in general
+-- --    and there is no closed form for it; its VALUE is -(minimum cover size), hence
+-- --      lemma vc_optimal_ge (hopt : ∀ y, F z y ≤ F z x) : -n ≤ F z x
+-- --    Phrase correctness as "the query is fitness-maximal"; do not name a particular optimum.
+-- --  · THE WITNESS `problemWitness n` is the EDGELESS graph (bandwidth 0 ≤ k). On it every bitstring
+-- --    is a cover, F is -(onemax), and the optimum IS unique:
+-- --      lemma vc_witness_isCover    (x) : isCover n bandwidthBound (problemWitness n).val x
+-- --      lemma vc_witness_F          (x) : F (problemWitness n) x = -(onemax x)
+-- --      lemma vc_witness_optimality (x) : (∀ y, F (problemWitness n) y ≤ F (problemWitness n) x)
+-- --                                          ↔ x = all_zeros_bitstring n
+-- --  · A POINT OF INTERMEDIATE FITNESS on the witness: one chosen vertex has value -1, strictly
+-- --    between the optimum 0 and the all-ones value -n once n ≥ 2 —
+-- --      lemma vc_witness_F_flip_zero :
+-- --        F (problemWitness n) (flipBit (all_zeros_bitstring n) ⟨0, n.pos⟩) = -1
+-- --  · HELPERS: `onemax_eq_zero_iff (x) : onemax x = 0 ↔ x = all_zeros_bitstring n`,
+-- --    `onemax_le_sub_one_of_getBit_false (x) (v) (hv : getBit x v = false) : onemax x ≤ n - 1`,
+-- --    `vc_exists_false_of_not_cover (h : ¬ isCover …) : ∃ v, getBit x v = false`,
+-- --    `bitstring_ext_iff (x y) : (∀ i, getBit x i = getBit y i) ↔ x = y`,
+-- --    plus the library's `onemax_lb`, `onemax_ub`, `onemax_all_ones`, `onemax_all_zeros`.
+-- -- @problem_facts_end
+-- class MeasurableNth ... ; def m_nth (k) : Measurable proj
+-- 
+-- -- MEASURABILITY TOOLKIT (Leanec4.MeasurableTuple, imported via RandomSearch; design-neutral):
+-- --   measurable_proj  : tactic — closes `Measurable (fun p => p.2.1.2.2.1)` at ANY depth/layout.
+-- --   measurable_tuple : tactic — ONE-SHOT for tuple-structured step/init/potential functions.
+-- --     Repeatedly peels literal pairs, `if`s (all guard shapes below), projections, real arithmetic
+-- --     (+ - * / neg max min), Finset sums/products (∑ i, … / ∏ i, …), the ENNReal bridges
+-- --     (.toReal / ENNReal.ofReal), Bool ops (! && ||), `Sum.elim`, and it splits `Fin n → _`
+-- --     components index-wise — BUT ONLY on the goal it runs on directly. A `Fin n → _`
+-- --     [LEARNED] bias-update lambda that appears LATER, inside a leaf goal produced by a `refine`
+-- --     (e.g. the `hf` argument below), is NOT split automatically — re-invoke `measurable_tuple`
+-- --     on that subgoal (see idiom 2 below).
+-- --     It STOPS at "real" leaves (sampler calls, pi-component reads at an index, getBit reads).
+-- --     Close each remaining leaf with `refine` + `?_` holes + measurable_proj — NEVER with
+-- --     `exact … (by measurable_proj)`: the by-blocks can elaborate before unification pins their
+-- --     types, mis-assign the metavariables, and whnf-storm. The four leaf idioms:
+-- --       exact (measurable_rand_bits_of_rand2 n p).comp measurable_fst          -- fixed-bias sampler
+-- --       (refine measurable_rand_bits_of_rand2_vec_joint n ?_ ?_ <;> measurable_tuple <;> measurable_proj)
+-- --                          -- state-dependent-bias sampler (the extra `measurable_tuple` index-splits
+-- --                          -- the `Fin n → ENNReal` bias-update lambda fed to `hf`; omitting it leaves
+-- --                          -- that whole lambda as one unsolved goal)
+-- --       (refine (measurable_pi_apply _).comp ?_; measurable_proj)    -- pi-component read at an index
+-- --       (refine (measurable_getBit _).comp ?_ <;> measurable_proj)
+-- --                          -- getBit of a plain state field (COMMON — e.g. `getBit x_best i` where
+-- --                          -- x_best is a stored bitstring). If instead your bias update reads getBit
+-- --                          -- of a bitstring resampled earlier in the SAME step (RARER), use
+-- --                          -- (refine ((measurable_getBit _).comp
+-- --                          --   (measurable_rand_bits_of_rand2_vec_joint n ?_ ?_)) <;> measurable_proj)
+-- --                          -- instead — the two idioms are not interchangeable.
+-- --   ⚠ SYNTAX: measurable_proj and measurable_tuple are TACTICS, not terms. Write them BARE
+-- --     wherever a tactic is expected — on their own line, after `<;>`, or as the direct argument
+-- --     to `any_goals (…)` / `all_goals (…)`. `by measurable_proj` is a TERM (a proof object); it
+-- --     is only legal where Lean expects a term, e.g. filling an explicit hypothesis argument like
+-- --     `foo (hf := by measurable_proj)`. Writing `any_goals (by measurable_proj)` or
+-- --     `all_goals (by measurable_proj)` is a PARSE ERROR (`unexpected token 'by'; expected '{' or
+-- --     tactic`) — `any_goals`/`all_goals` take a tactic argument, and `(by measurable_proj)` is a
+-- --     term, not a tactic. Concretely:
+-- --       any_goals (refine foo ?_ ?_ <;> measurable_proj)   -- RIGHT (bare tactic after <;>)
+-- --       any_goals (by measurable_proj)                     -- WRONG (parse error, do not write)
+-- --       all_goals measurable_proj                          -- RIGHT (bare tactic)
+-- --       all_goals (by measurable_proj)                     -- WRONG (parse error, do not write)
+-- --   Guard lemmas behind measurable_tuple (also usable directly with `apply` if you need one leaf):
+-- --     Measurable.ite_bool / .ite_bool_false            (guard `b = true` / `b = false`, b : Bool)
+-- --     Measurable.ite_le / .ite_lt / .ite_ge / .ite_gt  (guard compares two ℝ terms)
+-- --     Measurable.ite_eq_real / .ite_ne_real            (guard `f = g` / `f ≠ g` on ℝ)
+-- --     Measurable.ite_eq_countable / .ite_ne_countable  (guard equates Bool/ℕ/Fin k/Bitstring n terms)
+-- --   COVERAGE CONTRACT (same style rules as Stage 0/1): guards must be ATOMIC — one comparison per
+-- --     `if`; conjunctions become nested ifs; no `dite`; no `if ¬ …` (C0/C1); branch on Bool with
+-- --     `if`, never `match`; encode variants as Bool-tag × payload, not Sum/Option. A learned
+-- --     `Fin n → ENNReal` bias-update component is intentionally LEFT AS A LEAF: close it with
+-- --     `apply (measurable_pi_iff_forall_measurable _).mpr; intro i` and the clamp lemmas
+-- --     (measurable_ENNReal_ofReal_clamp, Measurable.add/.mul, ENNReal.measurable_ofReal).
+-- 
+-- -- ENNReal arithmetic (n : PNat throughout):
+-- -- These four need NO extra hypothesis:
+-- lemma one_div_succ_lt_one  (n) : (1:ENNReal) / (n+1) < 1
+-- lemma one_div_succ_toReal  (n) : ((1:ENNReal) / (n+1)).toReal = 1 / ((n:ℝ)+1)
+-- lemma one_div_succ_lt_half (n) (h : 2 < n) : ((1:ENNReal) / (n+1)).toReal < 1/2
+-- lemma one_div_succ_ne_half (n) (h : 2 < n) : (1:ENNReal) / (n+1) ≠ 1/2
+-- -- These four all require (h : 2 < n) — they give 1/n, NOT 1/(n+1):
+-- lemma one_div_lt_one  (n) (h : 2 < n) : (1:ENNReal) / n < 1
+-- lemma one_div_toReal  (n)             : ((1:ENNReal) / n).toReal = 1 / (n:ℝ)
+-- lemma one_div_lt_half (n) (h : 2 < n) : ((1:ENNReal) / n).toReal < 1/2
+-- lemma one_div_ne_half (n) (h : 2 < n) : (1:ENNReal) / n ≠ 1/2
+-- lemma enn_real_ratio_lt_one (h : a < b) : ((a:ENNReal)/b) < 1
+-- lemma enn_real_ratio_not_top (h : a < b) : ((a:ENNReal)/b) ≠ ⊤
+-- -- For a CLAMPED real bias of the form `ENNReal.ofReal r` (e.g. r ∈ [0.15, 0.85] from an SGD clamp),
+-- -- prove `< 1` with the Mathlib lemma `ENNReal.ofReal_lt_one : ENNReal.ofReal r < 1 ↔ r < 1`:
+-- --   `exact ENNReal.ofReal_lt_one.mpr (by norm_num)`   -- e.g. for the 0.85 clamp bound
+-- -- WARNING: the lemma is `ENNReal.ofReal_lt_one` (no `_iff` suffix). `ENNReal.ofReal_lt_one_iff`,
+-- -- `ENNReal.ofReal_lt_coe`, etc. do NOT exist — do not `exact`/`rw` them.
+-- -- NOTE: one_div_lt_one gives (1:ENNReal)/(n:ENNReal) < 1 for n:PNat with 2<n. It does NOT
+-- -- give a closed-form `1/3 < 1`. For a literal bias like 1/3, prove `(1/3:ENNReal) < 1` directly:
+-- --   `by rw [one_div]; exact ENNReal.inv_lt_one.mpr (by norm_num)`
+-- -- and `((1/3:ENNReal)).toReal = (1/3:ℝ)` by `by rw [ENNReal.toReal_div]; simp`.
+-- 
+-- ──────────────────────────────────────────────────────────────────────────────
+-- PROOF-ENGINEERING COOKBOOK (mechanical; design-neutral — these remove tax, not search freedom)
+-- ──────────────────────────────────────────────────────────────────────────────
+-- C0 (PREFERRED, makes C1 unnecessary). Write your selection logic with the POSITIVE guard
+--     `if isInitialised then … else …`, matching algorithm0. Do this and the stuck-`Decidable.rec`
+--     problem below never occurs. Only read C1 if you have a NEGATED guard you cannot remove.
+-- C1 (only if you used `if ¬ b`). `if ¬ b then t else e` elaborates to a STUCK
+--     `Decidable.rec … instDecidableNot` that `rfl`, `decide`, plain `norm_num`, and a fresh
+--     `cases (instDecidableNot …)` all fail to pierce. FIX: rewrite with `if_not_bool` FIRST, turning
+--     it into `if b = true then e else t` whose branches are concrete; then `simp`/`split` works.
+--     BETTER: just rewrite the definition to the positive guard (C0) and delete the problem.
+--     lemma if_not_bool {α} (b : Bool) (t e : α) : (if ¬ b = true then t else e) = (if b = true then e else t)
+-- C2. NEVER use `decide` / `native_decide` on any goal mentioning a symbolic `n : PNat` (getBit,
+--     flipBit, xorBitstring, ofFn, Vector.get over length ↑n). It fails with "expected type must not
+--     contain free or meta variables". Use the getBit_* lemmas + `simp` instead.
+--     NAMING: the correct lemma is `getBit_ofFn` (NOT `Vector.getElem_ofFn` — that name does not
+--     exist). For raw Vector use `Vector.get_ofFn`; for Bitstring use `getBit_ofFn`.
+-- C3. `rand_inverse_general` takes ALL FOUR explicit arguments: `rand_inverse_general n p p_lt_one x`.
+--     It reads `x = rand_bits_of_rand2 n p (rand_of_bitstring n x)`.
+--     The prime variant `rand_inverse_general' n p p_lt_one x` gives the same equality flipped.
+--     To rewrite a `rand_bits_of_rand2 n p (rand_of_bitstring n x)` subterm to `x`, apply
+--     `rand_inverse_general' n p p_lt_one x` (or rewrite with `(rand_inverse_general n p p_lt_one x).symm`).
+--     For per-bit biases use `rand_inverse_vec n ps (fun i => …) x`.
+-- C4. To show two tuples differ, lift a component inequality:
+--     `exact ne_of_apply_ne (fun s => s.2.2.2) (by …)` (or the appropriate projection). For a Bool
+--     flag use `congrArg (fun s => s.2.1) h` then `Bool.noConfusion`; for a real component use
+--     `congrArg (fun s => s.2.2.2) h` then `norm_num`. Do not expect `simp` alone to crack tuple
+--     disequality.
+-- C5. `Fin n` membership obligations: `have h : 2 < (n:ℕ) := n_gt_two` then `omega` (PNat `<` casts
+--     to ℕ `<`); for plain positivity use `n.pos`.
+-- C6. A no-op `simp only []` after `unfold` often forces the let-bindings to unfold enough for the
+--     subsequent tactic to see the `if`/projection.
+-- C7 (query-level reductions). `query` reads `state.1` (= nextQuery), which is INDEPENDENT of the
+--     selection `if`. So to reduce `query (step …)`, establish a `have hq : query (step …) =
+--     rand_bits_of_rand2 n p rand := by unfold …; simp only []`, then `rw [hq]` and finish with C3.
+--     The two-step `have hq` + `rw` is more robust than a direct `exact (rand_inverse_general …).symm`,
+--     which can fail to match the post-`simp` goal.
+-- C8 (measurability — DO NOT use bare `measurability`/`aesop` on the whole step). `aesop` has a FIXED
+--     internal heartbeat budget that `set_option maxHeartbeats` does NOT raise; on a nested-`if`
+--     product it times out regardless. Use the `measurable_tuple` one-shot tactic (see the
+--     MEASURABILITY TOOLKIT in the API above and the Stage-1c template): it peels the whole
+--     tuple/if/projection structure and leaves only sampler/read leaves, closed in typed
+--     `any_goals (refine … ?_ … <;> measurable_proj)` passes — see Stage 1c for the verified
+--     idioms and the two leaf-writing rules. `measurability` is fine only on small
+--     leaf subgoals (single projections, constants, `measurableSet_le`).
+-- 
+-- PER-RETRY PROTOCOL: when a stage fails, you will be shown only (i) the failing declaration, (ii) the
+-- exact Lean error with position, (iii) your prior attempts WITH a one-line cause tag, (iv) the
+-- relevant API slice, and (v) the VERIFIED-FACTS LEDGER carried from earlier stages of THIS iteration
+-- (confirmed signatures and reusable `have` lemmas — e.g. `hlt : (biasOf …) < 1`). Diagnose the error
+-- explicitly before re-emitting. Do not repeat a tagged-failed approach, and do not re-derive a fact
+-- already in the ledger.
+-- 
+-- ──────────────────────────────────────────────────────────────────────────────
+-- COMBINATORIAL RUNTIME FRAMEWORK  (Leanec4.CombinatorialRuntime — Stages 10d–10j)
+-- ── Signatures MACHINE-CHECKED against the actual build; trust them verbatim. ──
+-- ──────────────────────────────────────────────────────────────────────────────
+-- The runtime bound is NOT proved by reasoning about conditional expectations. It is proved by
+-- supplying, to ONE theorem, a list of statements each of which is either (a) POINTWISE — about a
+-- single application of `algorithm1_step` to a single draw — or (b) an UNCONDITIONAL probability
+-- of one explicitly-described set of draws. There is no `condexp`, no `hitting`, no `Set.indicator`,
+-- no `≤ᵐ[μ]`, and no filtration anywhere in what you must prove.
+-- 
+-- -- THE RANDOM STREAM (filtration-free; replaces rand_unif2 everywhere in Stages 10d–10j):
+-- def rand_unif3 (μ : Measure Ω) (rand : ℕ → Ω → (ℕ → Set.Icc (0:ℝ) 1)) : Prop :=
+--   (∀ t, StronglyMeasurable (rand t))                                   -- h_rand.1
+--   ∧ (iIndepFun (fun _ => borel (ℕ → Set.Icc (0:ℝ) 1)) rand μ)          -- h_rand.2.1
+--   ∧ (∀ (t : ℕ) (I : Finset ℕ) (p : ℕ → Set.Icc (0:ℝ) 1) (b : ℕ → Bool),   -- h_rand.2.2
+--        μ {ω | rand t ω ∈ randBox I p b}
+--          = ENNReal.ofReal (∏ i ∈ I, if b i then (p i : ℝ) else 1 - (p i : ℝ)))
+-- def randBox (I : Finset ℕ) (p : ℕ → Set.Icc (0:ℝ) 1) (b : ℕ → Bool) : Set (ℕ → Set.Icc (0:ℝ) 1) :=
+--   ⋂ i ∈ I, if b i then {u | u i ≤ p i} else {u | p i < u i}
+-- lemma measurableSet_randBox (I) (p) (b) : MeasurableSet (randBox I p b)
+-- 
+-- -- REACHABILITY. The pointwise obligations hand you `ReachableWith`, NOT `ReachableState`:
+-- inductive ReachableWith {X} [MeasurableSpace X] (f : X → ℝ) (A : BlackBoxAlgorithm X) : A.State → Prop
+--   | base (rand) : ReachableWith f A (A.init rand)
+--   | next {s} (rand) : ReachableWith f A s → ReachableWith f A (A.step (rand, s, f (A.query s)))
+-- -- ReachableWith pins the fitness fed to `step` to the TRUE fitness; ReachableState allows any.
+-- -- So ReachableWith ⊆ ReachableState, and the bridge below lets you reuse EVERY Stage-2..6
+-- -- invariant (bias_lt_one, etc.) inside Stages 10f–10i. USE IT — do not re-prove invariants:
+-- lemma reachableState_of_reachableWith {X} [MeasurableSpace X]
+--     (f : X → ℝ) (A : BlackBoxAlgorithm X) {s : A.State}
+--     (h : ReachableWith f A s) : ReachableState A.init A.step s
+-- -- Typical use inside a 10f/10g proof, where `hreach : ReachableWith ((problemClass n).F z) (algorithm1 n) s`:
+-- --   have hrs : ReachableState (algorithm1 n).init (algorithm1 n).step s :=
+-- --     reachableState_of_reachableWith _ _ hreach
+-- --   -- (algorithm1 n).init and .step are `algorithm1_init n` / `algorithm1_step n` by rfl,
+-- --   -- so a Stage-2 lemma stated with the latter applies directly, possibly after `dsimp [algorithm1]`.
+-- 
+-- -- DRAW PROBABILITIES available under rand_unif3. SCALAR sampler first, per-bit sampler below;
+-- -- both families are supported, so pick the pair matching your Stage-1 step function:
+-- lemma prob_rand_bits_of_unif3 (n : ℕ+) (p : ℝ≥0∞) (hp : p.toReal ∈ Set.Icc (0:ℝ) 1)
+--     (rand) (h : rand_unif3 μ rand) (t : ℕ) (x : Bitstring n) :
+--     μ {ω | rand_bits_of_rand2 n p (rand t ω) = x}
+--       = ENNReal.ofReal (∏ i : Fin n, if getBit x i then p.toReal else 1 - p.toReal)
+-- lemma prob_rand_bits_of_unif3_toReal (n : ℕ+) (p : ℝ≥0∞) (hp : p.toReal ∈ Set.Icc (0:ℝ) 1)
+--     (rand) (h : rand_unif3 μ rand) (t : ℕ) (x : Bitstring n) :
+--     (μ {ω | rand_bits_of_rand2 n p (rand t ω) = x}).toReal
+--       = ∏ i : Fin n, if getBit x i then p.toReal else 1 - p.toReal
+-- lemma prob_rand_bits_half_of_unif3 (n : ℕ+) (rand) (h : rand_unif3 μ rand) (t) (x : Bitstring n) :
+--     μ {ω | rand_bits_of_rand2 n (1/2) (rand t ω) = x} = punif_n n
+-- lemma prob_rand_bits_half_of_unif3_toReal (n : ℕ+) (rand) (h : rand_unif3 μ rand) (t) (x : Bitstring n) :
+--     (μ {ω | rand_bits_of_rand2 n (1/2) (rand t ω) = x}).toReal = (1/2:ℝ)^(n:ℕ)
+-- -- PER-BIT (state-dependent / learned) rate vector — the same three shapes. USE THESE when your
+-- -- step samples with `rand_bits_of_rand2_vec n (biasVecOf s) rand`:
+-- lemma prob_rand_bits_vec_of_unif3 (n : ℕ+) (ps : Fin n → ℝ≥0∞)
+--     (hps : ∀ i, (ps i).toReal ∈ Set.Icc (0:ℝ) 1)
+--     (rand) (h : rand_unif3 μ rand) (t : ℕ) (x : Bitstring n) :
+--     μ {ω | rand_bits_of_rand2_vec n ps (rand t ω) = x}
+--       = ENNReal.ofReal (∏ i : Fin n, if getBit x i then (ps i).toReal else 1 - (ps i).toReal)
+-- lemma prob_rand_bits_vec_of_unif3_toReal (n : ℕ+) (ps : Fin n → ℝ≥0∞)
+--     (hps : ∀ i, (ps i).toReal ∈ Set.Icc (0:ℝ) 1)
+--     (rand) (h : rand_unif3 μ rand) (t : ℕ) (x : Bitstring n) :
+--     (μ {ω | rand_bits_of_rand2_vec n ps (rand t ω) = x}).toReal
+--       = ∏ i : Fin n, if getBit x i then (ps i).toReal else 1 - (ps i).toReal
+-- lemma prod_rate_vec_nonneg (n : ℕ+) (cs : Fin n → ℝ) (hcs : ∀ i, cs i ∈ Set.Icc (0:ℝ) 1)
+--     (x : Bitstring n) : (0:ℝ) ≤ ∏ i : Fin n, (if getBit x i then cs i else 1 - cs i)
+-- -- The `hps` side condition is per-index `(ps i).toReal ∈ Set.Icc 0 1`. Both halves come from your
+-- -- Stage-2 clamp: the upper from the `bias_lt_one` ledger entry via `le_of_lt`, the lower from
+-- -- `ENNReal.toReal_nonneg` (free). Supply it as `fun i => ⟨ENNReal.toReal_nonneg, …⟩`.
+-- 
+-- -- THE ASSEMBLY THEOREM (Stage 10j calls this; you never unfold it):
+-- theorem runtime_bbalg_of_combinatorial_natural
+--   {X} [MeasurableSpace X] [TopologicalSpace X] [BorelSpace X] [MeasurableSingletonClass X]
+--   (fm : IsFiniteMeasure μ) (prob_meas : IsProbabilityMeasure μ)
+--   (rand : ℕ → Ω → (ℕ → Set.Icc (0:ℝ) 1))
+--   (hf : ∀ t, StronglyMeasurable (rand t))                    -- h_rand.1
+--   (hindep : iIndepFun (fun _ => borel (ℕ → Set.Icc (0:ℝ) 1)) rand μ)   -- h_rand.2.1
+--   (P : FunctionClass X) (i : P.Instances)
+--   (bbalg : BlackBoxAlgorithm X) (potential : Potential P bbalg)
+--   (ε p : ℝ) (eps_pos : 0 < ε) (p_pos : 0 < p)
+--   (Good Worsen BigWorsen Jump : bbalg.State → Set (ℕ → Set.Icc (0:ℝ) 1))
+--   (hGood      : MeasurableSet {q : bbalg.State × (ℕ → Set.Icc (0:ℝ) 1) | q.2 ∈ Good q.1})
+--   (hWorsen    : MeasurableSet {q : bbalg.State × (ℕ → Set.Icc (0:ℝ) 1) | q.2 ∈ Worsen q.1})
+--   (hBigWorsen : MeasurableSet {q : bbalg.State × (ℕ → Set.Icc (0:ℝ) 1) | q.2 ∈ BigWorsen q.1})
+--   (hJump      : MeasurableSet {q : bbalg.State × (ℕ → Set.Icc (0:ℝ) 1) | q.2 ∈ Jump q.1})
+--   (improves : ∀ s, ReachableWith (P.F i) bbalg s → 0 < potential.g i s → ∀ u ∈ Good s,
+--       potential.g i (bbalg.step (u, s, P.F i (bbalg.query s))) ≤ potential.g i s - ε)
+--   (worsens : ∀ s, ReachableWith (P.F i) bbalg s → 0 < potential.g i s → ∀ u,
+--       potential.g i s < potential.g i (bbalg.step (u, s, P.F i (bbalg.query s))) → u ∈ Worsen s)
+--   (bigworsens : ∀ s, ReachableWith (P.F i) bbalg s → 0 < potential.g i s → ∀ u,
+--       potential.g i s + ε < potential.g i (bbalg.step (u, s, P.F i (bbalg.query s))) → u ∈ BigWorsen s)
+--   (jumps : ∀ s, ReachableWith (P.F i) bbalg s → ∀ u ∈ Jump s,
+--       potential.g i (bbalg.step (u, s, P.F i (bbalg.query s))) = 0)
+--   (pj : ℝ) (pj_pos : 0 < pj) (pj_lt_one : pj < 1)
+--   (p_mass : ∀ t, ∀ s, 0 < potential.g i s → p ≤ (μ {ω | rand (t+1) ω ∈ Good s}).toReal)
+--   (q_mass : ∀ t, ∀ s, 0 < potential.g i s → (μ {ω | rand (t+1) ω ∈ Worsen s}).toReal ≤ p/2)
+--   (r_mass : ∀ t, ∀ s, 0 < potential.g i s → (μ {ω | rand (t+1) ω ∈ BigWorsen s}).toReal ≤ ε*(p/4))
+--   (jump_mass : ∀ t, ∀ s, pj ≤ (μ {ω | rand (t+1) ω ∈ Jump s}).toReal)
+--   : ∫ ω, ((runtime_bbalg_fun (P.F i) rand bbalg ω : ENNReal).toReal) ∂μ ≤ 4 / (ε*p)
+-- 
+-- -- FOUR FACTS ABOUT THAT SIGNATURE THAT DECIDE YOUR DESIGN (do not guess these):
+-- --  F1. ONE ε and ONE p serve ALL non-optimal states. `p_mass` demands `p ≤ μ(Good s)` for EVERY
+-- --      s with g s > 0, so p is the MINIMUM over states, not a typical value. Likewise ε is the
+-- --      WORST-CASE one-step drop. Designing for the average case fails here.
+-- --  F2. `jump_mass` has NO `0 < g s` guard — unlike p_mass/q_mass/r_mass. It must hold at EVERY
+-- --      state, optimal ones included. Choose `Jump s` so its PROBABILITY does not depend on s
+-- --      (e.g. "the draw that produces one fixed bitstring"); a Jump set whose mass varies with s
+-- --      makes this obligation false at the states where the mass is smallest.
+-- --  F3. `worsens`/`bigworsens` are CONTRAPOSITIVES: you must show that ANY draw which increases
+-- --      the potential lies in `Worsen s`. There are two ways to satisfy them, and BOTH are normal:
+-- --        • `Worsen s = ∅` — available exactly when the potential can never increase from a
+-- --          reachable non-optimal state. A selection rule that keeps the better of (new, stored)
+-- --          gives this, and the proof is one `absurd` line.
+-- --        • a NON-EMPTY `Worsen s` — a combinatorially described set containing every
+-- --          potential-increasing draw, discharged at the mass stage by `μ(Worsen s) ≤ p/2`.
+-- --      The second is the general case and is what a design that resamples freely, or that updates
+-- --      a learned model in a way that can regress, will need. The real content of the `≤ p/2` bound
+-- --      is that IMPROVING draws must be at least twice as likely as worsening ones — a property of
+-- --      the step rule, checked at Stage 10a. Note the asymmetry that makes this easier than it
+-- --      looks: `Worsen` may be any SUPERSET of the increasing draws, so a coarse, easily-described
+-- --      set with a computable mass is preferable to the exact one.
+-- --  F4. `Potential.ub` forces g ∈ [0,1]. A normalised potential drops by about 1/n per improving
+-- --      step, so ε1 ≈ 1/n — NOT 1. The bound is 4/(ε·p); with ε ≈ 1/n and p ≈ 1/n it is ≈ 4n².
+-- 
+-- -- MEASURABILITY OF A DRAW SET (Stage 10e). The obligation is measurability of a SUBSET of
+-- -- `State × draws`, not of a function, so `measurable_tuple` does not apply. Exactly three idioms
+-- -- cover every set shape this pipeline produces:
+-- --   (i) EMPTY set (a negative set Stage 10a determined to be empty):
+-- --         exact MeasurableSet.const False
+-- --   (ii) STATE-INDEPENDENT set cut out by `sampler draw = <constant bitstring>`:
+-- --         exact ((measurable_rand_bits_of_rand2 n p).comp measurable_snd)
+-- --           (measurableSet_singleton c)
+-- --       (`Measurable f` IS `∀ s, MeasurableSet s → MeasurableSet (f ⁻¹' s)`, and `f ⁻¹' {c}` is
+-- --        definitionally `{q | f q = c}` — so you APPLY the measurability fact to the singleton.
+-- --        `MeasurableSet {c}` is free: Bitstring n carries the ⊤ σ-algebra.)
+-- --   (iii) STATE-DEPENDENT set cut out by `sampler draw = <function of the state>`:
+-- --         exact measurableSet_eq_fun_of_countable <measurable in the draw> <measurable in the state>
+-- --       e.g. `measurableSet_eq_fun_of_countable ((measurable_rand_bits_of_rand2 n p).comp measurable_snd)
+-- --             ((measurable_from_top (f := fun s => targetOf s)).comp measurable_fst)`.
+-- --       `measurable_from_top` discharges any function OUT OF a Bitstring/finite type.
+-- -- Idiom (ii) is strictly cheaper than (iii); prefer a state-independent set wherever the design
+-- -- allows it (and F2 says the Jump set must be one anyway).
+
+
+
+
+
+
+
+
+/- @task
+Propose algorithm1 FREELY (any state/query/init/step). Then fill the design-lock form below as a
+single block comment. The pipeline checks the INTERNAL CONSISTENCY of YOUR OWN design — it does NOT
+check conformance to any reference algorithm, so you are free to pick any family.
+
+DESIGN SPACE — WHAT THE PIPELINE ACTUALLY REQUIRES.
+No algorithm family is preferred, and none is excluded a priori. Do not reach for a named algorithm;
+reach for a step rule that clears the obligations below. They are all properties of ONE application
+of your step. Write your QUERY MAP down first —
+    Q : (rand, state, f) ↦ algorithm1_query n (algorithm1_step n (rand, state, f))
+— write down D(state, f), the distribution of Q over a uniform seed, and check each item against it.
+Anything satisfying all of them is acceptable however unfamiliar; anything failing one is rejected at
+the stage named, so check NOW rather than after six stages of proof.
+
+  (O1) ONTO IN rand  [Stage 2, Completeness1]. For every reachable state, and some f, the map
+       rand ↦ Q(rand, state, f) must be SURJECTIVE onto Bitstring n: every target x must have a
+       seed, and you must be able to EXHIBIT it (that is what P3 asks for). Equivalently: D has
+       FULL SUPPORT — every bit must be able to come out either way from any reachable state.
+       A step that perturbs a bounded number of coordinates, or that draws only within a subset of
+       coordinates the state has selected, is not onto and fails here.
+  (O2) NON-DEGENERATE  [Stage 3, NonAbsorbing]. Two seeds must give two different queries at EVERY
+       reachable state — no state at which the step ignores rand.
+  (O3) NOT UNIFORM  [Stage 4]. D must differ from the unbiased draw at some reachable state.
+  (O4) FITNESS-DRIVEN  [Stage 5 and gate (d) below]. D must depend on a state component that the
+       step UPDATES from the observed fitness f. WHERE that dependence lives is entirely yours to
+       choose: in the parameters of the draw, in a point the draw perturbs, in a weighting the draw
+       is skewed by, in any other structure the state can carry.
+  (O5) THE DRIFT CONDITION  [Stages 9b, 10f–10i] — THE ONE THAT DECIDES WHETHER THE DESIGN IS WORTH
+       ANYTHING. There must exist a potential g ≥ 0, vanishing exactly at the optimum, and constants
+       ε, p, pj > 0 such that at EVERY reachable non-optimal state:
+         · a set of draws of probability ≥ p decreases g by at least ε;
+         · draws that increase g have probability ≤ p/2, and draws that increase it by more than ε
+           have probability ≤ ε·p/4;
+         · from EVERY reachable state, a set of draws of probability ≥ pj reaches g = 0 in ONE step.
+       The runtime this yields is 4/(ε·p), so ε·p IS THE DESIGN OBJECTIVE — every other item on this
+       list is a feasibility constraint. Random search has ε·p = 2⁻ⁿ. Your job is to choose a state
+       layout and update rule that makes ε·p large at the WORST reachable non-optimal state, not at
+       a typical one. No numbers are asked for here (they arrive at Stage 10a); you are asked to say
+       WHICH component, updated HOW, makes ε·p large, and where that argument is weakest.
+
+  ⚠ (O1) AND (O5)'s JUMP CLAUSE ARE RESTRICTIVE, AND DELIBERATELY SO: together they require that one
+  step can land anywhere, the optimum included, from any reachable state. This framework's runtime
+  theorem gets integrability of the hitting time from a positive one-step hitting probability, so a
+  design that RESOLVES the search space incrementally — narrowing to a subset of coordinates and
+  never drawing outside it — is rejected even when its true runtime is excellent. If your best idea
+  has that shape, do not discard the idea: keep the bookkeeping in the state and let it WEIGHT a
+  full-support draw instead of RESTRICTING it (e.g. coordinates the history has resolved get a bias
+  near 1 or near 0, unresolved ones stay near 1/2). The information structure survives, the support
+  stays full, and the jump probability stays positive.
+
+RELATIONSHIP TO algorithm0 — DESIGN BY REDESIGN, NOT FROM SCRATCH.
+Your design is the 1 generation in a chain. algorithm0 is the current best design, and the
+pipeline's entire purpose is to certify that yours beats it — Stage 10c asks for
+`(1 + δ) * (ε0 n * p0 n) < ε1 n * pGood1 n`, a comparison of PRODUCTS, with δ > 0 earned,
+not assumed. So this is not a blank page: START FROM algorithm0, DIAGNOSE WHERE ITS ε·p IS LOST,
+AND FIX IT by coming up with a new design.
+
+Make a novel algorithm different from established algorithms such as (1+1) EA and RLS: the fix should change a STRUCTURAL element — a new state component, a
+different query shape, or a different update rule at the weak state — not just retune an existing
+constant or clamp bound. Before you settle on a design, SKETCH AT LEAST ONE ALTERNATIVE that changes
+a DIFFERENT structural element than your first instinct (e.g. if your first idea keeps 0's exact
+state layout and only changes the update rule, sketch a second idea that instead changes the query
+shape or adds a component; if 0 samples via a per-bit bias vector, sketch one built on a
+reference-point + XOR composition, or vice versa). Pick whichever of the two you can argue clears
+O1–O5 — you are not required to use the more novel one if it is genuinely weaker, but you must have
+compared it against something other than a retuned copy of 0. It must still clear O1–O4, and at
+Stage 10a/10c the new ε·p must provably exceed the old one. Novelty that leaves ε·p unchanged, or
+that cannot be shown to exceed it, is worthless — the certificate compares products, not how
+different the design looks. Put your ambition in the drift story AND, where it earns its keep, in
+the state layout.
+
+Fill these FIRST — before the design-lock form below, because the answers determine it:
+  0's step rule, in one sentence:                                          ____
+  WHERE 0 LOSES ε·p — the reachable state or phase at which 0's probability of an improving
+     draw is worst, and why. THIS IS THE MOST IMPORTANT FIELD ON THIS FORM; everything else
+     follows from it:                                                         ____
+  THE CHANGE that raises ε·p at exactly that state:                   ____
+  WHAT YOU KEEP FROM 0, AND WHAT YOU REDESIGN — state components, query shape, update rule —
+     and for each piece kept unchanged, which of O1–O4 you inherit rather than re-argue: ____
+  EXPECTED EFFECT on ε·p, as an order of magnitude only (e.g. "2⁻ⁿ → 1/n at the worst state").
+     No closed form; Stage 10a fixes the constants:                           ____
+
+FIRST GENERATION. algorithm0 is random search: an unbiased 1/2 draw at every step, ε·p = 2⁻ⁿ.
+Its weakness is structural and total — the draw never reads the state, so the probability of an
+improving draw is 2⁻ⁿ at EVERY state, including states one bit from the optimum. The minimal fix is
+therefore whatever makes the draw depend on a state component the step updates from f. That is O4,
+and it is why O4 is a gate condition rather than a preference.
+
+LATER GENERATIONS. algorithm0 already clears O1–O5 and carries a certified ε·p, so its weakness
+is no longer structural but quantitative: locate the reachable state where its drift argument is
+weakest. The fix need not be a small patch — you may add a state component, change the query shape,
+or replace the update rule outright — as long as the result still clears O1–O5 and the new ε·p
+provably exceeds the old one at Stage 10c. Default to changing MORE THAN ONE of {state layout, query
+shape, update rule} unless you have a SPECIFIC reason the weak state you found needs only one —
+"it worked before" or "the rest is already correct" is not that reason. A rewrite that re-derives
+the SAME ε·p, or that cannot be shown to exceed it, achieves nothing: the certificate compares
+products, not how much code changed.
+
+⚠ WRITE THIS FORM FOR YOUR SUCCESSOR. The completed design-lock block below is what the 1
+generation receives as its description of algorithm0 — it is the only thing that crosses the
+generation boundary. In particular, the "what could make it FAIL" field of the DRIFT STORY is the
+field your successor will read as "WHERE 0 LOSES ε·p". State the weakness of your OWN design
+honestly and specifically there; a vague or self-congratulatory answer wastes the next generation.
+
+  STATE tuple + meaning of each component:                              ____
+     (Mark [LEARNED] every component that the step UPDATES from the observed fitness f AND that
+      D depends on — the components carrying O4. At least one is required.)
+  query expression (a function of the state):                           ____
+  init  expression:                                                     ____
+  step  expression for nextQuery (and the selection/update rule):       ____
+     (Use the POSITIVE guard `if isInitialised then …` — see C0.)
+  P1 non-injective query — a concrete witnessing pair of states:        ____
+  P2 not-random-search — why nextQuery ≠ rand_bits_of_rand2 n (1/2) rand: ____
+  P3 completeness1 (O1) — nextQuery as a function of rand; the seed bitstring S such that
+     rand := rand_of_bitstring n S drives nextQuery to an ARBITRARY target x; and the one-line
+     equational chain. S is the inverse image of x under your query map: S = x when the draw IS
+     the query, S = (the mask carrying your reference point to x) when the draw is composed with
+     an operator, and in general whatever your own inversion yields:      ____
+  P4 non-absorbing — for EVERY state and fitness f, two rands giving distinct next queries: ____
+  P5 adaptive — which fitness comparison changes the next state:        ____
+  DRIFT STORY (QUALITATIVE — see HARD ACCEPTANCE (d)):
+     NOTE ON SCOPE: no numbers here. The potential is designed at Stage 9a/9b and ε1 / pGood1 /
+     pj1 at Stage 10a, once the algorithm and the potential exist; a closed form quoted now would
+     fix constants against objects that do not.
+     what the potential should MEASURE (in words — any quantity that is ≥ 0, vanishes exactly
+        at the optimum, and that your [LEARNED] component can drive DOWN; e.g. "distance of
+        the current query from the optimum", "how concentrated the draw's mass is on the
+        optimum", "how much of the search space the history has ruled out". This enters
+        Stage 9a as a design constraint, not as a formula):                       ____
+     which STATE COMPONENT the potential should read (must be a [LEARNED] one):  ____
+     update statement — how that [LEARNED] component changes with f each step:    ____
+     drift story — why that update makes the next query more likely to improve the
+        potential than a uniform draw would, and roughly how much faster (an order
+        of magnitude such as "1/n per step instead of 2⁻ⁿ" is enough — no closed
+        form, no proof):                                                          ____
+     what could make it FAIL — the state or phase of the run where this argument is
+        weakest (the drift constants are worst-case over ALL reachable non-optimal
+        states, so Stage 10a will have to quantify exactly this case):            ____
+
+HARD ACCEPTANCE (mechanical — the gate enforces all of (a)–(d)):
+  (a) O1 holds and P3 exhibits the seed: the chain must reduce nextQuery to an ARBITRARY x;
+  (b) nextQuery is not rand_bits_of_rand2 n (1/2) rand or a relabelling;
+  (c) every field is non-empty and each witness typechecks as a Lean term;
+  (d) O4 holds and the DRIFT STORY block is complete. Check O4 STRUCTURALLY: trace nextQuery back
+      through the step to the state and confirm at least one [LEARNED] component lies on that
+      path. No constant is compared here.
+      If D is the SAME at every reachable state — a draw with no state input at all, or a step that
+      never reads f — the gate emits a BLOCKING WARNING: "fixed-distribution design — the per-step
+      improvement probability is Θ(2⁻ⁿ) at states near the optimum regardless of the potential
+      chosen later, so Stages 10f/10h are unlikely to be provable." The selector MAY still retain
+      such a candidate for diversity, but it is flagged high-risk.
+
+WHY (d) EXISTS: the Stage-10 series is the most expensive part of the pipeline to reach and discard,
+and O4 is the one part of O5 that is decidable now, before the potential (9b) and the constants
+(10a) exist. Gating on it is what stops a fixed-distribution design from consuming a whole run.
+
+IMPLEMENTATION STYLE REQUIREMENT:
+  algorithm1_step (and query/init) MUST be defined in TERM MODE — using `let`, `if … then … else`,
+  `fun`, explicit `match`, or direct constructors. Do NOT use tactics (`by simp_all`, `by aesop`,
+  `by decide`, `by exact`, etc.) to define these functions. A tactic-defined step function:
+    - has no concrete structure that later stages can unfold or case-split on;
+    - makes measurability (Stage 1c) essentially unprovable;
+    - makes completeness1 (Stage 2) and the drift proofs (Stages 10f–10i) rely on opaque automation.
+  Write the step function exactly as you would in any functional language: a chain of `let` bindings
+  and `if`/`match` expressions, returning the new state as a concrete tuple.
+
+GUARANTEEING completeness1 (O1) WITHOUT killing the drift (O5):
+  The API gives you two invertible primitives — `rand_bits_of_rand2 n p rand` (scalar bias) and
+  `rand_bits_of_rand2_vec n P rand` (per-bit bias) — each inverted by `rand_of_bitstring` provided
+  its bias stays < 1 (`rand_inverse_general'` / `rand_inverse_vec`). Two ways the adaptation can
+  enter; combine them or invent another:
+    · the DRAW ITSELF is adaptive — the bias is a state component the step updates from f. The
+      seed for target x is then x directly.
+    · the draw is COMPOSED with a state-dependent bijection — e.g. `xorBitstring ref (draw rand)`
+      for a reference point `ref` the step updates from f. The composition preserves full support,
+      so the seed for x is the mask carrying `ref` to x (`xor_bitstring_xxy` inverts it), and the
+      bias may then be a constant such as 1/n.
+
+  CRITICAL — a bias bound like "< 1" generally does NOT hold for an arbitrary, unconstrained
+  `state : Alg1State n` (e.g. one with bias i = 1, manually constructed — never produced by your
+  algorithm). That is fine: Stage 2 quantifies over REACHABLE states only
+  (`ReachableState (algorithm1_init n) (algorithm1_step n) state`, see the API above), so the
+  bound only needs to be an INVARIANT preserved by your update rule.
+  Two ways to make that bound cheap, in order of preference:
+    · Best — make the bias the step SAMPLES WITH a freshly CLAMPED value, e.g.
+      `min (99/100 : ENNReal) (max (1/100) (9 * current_p / 10 + target_p / 10))`. The bound is then
+      immediate from the clamp at the point of use, with no reachability argument at all
+      (Stage 2 CASE A).
+    · Otherwise — if the sampler reads a bias carried in from the previous state, the bound becomes
+      an invariant proved once by `induction hreach` (Stage 2 CASE B). Still clamp: the clamp makes
+      the induction's `next` case a one-line `norm_num` fact about the clamp itself, independent of
+      what the previous belief was, instead of forcing you to track the bound through every prior
+      step.
+  A constant bias needs neither — `1/n < 1` is `one_div_lt_one`.
+-/
+
+-- (no Lean declaration; design_rationale is consumed by the gate only)
+
+--- ASSISTANT ---
+```lean4
+/- DESIGN-LOCK FORM — generation 1 (algorithm1 = "PROBE-AND-SOLVE": learn the hidden graph from
+   cover/non-cover fitness thresholds, then query a minimum cover of the learned graph; every query
+   is a full-support per-bit-biased draw concentrated on a deterministic PLAN point).
+
+════════════════════════════════════════════════════════════════════════════════════════════
+PRELIMINARY FIELDS
+════════════════════════════════════════════════════════════════════════════════════════════
+0's step rule, in one sentence:
+  algorithm0 draws nextQuery := rand_bits_of_rand2 n (1/2) rand, unbiased and independent of the
+  state, and only keeps (bestSoFar, bestFitness) as bookkeeping that the draw never reads.
+
+WHERE 0 LOSES ε·p (most important field):
+  Everywhere, and structurally: D(state,f) is the uniform distribution at EVERY reachable state, so
+  the probability that the next query is an optimum is (#optima)·2⁻ⁿ ≥ 2⁻ⁿ regardless of how much
+  the run has learned — the fitness values it has seen (which reveal, for a probe x, whether x is a
+  cover) are discarded. In particular 0 never exploits that on THIS class a single query
+  `all-ones minus {a,b}` reveals whether {a,b} is an edge (F < -n ⇔ non-cover ⇔ edge), so with
+  ≈ k·n queries the whole hidden graph is known and the optimum is COMPUTABLE, no search needed.
+
+THE CHANGE that raises ε·p at exactly that state:
+  Add a [LEARNED] adjacency table adj : Fin n → Fin n → Bool and a plan counter t : ℕ. The step
+  records, from the observed fitness f of the probe `all-ones minus {a_t, b_t}`, the Bool
+  `if f < -n then true else false` into adj a_t b_t, and advances t. After K := n * bandwidthBound
+  probes the plan point becomes solvePoint adj := a cover of the learned graph of minimum onemax,
+  which is a minimum vertex cover of z (vc_optimality). nextQuery is a full-support per-bit draw
+  with bias n/(n+1) on the plan's 1-bits and 1/(n+1) on its 0-bits, so it EQUALS the plan with
+  probability (n/(n+1))^n ≥ 1/4 at EVERY state. A potential counting remaining plan steps then
+  drops by ≥ 1/(2K+2) with probability ≥ 1/4 at every non-optimal reachable state.
+
+WHAT YOU KEEP FROM 0, AND WHAT YOU REDESIGN:
+  KEPT: the black-box interface (query = state.1 = nextQuery), the fact that the draw IS the query
+  (so P3's seed is x itself, as for 0), and the invertible sampler family (rand_bits_of_rand2_vec,
+  inverted by rand_inverse_vec) — from this I inherit the SHAPE of O1 and O2 (a full-support
+  invertible draw), though the bias < 1 bound is re-argued for my bias vector (clamped by
+  construction: entries are exactly 1/(n+1) or n/(n+1), Stage 2 CASE A, no reachability needed).
+  REDESIGNED (all three): STATE LAYOUT — drop (isInitialised, bestSoFar, bestFitness); add
+  (t : ℕ, adj : Fin n → Fin n → Bool); QUERY SHAPE — per-bit biased draw around a deterministic
+  plan point instead of an unbiased draw; UPDATE RULE — a fitness-THRESHOLD test `f < -n`
+  recorded into a table, instead of a fitness COMPARISON with a stored best. O3 and O4 are new
+  and argued below, not inherited.
+
+EXPECTED EFFECT on ε·p (order of magnitude):
+  2⁻ⁿ (0, at every state)  →  Θ(1/(k·n)) at the WORST reachable non-optimal state (ε ≈ 1/(2kn),
+  p ≥ 1/4, uniform over states). Runtime 4/(ε·p) = O(k·n) queries — a fixed-parameter bound.
+
+════════════════════════════════════════════════════════════════════════════════════════════
+ALTERNATIVES CONSIDERED (a different structural element each)
+════════════════════════════════════════════════════════════════════════════════════════════
+ (A) Reference point + XOR: keep 0's (best, fbest), query := xorBitstring best (rand_bits_of_rand2 n
+     (1/n) rand), elitist selection ((1+1)-EA shape). REJECTED at O5: worst-case p is n^{-Θ(n)}.
+     Witness: k = 1 (a path 0—1—…—(n-1), n odd). best = complement of the maximal independent set
+     {0, 3, 5, 7, …, n-4, n-1} is a MINIMAL cover of size (n+1)/2 + 1, not minimum; the unique
+     maximum independent set is the even vertices, so the ONLY strictly improving move changes
+     Θ(n) bits (all of 3→2, 5→4, …). Any fitness-gap potential needs a strict improvement of best,
+     whose probability is n^{-Θ(n)} < 2⁻ⁿ there — WORSE than 0 at that state, so Stage 10c fails.
+ (B) PBIL-style learned bias vector ps : Fin n → ENNReal nudged toward better samples. REJECTED:
+     same local-optimum trap as (A) plus a non-empty Worsen set (the vector can regress), i.e.
+     strictly harder to certify than (A) with no gain at the worst state.
+ (C) PROBE-AND-SOLVE (chosen): the learned component is an INSTANCE MODEL (adj), the query is a
+     noisy copy of a deterministic plan. It is the only one of the three whose one-step improvement
+     probability is a CONSTANT at every reachable non-optimal state, which is exactly what F1 demands.
+
+════════════════════════════════════════════════════════════════════════════════════════════
+DESIGN-LOCK
+════════════════════════════════════════════════════════════════════════════════════════════
+STATE tuple + meaning of each component:
+  abbrev Alg1State (n : PNat) := Bitstring n × ℕ × (Fin n → Fin n → Bool)
+    -- (nextQuery, t, adj)
+    -- nextQuery : the query to be evaluated next (query reads it).
+    -- t   [LEARNED] : number of COMPLETED plan steps, 0 ≤ t ≤ K := n * bandwidthBound. It advances
+    --                only when the evaluated query equalled the plan point; it selects which pair
+    --                is probed next and when to switch to the solve phase, so D depends on it.
+    -- adj [LEARNED] : learned adjacency table; adj a b is set, from the observed fitness of the probe
+    --                for pair (a,b), to `if f < -n then true else false` (= "x is not a cover" =
+    --                "{a,b} is an edge"). Only entries with a < b ≤ a + bandwidthBound are ever
+    --                written; all others stay false. D depends on it through solvePoint.
+  Auxiliary (all TERM-MODE, no tactics):
+    def probeA (t : ℕ) : ℕ := t / bandwidthBound
+    def probeB (t : ℕ) : ℕ := t / bandwidthBound + 1 + t % bandwidthBound
+    def probePoint (n : PNat) (t : ℕ) : Bitstring n :=
+      bitstring_ofFn (fun i => if (i:ℕ) = probeA t then false else if (i:ℕ) = probeB t then false else true)
+      -- all-ones with vertices a_t, b_t removed (if b_t ≥ n only a_t is removed: a harmless no-op probe)
+    def coverAdj (n : PNat) (adj : Fin n → Fin n → Bool) (x : Bitstring n) : Prop :=
+      ∀ u v : Fin n, adj u v = true → getBit x u = true ∨ getBit x v = true
+    lemma solvePoint_exists (n) (adj) : ∃ x, coverAdj n adj x ∧ ∀ y, coverAdj n adj y → onemax x ≤ onemax y
+      -- (proved by tactics: Nat.find on the onemax value, witness all_ones_bitstring n; a lemma, not a definition)
+    noncomputable def solvePoint (n : PNat) (adj) : Bitstring n := Classical.choose (solvePoint_exists n adj)
+    noncomputable def plan (n : PNat) (t : ℕ) (adj) : Bitstring n :=
+      if t < n * bandwidthBound then probePoint n t else solvePoint n adj
+    def biasVec (n : PNat) (y : Bitstring n) : Fin n → ENNReal :=
+      fun i => if getBit y i then (n:ENNReal) / ((n:ENNReal) + 1) else (1:ENNReal) / ((n:ENNReal) + 1)
+
+query expression (a function of the state):
+  def algorithm1_query (n : PNat) (state : Alg1State n) : Bitstring n := state.1
+
+init expression:
+  def algorithm1_init (n : PNat) (rand : ℕ → Set.Icc (0:ℝ) 1) : Alg1State n :=
+    let adj0 : Fin n → Fin n → Bool := fun _ _ => false
+    (rand_bits_of_rand2_vec n (biasVec n (plan n 0 adj0)) rand, 0, adj0)
+
+step expression for nextQuery (and the selection/update rule):
+  def algorithm1_step (n : PNat) (p : (ℕ → Set.Icc (0:ℝ) 1) × Alg1State n × ℝ) : Alg1State n :=
+    let (rand, state, f) := p
+    let (q, t, adj) := state
+    let isEdge : Bool := if f < -(n:ℝ) then true else false          -- "q is NOT a cover"
+    let hit : Bool := if q = plan n t adj then true else false          -- did the draw follow the plan?
+    let t' : ℕ := if hit then (if t < n * bandwidthBound then t + 1 else t) else t
+    let adj' : Fin n → Fin n → Bool :=
+      if hit then
+        (if t < n * bandwidthBound then
+          (fun u v => if (u:ℕ) = probeA t then (if (v:ℕ) = probeB t then isEdge else adj u v) else adj u v)
+        else adj)
+      else adj
+    (rand_bits_of_rand2_vec n (biasVec n (plan n t' adj')) rand, t', adj')
+  -- Guards are atomic (one ℝ `<`, one Bitstring `=`, ℕ `<`, ℕ `=`), positive, no `¬`, no match.
+  -- No elitist best is kept: the "selection" is the deterministic plan advance; a query that
+  -- deviated from the plan (hit = false) changes nothing and the same plan point is re-drawn.
+  -- Measurability plan (Stage 1c): the map (hit, isEdge, t, adj) ↦ (t', adj') is a function OUT OF
+  -- the countable type Bool × Bool × ℕ × (Fin n → Fin n → Bool), closed by measurable_of_countable;
+  -- hit is Measurable.ite_eq_countable, isEdge is Measurable.ite_lt, the sampler leaf is
+  -- measurable_rand_bits_of_rand2_vec_joint with hf := (measurable_of_countable _).comp ….
+
+P1 non-injective query — a concrete witnessing pair of states:
+  s₁ := (all_ones_bitstring n, 0, fun _ _ => false)
+  s₂ := (all_ones_bitstring n, 1, fun _ _ => false)
+  algorithm1_query n s₁ = all_ones_bitstring n = algorithm1_query n s₂, and s₁ ≠ s₂ via
+  `ne_of_apply_ne (fun s => s.2.1) (by norm_num : (0:ℕ) ≠ 1)`.
+
+P2 not-random-search — why nextQuery ≠ rand_bits_of_rand2 n (1/2) rand:
+  nextQuery = rand_bits_of_rand2_vec n (biasVec n y) rand with every entry of biasVec n y equal to
+  1/(n+1) or n/(n+1); for 2 < n neither is 1/2 (one_div_succ_ne_half n h, and n/(n+1) = 1 - 1/(n+1)
+  ≠ 1/2 likewise). A rand with (rand i : ℝ) = 2/5 for all i gives all_ones under 1/2 but false at
+  every 0-bit of y under 1/(n+1) ≤ 1/4 < 2/5; at the initial state y = plan n 0 adj0 has a 0-bit
+  (vertex 0) when bandwidthBound > 0, and when bandwidthBound = 0, y = all_zeros so every bit differs.
+
+P3 completeness1 (O1):
+  nextQuery as a function of rand:  rand ↦ rand_bits_of_rand2_vec n (biasVec n (plan n t' adj')) rand,
+  with (t', adj') the deterministic functions of (state, f) above. The draw IS the query, so the
+  seed for an arbitrary target x is S := x, i.e. rand := rand_of_bitstring n x. Chain:
+    algorithm1_query n (algorithm1_step n (rand_of_bitstring n x, state, f))
+      = rand_bits_of_rand2_vec n (biasVec n (plan n t' adj')) (rand_of_bitstring n x)     -- unfold; simp only []
+      = x                                                                                 -- rand_inverse_vec n _ hlt x
+  where hlt : ∀ i, biasVec n (plan n t' adj') i < 1 holds for EVERY state (Stage 2 CASE A, no
+  reachability): each entry is (1:ENNReal)/(n+1) < 1 (one_div_succ_lt_one n) or
+  (n:ENNReal)/(n+1) < 1 (enn_real_ratio_lt_one (Nat.lt_succ_self n) after casting), split by
+  `split_ifs`.
+
+P4 non-absorbing — for EVERY state and fitness f, two rands giving distinct next queries:
+  rand₁ := rand_of_bitstring n (all_zeros_bitstring n), rand₂ := rand_of_bitstring n (all_ones_bitstring n).
+  By the P3 chain (bias < 1 at every state) the next queries are all_zeros_bitstring n and
+  all_ones_bitstring n respectively, distinct by all_ones_ne_all_zeros n. Holds at every state,
+  reachable or not.
+
+P5 adaptive — which fitness comparison changes the next state:
+  `f < -(n:ℝ)` (the cover/non-cover threshold, decide (F z x < -n) ⇔ x is not a cover). Its value
+  is written into adj (probeA t) (probeB t) whenever hit = true and t < K, and the next draw's bias
+  vector biasVec n (plan n t' adj') reads adj' through solvePoint (and t' through probePoint).
+
+DRIFT STORY (qualitative):
+  what the potential should MEASURE:
+    "how many plan steps remain before the plan point is a minimum cover, plus whether the current
+    query is off-plan", normalised to [0,1] and forced to 0 exactly when the current query is
+    fitness-maximal. Concretely (Stage 9a/9b will fix the form):
+      g z s := if is_optimal (query s) (F z) then 0
+               else (2 * (K - t) + (if q = plan n t adj then 0 else 1) + 1) / (2K + 2),   K := n * bandwidthBound.
+    It is ≥ 1/(2K+2) > 0 off the optimum, ≤ 1 (reachable states have t ≤ K), and takes the
+    intermediate values needed at Stage 9d (e.g. on problemWitness with k = 0: K = 0, g ∈ {0, 1/2, 1}).
+  which STATE COMPONENT the potential should read (must be [LEARNED]):
+    t (remaining plan steps K - t) and, through the on-plan indicator q = plan n t adj, adj.
+  update statement — how the [LEARNED] components change with f each step:
+    If the evaluated query q equalled plan n t adj and t < K: adj a_t b_t := (f < -n), t := t+1.
+    Otherwise (off-plan draw, or solve phase) nothing changes and the same plan point is re-drawn.
+    Every reachable state satisfies the invariant (proved by induction on ReachableWith, fitness pinned
+    to the true F z): t ≤ K, adj a b = z.val.G.Adj a b for every recorded pair (a < b ≤ a + k with
+    index a*k + (b-a-1) < t), and adj a b = false otherwise; with vc_no_edge_far this makes
+    coverAdj n adj x ↔ isCover n bandwidthBound z.val x at t = K, so solvePoint adj is a minimum
+    cover, hence fitness-maximal by vc_optimality.
+  drift story — why the next query is more likely to improve the potential than a uniform draw:
+    Good s := { u | rand_bits_of_rand2_vec n (biasVec n (plan n t' adj')) u = plan n t' adj' }, the
+    draws that FOLLOW the plan. Its mass is ∏ᵢ n/(n+1) = (n/(n+1))^n ≥ 1/4 at EVERY state
+    (prob_rand_bits_vec_of_unif3_toReal; (1+1/n)^n ≤ e < 3 < 4). On such a draw: if s was on-plan
+    with t < K, t rises by 1 and the indicator stays 0, so g drops by 2/(2K+2); if s was off-plan,
+    the indicator drops 1 → 0, so g drops by 1/(2K+2); an on-plan state with t = K is already
+    optimal (g = 0). So ε ≈ 1/(2K+2), p ≈ 1/4, i.e. ε·p = Θ(1/(k·n)) versus 2⁻ⁿ for 0 — and
+    g NEVER increases from a reachable non-optimal state (t is non-decreasing; when t does not move,
+    adj and the plan do not move and the indicator was already 1), so Worsen s = BigWorsen s = ∅
+    and the worsens/bigworsens obligations are one `absurd` each. Jump s := { u | draw = x⋆ } for a
+    fixed optimum x⋆ of z (exists by finiteness; e.g. solvePoint of the true adjacency); its mass is
+    ≥ (1/(n+1))^n =: pj > 0 at every state (bias entries lie in [1/(n+1), n/(n+1)]), and it lands
+    on g = 0 in one step since the new query is x⋆. Expected runtime ≤ 4/(ε·p) = 16·(2K+2)
+    = 32·bandwidthBound·n + 32 queries.
+  what could make it FAIL — where the argument is weakest (for my successor: this is "WHERE 1 LOSES ε·p"):
+    · ε is the small constant: the potential moves by only 1/(2K+2) per step because ONE pair is
+      learned per query. The bottleneck is the probing phase: K = n·k queries are spent even on
+      instances (e.g. the edgeless witness with large k) whose optimum is one query away, and when
+      k ≥ n most probes are no-op pairs with b_t ≥ n. A successor should raise ε by learning several
+      pairs per query (e.g. remove a whole independent set of pairs at once and use the onemax
+      arithmetic of F to decode), or by skipping pairs the bandwidth makes impossible, or by an
+      adaptive schedule that stops probing early when the learned graph already certifies optimality.
+    · p = 1/4 is lost to the full-support noise (1/(n+1) per bit) that O1/jump force; a bias closer
+      to 1 (e.g. 1 - 1/n²) raises p toward 1 but shrinks pj — pj does not enter 4/(ε·p), so that
+      trade is free in the bound but changes the ENNReal lemmas needed.
+    · The whole certificate rests on the correctness invariant of adj under ReachableWith (fitness
+      pinned to the true F z) and on solvePoint's optimality via vc_optimality/vc_isCover_iff/
+      vc_no_edge_far; a probe whose two removed vertices are the SAME (never happens here since
+      b_t ≥ a_t + 1) or an off-by-one in probeA/probeB would silently learn the wrong graph and make
+      the t = K state non-optimal with g > 0, breaking p_mass there. Stage 10a must quantify exactly
+      the off-plan state and the t = K state.
+-/
+```
+
+============================================================ DESIGN PROPOSAL
+```lean4
+/- DESIGN-LOCK FORM — generation 1 (algorithm1 = "PROBE-AND-SOLVE": learn the hidden graph from
+   cover/non-cover fitness thresholds, then query a minimum cover of the learned graph; every query
+   is a full-support per-bit-biased draw concentrated on a deterministic PLAN point).
+
+════════════════════════════════════════════════════════════════════════════════════════════
+PRELIMINARY FIELDS
+════════════════════════════════════════════════════════════════════════════════════════════
+0's step rule, in one sentence:
+  algorithm0 draws nextQuery := rand_bits_of_rand2 n (1/2) rand, unbiased and independent of the
+  state, and only keeps (bestSoFar, bestFitness) as bookkeeping that the draw never reads.
+
+WHERE 0 LOSES ε·p (most important field):
+  Everywhere, and structurally: D(state,f) is the uniform distribution at EVERY reachable state, so
+  the probability that the next query is an optimum is (#optima)·2⁻ⁿ ≥ 2⁻ⁿ regardless of how much
+  the run has learned — the fitness values it has seen (which reveal, for a probe x, whether x is a
+  cover) are discarded. In particular 0 never exploits that on THIS class a single query
+  `all-ones minus {a,b}` reveals whether {a,b} is an edge (F < -n ⇔ non-cover ⇔ edge), so with
+  ≈ k·n queries the whole hidden graph is known and the optimum is COMPUTABLE, no search needed.
+
+THE CHANGE that raises ε·p at exactly that state:
+  Add a [LEARNED] adjacency table adj : Fin n → Fin n → Bool and a plan counter t : ℕ. The step
+  records, from the observed fitness f of the probe `all-ones minus {a_t, b_t}`, the Bool
+  `if f < -n then true else false` into adj a_t b_t, and advances t. After K := n * bandwidthBound
+  probes the plan point becomes solvePoint adj := a cover of the learned graph of minimum onemax,
+  which is a minimum vertex cover of z (vc_optimality). nextQuery is a full-support per-bit draw
+  with bias n/(n+1) on the plan's 1-bits and 1/(n+1) on its 0-bits, so it EQUALS the plan with
+  probability (n/(n+1))^n ≥ 1/4 at EVERY state. A potential counting remaining plan steps then
+  drops by ≥ 1/(2K+2) with probability ≥ 1/4 at every non-optimal reachable state.
+
+WHAT YOU KEEP FROM 0, AND WHAT YOU REDESIGN:
+  KEPT: the black-box interface (query = state.1 = nextQuery), the fact that the draw IS the query
+  (so P3's seed is x itself, as for 0), and the invertible sampler family (rand_bits_of_rand2_vec,
+  inverted by rand_inverse_vec) — from this I inherit the SHAPE of O1 and O2 (a full-support
+  invertible draw), though the bias < 1 bound is re-argued for my bias vector (clamped by
+  construction: entries are exactly 1/(n+1) or n/(n+1), Stage 2 CASE A, no reachability needed).
+  REDESIGNED (all three): STATE LAYOUT — drop (isInitialised, bestSoFar, bestFitness); add
+  (t : ℕ, adj : Fin n → Fin n → Bool); QUERY SHAPE — per-bit biased draw around a deterministic
+  plan point instead of an unbiased draw; UPDATE RULE — a fitness-THRESHOLD test `f < -n`
+  recorded into a table, instead of a fitness COMPARISON with a stored best. O3 and O4 are new
+  and argued below, not inherited.
+
+EXPECTED EFFECT on ε·p (order of magnitude):
+  2⁻ⁿ (0, at every state)  →  Θ(1/(k·n)) at the WORST reachable non-optimal state (ε ≈ 1/(2kn),
+  p ≥ 1/4, uniform over states). Runtime 4/(ε·p) = O(k·n) queries — a fixed-parameter bound.
+
+════════════════════════════════════════════════════════════════════════════════════════════
+ALTERNATIVES CONSIDERED (a different structural element each)
+════════════════════════════════════════════════════════════════════════════════════════════
+ (A) Reference point + XOR: keep 0's (best, fbest), query := xorBitstring best (rand_bits_of_rand2 n
+     (1/n) rand), elitist selection ((1+1)-EA shape). REJECTED at O5: worst-case p is n^{-Θ(n)}.
+     Witness: k = 1 (a path 0—1—…—(n-1), n odd). best = complement of the maximal independent set
+     {0, 3, 5, 7, …, n-4, n-1} is a MINIMAL cover of size (n+1)/2 + 1, not minimum; the unique
+     maximum independent set is the even vertices, so the ONLY strictly improving move changes
+     Θ(n) bits (all of 3→2, 5→4, …). Any fitness-gap potential needs a strict improvement of best,
+     whose probability is n^{-Θ(n)} < 2⁻ⁿ there — WORSE than 0 at that state, so Stage 10c fails.
+ (B) PBIL-style learned bias vector ps : Fin n → ENNReal nudged toward better samples. REJECTED:
+     same local-optimum trap as (A) plus a non-empty Worsen set (the vector can regress), i.e.
+     strictly harder to certify than (A) with no gain at the worst state.
+ (C) PROBE-AND-SOLVE (chosen): the learned component is an INSTANCE MODEL (adj), the query is a
+     noisy copy of a deterministic plan. It is the only one of the three whose one-step improvement
+     probability is a CONSTANT at every reachable non-optimal state, which is exactly what F1 demands.
+
+════════════════════════════════════════════════════════════════════════════════════════════
+DESIGN-LOCK
+════════════════════════════════════════════════════════════════════════════════════════════
+STATE tuple + meaning of each component:
+  abbrev Alg1State (n : PNat) := Bitstring n × ℕ × (Fin n → Fin n → Bool)
+    -- (nextQuery, t, adj)
+    -- nextQuery : the query to be evaluated next (query reads it).
+    -- t   [LEARNED] : number of COMPLETED plan steps, 0 ≤ t ≤ K := n * bandwidthBound. It advances
+    --                only when the evaluated query equalled the plan point; it selects which pair
+    --                is probed next and when to switch to the solve phase, so D depends on it.
+    -- adj [LEARNED] : learned adjacency table; adj a b is set, from the observed fitness of the probe
+    --                for pair (a,b), to `if f < -n then true else false` (= "x is not a cover" =
+    --                "{a,b} is an edge"). Only entries with a < b ≤ a + bandwidthBound are ever
+    --                written; all others stay false. D depends on it through solvePoint.
+  Auxiliary (all TERM-MODE, no tactics):
+    def probeA (t : ℕ) : ℕ := t / bandwidthBound
+    def probeB (t : ℕ) : ℕ := t / bandwidthBound + 1 + t % bandwidthBound
+    def probePoint (n : PNat) (t : ℕ) : Bitstring n :=
+      bitstring_ofFn (fun i => if (i:ℕ) = probeA t then false else if (i:ℕ) = probeB t then false else true)
+      -- all-ones with vertices a_t, b_t removed (if b_t ≥ n only a_t is removed: a harmless no-op probe)
+    def coverAdj (n : PNat) (adj : Fin n → Fin n → Bool) (x : Bitstring n) : Prop :=
+      ∀ u v : Fin n, adj u v = true → getBit x u = true ∨ getBit x v = true
+    lemma solvePoint_exists (n) (adj) : ∃ x, coverAdj n adj x ∧ ∀ y, coverAdj n adj y → onemax x ≤ onemax y
+      -- (proved by tactics: Nat.find on the onemax value, witness all_ones_bitstring n; a lemma, not a definition)
+    noncomputable def solvePoint (n : PNat) (adj) : Bitstring n := Classical.choose (solvePoint_exists n adj)
+    noncomputable def plan (n : PNat) (t : ℕ) (adj) : Bitstring n :=
+      if t < n * bandwidthBound then probePoint n t else solvePoint n adj
+    def biasVec (n : PNat) (y : Bitstring n) : Fin n → ENNReal :=
+      fun i => if getBit y i then (n:ENNReal) / ((n:ENNReal) + 1) else (1:ENNReal) / ((n:ENNReal) + 1)
+
+query expression (a function of the state):
+  def algorithm1_query (n : PNat) (state : Alg1State n) : Bitstring n := state.1
+
+init expression:
+  def algorithm1_init (n : PNat) (rand : ℕ → Set.Icc (0:ℝ) 1) : Alg1State n :=
+    let adj0 : Fin n → Fin n → Bool := fun _ _ => false
+    (rand_bits_of_rand2_vec n (biasVec n (plan n 0 adj0)) rand, 0, adj0)
+
+step expression for nextQuery (and the selection/update rule):
+  def algorithm1_step (n : PNat) (p : (ℕ → Set.Icc (0:ℝ) 1) × Alg1State n × ℝ) : Alg1State n :=
+    let (rand, state, f) := p
+    let (q, t, adj) := state
+    let isEdge : Bool := if f < -(n:ℝ) then true else false          -- "q is NOT a cover"
+    let hit : Bool := if q = plan n t adj then true else false          -- did the draw follow the plan?
+    let t' : ℕ := if hit then (if t < n * bandwidthBound then t + 1 else t) else t
+    let adj' : Fin n → Fin n → Bool :=
+      if hit then
+        (if t < n * bandwidthBound then
+          (fun u v => if (u:ℕ) = probeA t then (if (v:ℕ) = probeB t then isEdge else adj u v) else adj u v)
+        else adj)
+      else adj
+    (rand_bits_of_rand2_vec n (biasVec n (plan n t' adj')) rand, t', adj')
+  -- Guards are atomic (one ℝ `<`, one Bitstring `=`, ℕ `<`, ℕ `=`), positive, no `¬`, no match.
+  -- No elitist best is kept: the "selection" is the deterministic plan advance; a query that
+  -- deviated from the plan (hit = false) changes nothing and the same plan point is re-drawn.
+  -- Measurability plan (Stage 1c): the map (hit, isEdge, t, adj) ↦ (t', adj') is a function OUT OF
+  -- the countable type Bool × Bool × ℕ × (Fin n → Fin n → Bool), closed by measurable_of_countable;
+  -- hit is Measurable.ite_eq_countable, isEdge is Measurable.ite_lt, the sampler leaf is
+  -- measurable_rand_bits_of_rand2_vec_joint with hf := (measurable_of_countable _).comp ….
+
+P1 non-injective query — a concrete witnessing pair of states:
+  s₁ := (all_ones_bitstring n, 0, fun _ _ => false)
+  s₂ := (all_ones_bitstring n, 1, fun _ _ => false)
+  algorithm1_query n s₁ = all_ones_bitstring n = algorithm1_query n s₂, and s₁ ≠ s₂ via
+  `ne_of_apply_ne (fun s => s.2.1) (by norm_num : (0:ℕ) ≠ 1)`.
+
+P2 not-random-search — why nextQuery ≠ rand_bits_of_rand2 n (1/2) rand:
+  nextQuery = rand_bits_of_rand2_vec n (biasVec n y) rand with every entry of biasVec n y equal to
+  1/(n+1) or n/(n+1); for 2 < n neither is 1/2 (one_div_succ_ne_half n h, and n/(n+1) = 1 - 1/(n+1)
+  ≠ 1/2 likewise). A rand with (rand i : ℝ) = 2/5 for all i gives all_ones under 1/2 but false at
+  every 0-bit of y under 1/(n+1) ≤ 1/4 < 2/5; at the initial state y = plan n 0 adj0 has a 0-bit
+  (vertex 0) when bandwidthBound > 0, and when bandwidthBound = 0, y = all_zeros so every bit differs.
+
+P3 completeness1 (O1):
+  nextQuery as a function of rand:  rand ↦ rand_bits_of_rand2_vec n (biasVec n (plan n t' adj')) rand,
+  with (t', adj') the deterministic functions of (state, f) above. The draw IS the query, so the
+  seed for an arbitrary target x is S := x, i.e. rand := rand_of_bitstring n x. Chain:
+    algorithm1_query n (algorithm1_step n (rand_of_bitstring n x, state, f))
+      = rand_bits_of_rand2_vec n (biasVec n (plan n t' adj')) (rand_of_bitstring n x)     -- unfold; simp only []
+      = x                                                                                 -- rand_inverse_vec n _ hlt x
+  where hlt : ∀ i, biasVec n (plan n t' adj') i < 1 holds for EVERY state (Stage 2 CASE A, no
+  reachability): each entry is (1:ENNReal)/(n+1) < 1 (one_div_succ_lt_one n) or
+  (n:ENNReal)/(n+1) < 1 (enn_real_ratio_lt_one (Nat.lt_succ_self n) after casting), split by
+  `split_ifs`.
+
+P4 non-absorbing — for EVERY state and fitness f, two rands giving distinct next queries:
+  rand₁ := rand_of_bitstring n (all_zeros_bitstring n), rand₂ := rand_of_bitstring n (all_ones_bitstring n).
+  By the P3 chain (bias < 1 at every state) the next queries are all_zeros_bitstring n and
+  all_ones_bitstring n respectively, distinct by all_ones_ne_all_zeros n. Holds at every state,
+  reachable or not.
+
+P5 adaptive — which fitness comparison changes the next state:
+  `f < -(n:ℝ)` (the cover/non-cover threshold, decide (F z x < -n) ⇔ x is not a cover). Its value
+  is written into adj (probeA t) (probeB t) whenever hit = true and t < K, and the next draw's bias
+  vector biasVec n (plan n t' adj') reads adj' through solvePoint (and t' through probePoint).
+
+DRIFT STORY (qualitative):
+  what the potential should MEASURE:
+    "how many plan steps remain before the plan point is a minimum cover, plus whether the current
+    query is off-plan", normalised to [0,1] and forced to 0 exactly when the current query is
+    fitness-maximal. Concretely (Stage 9a/9b will fix the form):
+      g z s := if is_optimal (query s) (F z) then 0
+               else (2 * (K - t) + (if q = plan n t adj then 0 else 1) + 1) / (2K + 2),   K := n * bandwidthBound.
+    It is ≥ 1/(2K+2) > 0 off the optimum, ≤ 1 (reachable states have t ≤ K), and takes the
+    intermediate values needed at Stage 9d (e.g. on problemWitness with k = 0: K = 0, g ∈ {0, 1/2, 1}).
+  which STATE COMPONENT the potential should read (must be [LEARNED]):
+    t (remaining plan steps K - t) and, through the on-plan indicator q = plan n t adj, adj.
+  update statement — how the [LEARNED] components change with f each step:
+    If the evaluated query q equalled plan n t adj and t < K: adj a_t b_t := (f < -n), t := t+1.
+    Otherwise (off-plan draw, or solve phase) nothing changes and the same plan point is re-drawn.
+    Every reachable state satisfies the invariant (proved by induction on ReachableWith, fitness pinned
+    to the true F z): t ≤ K, adj a b = z.val.G.Adj a b for every recorded pair (a < b ≤ a + k with
+    index a*k + (b-a-1) < t), and adj a b = false otherwise; with vc_no_edge_far this makes
+    coverAdj n adj x ↔ isCover n bandwidthBound z.val x at t = K, so solvePoint adj is a minimum
+    cover, hence fitness-maximal by vc_optimality.
+  drift story — why the next query is more likely to improve the potential than a uniform draw:
+    Good s := { u | rand_bits_of_rand2_vec n (biasVec n (plan n t' adj')) u = plan n t' adj' }, the
+    draws that FOLLOW the plan. Its mass is ∏ᵢ n/(n+1) = (n/(n+1))^n ≥ 1/4 at EVERY state
+    (prob_rand_bits_vec_of_unif3_toReal; (1+1/n)^n ≤ e < 3 < 4). On such a draw: if s was on-plan
+    with t < K, t rises by 1 and the indicator stays 0, so g drops by 2/(2K+2); if s was off-plan,
+    the indicator drops 1 → 0, so g drops by 1/(2K+2); an on-plan state with t = K is already
+    optimal (g = 0). So ε ≈ 1/(2K+2), p ≈ 1/4, i.e. ε·p = Θ(1/(k·n)) versus 2⁻ⁿ for 0 — and
+    g NEVER increases from a reachable non-optimal state (t is non-decreasing; when t does not move,
+    adj and the plan do not move and the indicator was already 1), so Worsen s = BigWorsen s = ∅
+    and the worsens/bigworsens obligations are one `absurd` each. Jump s := { u | draw = x⋆ } for a
+    fixed optimum x⋆ of z (exists by finiteness; e.g. solvePoint of the true adjacency); its mass is
+    ≥ (1/(n+1))^n =: pj > 0 at every state (bias entries lie in [1/(n+1), n/(n+1)]), and it lands
+    on g = 0 in one step since the new query is x⋆. Expected runtime ≤ 4/(ε·p) = 16·(2K+2)
+    = 32·bandwidthBound·n + 32 queries.
+  what could make it FAIL — where the argument is weakest (for my successor: this is "WHERE 1 LOSES ε·p"):
+    · ε is the small constant: the potential moves by only 1/(2K+2) per step because ONE pair is
+      learned per query. The bottleneck is the probing phase: K = n·k queries are spent even on
+      instances (e.g. the edgeless witness with large k) whose optimum is one query away, and when
+      k ≥ n most probes are no-op pairs with b_t ≥ n. A successor should raise ε by learning several
+      pairs per query (e.g. remove a whole independent set of pairs at once and use the onemax
+      arithmetic of F to decode), or by skipping pairs the bandwidth makes impossible, or by an
+      adaptive schedule that stops probing early when the learned graph already certifies optimality.
+    · p = 1/4 is lost to the full-support noise (1/(n+1) per bit) that O1/jump force; a bias closer
+      to 1 (e.g. 1 - 1/n²) raises p toward 1 but shrinks pj — pj does not enter 4/(ε·p), so that
+      trade is free in the bound but changes the ENNReal lemmas needed.
+    · The whole certificate rests on the correctness invariant of adj under ReachableWith (fitness
+      pinned to the true F z) and on solvePoint's optimality via vc_optimality/vc_isCover_iff/
+      vc_no_edge_far; a probe whose two removed vertices are the SAME (never happens here since
+      b_t ≥ a_t + 1) or an off-by-one in probeA/probeB would silently learn the wrong graph and make
+      the t = K state non-optimal with g > 0, breaking p_mass there. Stage 10a must quantify exactly
+      the off-plan state and the t = K state.
+-/
+```

@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "checker": "lake",
+  "generated_at": "2026-12-10T15:50:13.048143+00:00",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "counts": {
+    "VERIFIED": 1,
+    "EXPECTED_INCOMPLETE": 0,
+    "FAILED": 0
+  },
+  "matches_expectations": true,
+  "all_verified": true,
+  "require_verified": true,
+  "ok": true,
+  "operational_errors": [],
+  "results": [
+    {
+      "file": "runs/11_BandwidthVC_flat_fitness_Fable51/final.lean",
+      "library": "legacy",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "algorithm1_adaptiveness",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 50.3,
+      "sha256": "8190fee248ade7ce662ce42417266536fc4615c5c5b1837d56d9f31723341d00",
+      "reasons": []
+    }
+  ],
+  "selected_artifacts": 1
+}

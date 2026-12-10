@@ -1,0 +1,31 @@
+{
+  "command": [
+    ".venv/bin/python",
+    "scripts/check_runs.py",
+    "--generations",
+    "--report",
+    "current.json",
+    "runs/02_LeadingOnes_Opus55",
+    "runs/03_LeadingOnes_e-1_lemma_Opus55",
+    "runs/04_Jumpk_Opus55",
+    "runs/05_Jumpk_e-1_lemma_Opus55",
+    "runs/07_WellCoveredVC_Fable51",
+    "runs/08_WellCoveredVC_anonymised_card_Fable51",
+    "runs/09_WellCoveredVC_anonymised_card_Opus55",
+    "runs/12_BandwidthVC_Fable51",
+    "runs/13_BandwidthVC_Fable51_second_session",
+    "runs/14_BandwidthVC_Opus55",
+    "runs/15_SubmodularMin_integer_valued_Opus55",
+    "runs/16_CycleUncover_Fable51_zeroshot",
+    "runs/17_CycleUncover_Sonnet",
+    "runs/18_BandwidthVC_Fable51_zeroshot",
+    "runs/19_OneMax_GoedelProverV2_Gemma4_run1",
+    "runs/20_OneMax_GoedelProverV2_Gemma4_run2",
+    "runs/21_OneMax_GoedelProverV2_Gemma4_run3"
+  ],
+  "working_directory": "independent current-library copy of the release source snapshot",
+  "source_snapshot": "source-snapshot.json",
+  "started_at": "2026-12-10T15:42:16+00:00",
+  "start_time_source": "Observed using ps lstart while the checker process was running.",
+  "path_note": "The Python interpreter came from the release checkout; checker paths and output destinations are normalized for publication."
+}

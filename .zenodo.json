@@ -1,0 +1,30 @@
+{
+  "title": "AlgLeaner: a staged pipeline for designing optimisation algorithms with machine-checked runtime bounds",
+  "upload_type": "software",
+  "description": "AlgLeaner is a staged pipeline in which a language model designs a black-box optimisation algorithm for a problem stated in Lean and proves a bound on its expected runtime with drift analysis. Contains the Python driver, the Lean library (black-box optimisation framework, runtime definition and drift theorems), pipeline files and problem cards, saved Lean outputs for all 21 runs in the main results table of Agentic Algorithm Design: LLMs that Propose, Formalise, and Prove Runtime Bounds for Evolutionary Algorithms in Lean (27 final files including earlier generations), and one complete discovery trace. Appendix-only runs are not included in this collection.",
+  "creators": [
+    {
+      "name": "Lehre, Per Kristian",
+      "affiliation": "School of Computer Science, University of Birmingham, UK"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "AlgLeaner",
+    "Lean 4",
+    "algorithm design",
+    "runtime analysis",
+    "drift analysis",
+    "evolutionary algorithms",
+    "large language models",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "arXiv:2610.35595",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-preprint"
+    }
+  ],
+  "version": "0.1.0"
+}

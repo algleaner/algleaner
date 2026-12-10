@@ -1,0 +1,10 @@
+[start_kimina_server] Starting kimina-lean-server (project: /home/runner/app/lean, port: 8100, max_repls: 1)...
+[start_kimina_server] Started with PID 22, logging to /home/runner/app/logs/kimina-server-8100.log
+[start_kimina_server] Healthy after 3s.
+[start_kimina_server] kimina-lean-server ready at http://localhost:8100 (PID 22).
+[start_kimina_server] Note: the *first* proof check against any new import header is slow
+  (cold Mathlib elaboration, ~1-3 min); subsequent checks reusing that header are near-instant.
+VERIFIED: runs/04_Jumpk_Opus55/final.lean (29.5 s)
+  algorithm1_runtime: propext, Classical.choice, Quot.sound
+Summary: 1 VERIFIED, 0 EXPECTED_INCOMPLETE, 0 FAILED.
+[smoke_test] OK: every selected artefact is VERIFIED.

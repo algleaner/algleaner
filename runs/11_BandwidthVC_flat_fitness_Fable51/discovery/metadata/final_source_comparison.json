@@ -1,0 +1,14 @@
+{
+  "original": "snapshots/original_consolidated.lean",
+  "released": "../final.lean",
+  "release_sha256": "8190fee248ade7ce662ce42417266536fc4615c5c5b1837d56d9f31723341d00",
+  "same_import_sequence": true,
+  "same_remaining_nonblank_lines_after_comment_redactions": true,
+  "changes": [
+    "imports moved to the top",
+    "blank lines adjusted",
+    "two job identifiers in comments anonymised"
+  ],
+  "pre_header_release_sha256": "b6161b0dab909aa8ce7076800367f20ac8c9f62345bc14f3ba7e8c8270885563",
+  "release_header_note": "A copyright/licence comment header was added on 2026-12-10; the recorded Lean code below it is unchanged. See verification/source-notices.json at the repository root."
+}

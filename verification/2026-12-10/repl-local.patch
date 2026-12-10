@@ -1,0 +1,12 @@
+diff --git a/REPL/Main.lean b/REPL/Main.lean
+index 47d6065..a186fcd 100644
+--- a/REPL/Main.lean
++++ b/REPL/Main.lean
+@@ -319,6 +319,7 @@ where loop : M IO Unit := do
+   | .pickleProofSnapshot r => return toJson (← pickleProofSnapshot r)
+   | .unpickleProofSnapshot r => return toJson (← unpickleProofSnapshot r)
+   IO.println "" -- easier to parse the output if there are blank lines
++  (← IO.getStdout).flush
+   loop
+ 
+ /-- Main executable function, run as `lake exe repl`. -/

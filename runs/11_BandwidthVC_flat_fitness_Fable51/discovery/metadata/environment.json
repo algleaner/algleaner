@@ -1,0 +1,22 @@
+{
+  "os": "macOS-15.0-arm64-arm-64bit-Mach-O",
+  "python": "CPython 3.14.5",
+  "startedAt": "2026-09-13T12:03:15.654630Z",
+  "args": [
+    "--backend",
+    "human",
+    "--lean-timeout",
+    "900",
+    "--pipeline",
+    "<WORKSPACE>/leanec4/Leanec4/problems/pipeline_optimisation.lean",
+    "--problem",
+    "bandwidth_vertex_cover"
+  ],
+  "codePath": "test_interactively.py",
+  "git": {
+    "remote": "<EMAIL>:pklehre/goedelec.git",
+    "commit": "7af78fde6291dbc70370d1e8811a2c154f0a455c"
+  },
+  "cpu_count": 10,
+  "cpu_count_logical": 10
+}

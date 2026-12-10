@@ -1,0 +1,67 @@
+{
+  "run_name": "gallant-dragon-822",
+  "problem": "OneMax",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "generation": 1,
+  "stages": 28,
+  "status": "completed and independently verified",
+  "original_run_date": "2026-12-01",
+  "original_stop_reason": "Network/API connection failure",
+  "resumed_at": "2026-12-10T17:16:53+00:00",
+  "completed_at": "2026-12-10T17:25:43+00:00",
+  "resumed_stages": [
+    "DriftSetMass",
+    "JumpMass",
+    "RuntimeBound"
+  ],
+  "checkpoint_sha256": "d2e66aa4e29607c03c4a2abc44a47f9a5bc6e9478864a9f5be407d265c2f9b95",
+  "embedded_pipeline_sha256": "45128a222aa9785b28d0d508d9b67f2c2770ae24c937c1c0ded347bedc60a463",
+  "effective_release_pipeline_sha256": "108563965cc30d40e3674923b3ad1e89daf226bc80d666bda0c4ae5082b83e68",
+  "pipeline_equivalence": "The embedded pipeline is byte-for-byte identical to the current release pipeline with the OneMax card applied, after removing the added three-line release copyright/licence header.",
+  "accepted_prefix_rechecked_before_resuming": true,
+  "accepted_prefix_sha256": "5d61ed59bf4dcbf5e83240759dec96a68ad4bca95c3fe074dce8fffff2827c41",
+  "accepted_prefix_verification_seconds": 109.0363387921825,
+  "accepted_prefix_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "original_generated_source_sha256": "40e9fddc50d227f5eef764a23694ad7ad60b4ba68b974c3c186e63cc547c2ac0",
+  "release_source_sha256": "cf7b6082cb2f724361a31a49810ec42182f394c169ef6f4a93d5d1aaf8280cb9",
+  "source_header_added": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+  "phases": [
+    {
+      "phase": "original",
+      "calls": 38,
+      "failed_cli_calls": 5,
+      "estimated_cost_usd": 24.8141826,
+      "output_tokens": 708466,
+      "seconds_in_cli_calls": 6265.18,
+      "original_usage_sha256": "0d03ffbb6db2b00619532109ddf334a9274d9289317c951134dc5715c7fc4fa3"
+    },
+    {
+      "phase": "resumed",
+      "calls": 3,
+      "failed_cli_calls": 0,
+      "estimated_cost_usd": 2.0246345999999997,
+      "output_tokens": 18222,
+      "seconds_in_cli_calls": 138.52,
+      "original_usage_sha256": "63a9792d4f0312fd86ab94e90f367865af5bfd965cf6c0faa7466f30d20f4a18"
+    }
+  ],
+  "total_cli_calls": 41,
+  "total_estimated_cost_usd": 26.838817199999998,
+  "total_output_tokens": 726688,
+  "cost_note": "CLI list-price estimates, not a bill. Other stopped release-debugging trials on December 10 reported approximately $10.88 and are excluded from this completed trial.",
+  "environment": "Native macOS arm64 with the release Lean project; model authentication through the Claude subscription. This was a resumed trial, separate from the clean Docker build and tests.",
+  "resume_parameters": {
+    "MAX_GENERATIONS": 1,
+    "MAX_COST_USD": 26,
+    "MAX_LEAN_WORKERS": 1,
+    "PREWARM_COUNT": 1,
+    "LEAN_SERVER_PORT": 8128,
+    "WANDB_MODE": "offline",
+    "checkpoint_period_minutes": 5
+  }
+}

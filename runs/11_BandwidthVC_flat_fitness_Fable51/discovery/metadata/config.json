@@ -1,0 +1,21 @@
+{
+  "backend": "human",
+  "leanec4_rev": "f717e85cbe219239fb4e137e2d16e8426c5fe91c",
+  "llm_do_sample": true,
+  "llm_model": "HumanInputBackend()",
+  "llm_repetition_penalty": 1,
+  "llm_temperature": 1,
+  "llm_top_p": 0.95,
+  "luby_unit": 200,
+  "max_generations": 1,
+  "max_model_len": 1000000000,
+  "max_sampling_tokens": 24000,
+  "num_samples": 1,
+  "openai_base_url": "http://localhost:8000/v1",
+  "pipeline": "<WORKSPACE>/leanec4/Leanec4/problems/pipeline_optimisation.lean",
+  "problem": "bandwidth_vertex_cover",
+  "prose": false,
+  "select_best": false,
+  "sequential_informal": false,
+  "stall_limit": 100
+}

@@ -1,0 +1,62 @@
+diff --git a/server/split.py b/server/split.py
+index 3fd19b6..543f6d5 100644
+--- a/server/split.py
++++ b/server/split.py
+@@ -13,9 +13,20 @@ def split_snippet(code: str) -> SplitSnippet:
+     Splits a code snippet into a header (imports) and body.
+ 
+     - Header: all lines at the top that are 'import ...' or blank before the first non-import line.
+-      If any import starts with 'import Mathlib', include a single 'import Mathlib' at the top of the header.
+-      Other imports follow in their original order, without duplicates.
++      Imports are de-duplicated and kept in their original order.
++      If the snippet contains a BARE 'import Mathlib', it is hoisted to the top of the header
++      (it subsumes every Mathlib submodule import, so those are dropped).
+     - Body: the rest of the code starting from the first non-import/non-blank line.
++
++    NOTE (local patch): this function used to rewrite ANY 'import Mathlib.Foo.Bar'
++    into a single blanket 'import Mathlib'. That is not import-equivalent: blanket Mathlib
++    brings in modules the snippet never asked for, and their instances can OUTRANK the
++    project's own. Concretely, `import Mathlib` pulls in Mathlib.Topology.List, whose
++    `instance (n : ℕ) : TopologicalSpace (Vector α n)` wins over the metric topology that
++    Leanec4.Mutation puts on `Bitstring n = Vector Bool n`; `PseudoMetrizableSpace` and
++    `BorelSpace` on any state type built from Bitstring then fail to synthesize, even though
++    `lake env lean` on the very same file succeeds. Keeping the snippet's own imports makes
++    the served environment match a plain `lake env lean` build.
+     """
+     lines = code.splitlines()
+ 
+@@ -30,20 +41,26 @@ def split_snippet(code: str) -> SplitSnippet:
+ 
+     # Process imports in header
+     import_lines = [line for line in header_lines if line.startswith("import ")]
++    has_blanket_mathlib = any(
++        line == "import Mathlib" or line.startswith("import Mathlib ")
++        for line in import_lines
++    )
++
+     imports: list[str] = []
+     seen: set[str] = set()
+-    has_mathlib = False
+     for line in import_lines:
+-        if line.startswith("import Mathlib"):
+-            has_mathlib = True
+-        else:
+-            if line not in seen:
+-                seen.add(line)
+-                imports.append(line)
++        if line == "import Mathlib" or line.startswith("import Mathlib "):
++            continue
++        if has_blanket_mathlib and line.startswith("import Mathlib."):
++            # subsumed by the blanket import
++            continue
++        if line not in seen:
++            seen.add(line)
++            imports.append(line)
+ 
+     # Build final header
+     result_header: list[str] = []
+-    if has_mathlib:
++    if has_blanket_mathlib:
+         result_header.append("import Mathlib")
+     result_header.extend(imports)
+ 

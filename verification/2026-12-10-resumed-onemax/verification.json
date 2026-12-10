@@ -1,0 +1,76 @@
+{
+  "schema_version": 1,
+  "checker": "lake; named theorems and all kernel-safe local declarations",
+  "generated_at": "2026-12-10T17:28:57.865034+00:00",
+  "allowed_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "counts": {
+    "VERIFIED": 1,
+    "EXPECTED_INCOMPLETE": 0,
+    "FAILED": 0
+  },
+  "matches_expectations": true,
+  "all_verified": true,
+  "require_verified": true,
+  "ok": true,
+  "operational_errors": [],
+  "results": [
+    {
+      "file": "verification/2026-12-10-resumed-onemax/final.lean",
+      "library": "current",
+      "status": "VERIFIED",
+      "runtime_proof_expected": "proved",
+      "checks": [
+        {
+          "theorem": "algorithm1_runtime",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "algorithm1_adaptiveness",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        },
+        {
+          "theorem": "drift1_beats_drift0",
+          "expected": "proved",
+          "presence": "present",
+          "axioms": [
+            "propext",
+            "Classical.choice",
+            "Quot.sound"
+          ]
+        }
+      ],
+      "sorry_warnings": 0,
+      "time_s": 113.8,
+      "sha256": "cf7b6082cb2f724361a31a49810ec42182f394c169ef6f4a93d5d1aaf8280cb9",
+      "reasons": []
+    }
+  ],
+  "started_at": "2026-12-10T17:27:04.044972+00:00",
+  "lean_exit_code": 0,
+  "local_declaration_axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "verification_policy_sha256": "996bb3b83e45a9ce9900022f65e28985c08b8fbc7f2e5d412cfd0c123e5ccbc8",
+  "generated_source_sha256": "40e9fddc50d227f5eef764a23694ad7ad60b4ba68b974c3c186e63cc547c2ac0",
+  "release_source_sha256": "cf7b6082cb2f724361a31a49810ec42182f394c169ef6f4a93d5d1aaf8280cb9",
+  "added_source_header": "-- Copyright 2023-2026 Per Kristian Lehre (AlgLeaner contributions)\n-- SPDX-License-Identifier: Apache-2.0\n\n",
+  "scope": "One completed generation resumed from the December 1 checkpoint; independent final check, separate from the Docker validation and the paper collection."
+}

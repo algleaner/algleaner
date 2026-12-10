@@ -1,0 +1,51 @@
+test_failed_exit_cannot_be_accepted_even_with_complete_reports (test_live_verification.CardCheckTests.test_failed_exit_cannot_be_accepted_even_with_complete_reports) ... /home/runner/app/.venv/lib/python3.13/site-packages/wandb/analytics/opentelemetry/opentelemetry_proxy.py:14: DeprecationWarning: The opentelemetry._logs module is deprecated since version 1.46.0 and will be removed in a future release. Use opentelemetry.logs instead.
+  from opentelemetry._logs import SeverityNumber
+ok
+test_axioms_and_sorries_fail_even_without_warnings (test_live_verification.LiveResponseTests.test_axioms_and_sorries_fail_even_without_warnings) ... ok
+test_compile_error_overrides_success_probe (test_live_verification.LiveResponseTests.test_compile_error_overrides_success_probe) ... ok
+test_empty_or_malformed_responses_fail_closed (test_live_verification.LiveResponseTests.test_empty_or_malformed_responses_fail_closed) ... ok
+test_missing_duplicate_and_wrong_markers_fail (test_live_verification.LiveResponseTests.test_missing_duplicate_and_wrong_markers_fail) ... ok
+test_scheduler_adds_fresh_probe_and_rejects_duplicate_results (test_live_verification.LiveResponseTests.test_scheduler_adds_fresh_probe_and_rejects_duplicate_results) ... ok
+test_valid_response_with_standard_axioms (test_live_verification.LiveResponseTests.test_valid_response_with_standard_axioms) ... ok
+test_admitted_proof_and_swallowed_probe_are_rejected (test_live_verification.RealLiveLeanTests.test_admitted_proof_and_swallowed_probe_are_rejected) ... ok
+test_complete_theorem_and_definitions_pass (test_live_verification.RealLiveLeanTests.test_complete_theorem_and_definitions_pass) ... ok
+test_lean_compiler_helpers_are_not_proof_axioms (test_live_verification.RealLiveLeanTests.test_lean_compiler_helpers_are_not_proof_axioms) ... ok
+test_unsafe_implementation_cannot_supply_a_proof (test_live_verification.RealLiveLeanTests.test_unsafe_implementation_cannot_supply_a_proof) ... ok
+test_used_and_unused_axioms_are_rejected (test_live_verification.RealLiveLeanTests.test_used_and_unused_axioms_are_rejected) ... ok
+test_interrupted_driver_cleans_up_its_child (test_owned_process.OwnedProcessTests.test_interrupted_driver_cleans_up_its_child) ... ok
+test_stopping_one_run_leaves_identical_other_run_alive (test_owned_process.OwnedProcessTests.test_stopping_one_run_leaves_identical_other_run_alive) ... ok
+test_wrong_token_or_changed_identity_never_kills_process (test_owned_process.OwnedProcessTests.test_wrong_token_or_changed_identity_never_kills_process) ... ok
+test_malformed_or_empty_success_response_fails (test_verification.KiminaTests.test_malformed_or_empty_success_response_fails) ... ok
+test_server_uses_the_same_proof_policy (test_verification.KiminaTests.test_server_uses_the_same_proof_policy) ... ok
+test_every_saved_final_file_is_manifested_once (test_verification.ManifestTests.test_every_saved_final_file_is_manifested_once) ... ok
+test_explicit_theorem_cannot_override_a_paper_expectation (test_verification.ManifestTests.test_explicit_theorem_cannot_override_a_paper_expectation) ... ok
+test_multi_generation_selection_includes_the_final_generation_once (test_verification.ManifestTests.test_multi_generation_selection_includes_the_final_generation_once) ... ok
+test_original_library_restored_after_interrupt (test_verification.ManifestTests.test_original_library_restored_after_interrupt) ... ok
+test_unknown_directory_is_not_silently_skipped (test_verification.ManifestTests.test_unknown_directory_is_not_silently_skipped) ... ok
+test_unlisted_file_requires_explicit_theorem (test_verification.ManifestTests.test_unlisted_file_requires_explicit_theorem) ... ok
+test_compilation_or_transport_error_overrides_good_axioms (test_verification.ProofPolicyTests.test_compilation_or_transport_error_overrides_good_axioms) ... ok
+test_compiling_sorry_is_not_verified (test_verification.ProofPolicyTests.test_compiling_sorry_is_not_verified) ... ok
+test_completed_proof_requires_presence_and_approved_axioms (test_verification.ProofPolicyTests.test_completed_proof_requires_presence_and_approved_axioms) ... ok
+test_custom_axiom_is_rejected (test_verification.ProofPolicyTests.test_custom_axiom_is_rejected) ... ok
+test_duplicate_axiom_report_fails (test_verification.ProofPolicyTests.test_duplicate_axiom_report_fails) ... ok
+test_empty_or_truncated_response_fails (test_verification.ProofPolicyTests.test_empty_or_truncated_response_fails) ... ok
+test_empty_report_and_failed_restoration_cannot_pass (test_verification.ProofPolicyTests.test_empty_report_and_failed_restoration_cannot_pass) ... ok
+test_expected_absence_must_be_observed (test_verification.ProofPolicyTests.test_expected_absence_must_be_observed) ... ok
+test_expected_admission_requires_sorry_and_the_proved_comparison (test_verification.ProofPolicyTests.test_expected_admission_requires_sorry_and_the_proved_comparison) ... ok
+test_expected_partial_output_is_not_a_verified_proof (test_verification.ProofPolicyTests.test_expected_partial_output_is_not_a_verified_proof) ... ok
+test_extra_admissions_are_not_hidden_by_one_expected_sorry (test_verification.ProofPolicyTests.test_extra_admissions_are_not_hidden_by_one_expected_sorry) ... ok
+test_imported_sorry_without_a_local_warning_is_rejected (test_verification.ProofPolicyTests.test_imported_sorry_without_a_local_warning_is_rejected) ... ok
+test_missing_axiom_report_fails (test_verification.ProofPolicyTests.test_missing_axiom_report_fails) ... ok
+test_missing_theorem_is_not_a_successful_empty_check (test_verification.ProofPolicyTests.test_missing_theorem_is_not_a_successful_empty_check) ... ok
+test_proof_using_no_axioms_is_accepted (test_verification.ProofPolicyTests.test_proof_using_no_axioms_is_accepted) ... ok
+test_real_admission_is_labelled_expected_incomplete (test_verification.RealLeanTests.test_real_admission_is_labelled_expected_incomplete) ... ok
+test_real_custom_axiom_compiles_but_fails_verification (test_verification.RealLeanTests.test_real_custom_axiom_compiles_but_fails_verification) ... ok
+test_real_kernel_proof (test_verification.RealLeanTests.test_real_kernel_proof) ... ok
+test_real_missing_runtime_fails_even_when_other_theorems_compile (test_verification.RealLeanTests.test_real_missing_runtime_fails_even_when_other_theorems_compile) ... ok
+test_real_partial_file_matches_only_an_incomplete_expectation (test_verification.RealLeanTests.test_real_partial_file_matches_only_an_incomplete_expectation) ... ok
+test_real_sorry_compiles_but_fails_verification (test_verification.RealLeanTests.test_real_sorry_compiles_but_fails_verification) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 33.012s
+
+OK

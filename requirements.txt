@@ -1,0 +1,13 @@
+# Pipeline driver (pipeline/run_pipeline.py). Tested with Python 3.13 and
+# wandb 0.31.0 and rich 15.0.0.
+# kimina-client is installed from the kimina-lean-server checkout by scripts/setup_kimina.sh.
+wandb==0.31.0
+rich==15.0.0
+# Optional, only for the corresponding BACKEND / --backend:
+#   headless                  no Python package; needs the Claude Code CLI (`claude`) on PATH
+#   headless-cli              (headless-lib; also `npm install -g @roberttlange/headless`)
+#   anthropic                 (anthropic)
+#   openai, httpx             (openai / vllm, informal model via --informal-base-url)
+#   transformers, torch       (huggingface)
+#   mlx-lm                    (mlx, Apple silicon)
+#   psutil                    (memory monitor; skipped if missing)

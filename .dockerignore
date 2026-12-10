@@ -1,0 +1,39 @@
+# Version control, local environments and build output: all are rebuilt inside the image.
+.git
+.venv
+venv*
+**/__pycache__
+**/*.pyc
+lean/.lake
+lean/tmp
+lean/.library_version
+third_party/kimina-lean-server
+
+# Run outputs and local settings
+checkpoints
+results
+logs
+wandb
+out
+pipeline/prompt_logs
+pipeline/results
+pipeline/checkpoints
+pipeline/logs
+pipeline/wandb
+pipeline/final_pipeline_output.lean
+final_pipeline_output.lean
+prompt_logs
+config.env
+**/config.env
+**/.env
+**/*.log
+
+# Blog build output
+docs/_site
+docs/.jekyll-cache
+
+**/.DS_Store
+
+# Local PDF exports; not part of the release image.
+/README.pdf
+/all-markdown-files.pdf

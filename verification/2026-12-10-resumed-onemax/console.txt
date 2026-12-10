@@ -1,0 +1,471 @@
+warning: REPL: repository '././.lake/packages/REPL' has local changes
+final-check.lean:1489:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1490:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1499:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1507:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1517:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1520:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1529:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1530:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1535:4: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1535:31: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1541:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1544:43: warning: unused variable `n_gt_two`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:1570:15: warning: unused variable `i`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:1573:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1574:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1585:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1586:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1595:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1596:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1599:43: warning: unused variable `n_gt_two`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:1631:17: warning: unused variable `i`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:1634:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1635:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1646:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1647:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1656:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1657:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1691:47: warning: unused variable `n_gt_two`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:1724:13: warning: unused variable `i`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:1722:11: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1723:11: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1725:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1733:42: warning: unused variable `n_gt_two`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:1767:17: warning: unused variable `i`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:1768:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1769:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1770:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1774:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1777:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1792:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1793:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1806:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1807:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1831:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1832:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1835:49: warning: unused variable `n_gt_two`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:1849:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1854:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1859:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1860:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1865:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1870:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1871:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1878:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1879:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1885:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1895:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1896:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1897:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:1898:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2115:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2137:7: warning: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:2128:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2129:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2130:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2135:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2136:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2147:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2191:9: warning: unused variable `hq`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:2186:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2199:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2202:42: warning: unused variable `hn`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:2232:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2235:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2256:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2260:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2264:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2266:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2269:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2280:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2285:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2301:36: warning: unused variable `n_gt_two`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:2475:29: warning: unused variable `n_gt_two`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:2476:7: warning: unused variable `hn`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:2480:33: warning: unused variable `n_gt_two`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:2481:7: warning: unused variable `hn`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:2485:29: warning: unused variable `n_gt_two`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:2486:7: warning: unused variable `hn`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:2490:29: warning: unused variable `n_gt_two`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:2524:7: warning: unused variable `hN`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:2521:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2522:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2534:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2536:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2537:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2538:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2539:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2540:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2541:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2542:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2543:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2544:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2557:37: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2588:38: warning: unused variable `z`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:2589:5: warning: unused variable `s`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:2591:41: warning: unused variable `z`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:2592:5: warning: unused variable `s`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:2625:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2631:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2640:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2641:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2649:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2650:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2651:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2652:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2654:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2674:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2675:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2683:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2684:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2690:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2691:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2694:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2700:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2701:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2707:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2708:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2716:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2722:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2731:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2732:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2737:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2738:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2739:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2740:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2742:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2759:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2760:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2768:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2769:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2775:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2776:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2779:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2782:33: warning: unused variable `n_gt_two`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:2789:7: warning: unused variable `hden`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:2971:9: warning: unused variable `hbub`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:2816:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2845:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2846:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2858:14: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2859:14: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2860:14: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2869:14: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2870:14: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2871:14: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2883:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2884:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2886:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2910:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2911:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2919:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2920:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2926:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2927:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2981:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:2990:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3003:34: warning: unused variable `n_gt_two`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:3035:14: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3036:14: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3048:16: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3049:16: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3050:16: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3059:16: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3060:16: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3061:16: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3072:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3073:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3075:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3121:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3166:14: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3167:14: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3179:16: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3180:16: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3181:16: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3190:16: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3191:16: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3192:16: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3203:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3204:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3206:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3252:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3266:30: warning: unused variable `n_gt_two`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:3287:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3288:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3296:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3297:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3303:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3304:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3310:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3311:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3327:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3338:29: warning: unused variable `n_gt_two`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:3374:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3375:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3388:10: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3400:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3436:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3469:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3470:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3471:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3487:14: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3494:16: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3498:14: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3521:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3522:12: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3531:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3541:44: warning: unused variable `h_rand`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:3549:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3553:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3554:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3555:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3560:44: warning: unused variable `h_rand`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:3568:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3572:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3573:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3574:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3580:29: warning: unused variable `n_gt_two`
+note: this linter can be disabled with `set_option linter.unusedVariables false`
+final-check.lean:3614:8: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3655:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3659:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+final-check.lean:3692:6: warning: this tactic is never executed
+note: this linter can be disabled with `set_option linter.unreachableTactic false`
+ALGLEANER_CHECK_e4d39f3f61d57449783ebe6288869c48_0:present
+'algorithm1_runtime' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALGLEANER_CHECK_e4d39f3f61d57449783ebe6288869c48_1:present
+'algorithm1_adaptiveness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALGLEANER_CHECK_e4d39f3f61d57449783ebe6288869c48_2:present
+'drift1_beats_drift0' depends on axioms: [propext, Classical.choice, Quot.sound]
+ALGLEANER_LIVE_05a01c51deabb68119117a7d8c9da433:axioms:[propext, Classical.choice, Quot.sound]
+ALGLEANER_LIVE_05a01c51deabb68119117a7d8c9da433:complete
