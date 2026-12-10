@@ -25,6 +25,11 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/algleaner/algleaner/releases/tag/v0.1.0">v0.1.0 release</a> ·
+  <a href="https://doi.org/10.5281/zenodo.25065830">Software DOI: 10.5281/zenodo.25065830</a>
+</p>
+
+<p align="center">
   <a href="#quickstart">Quickstart</a> ·
   <a href="#an-example-cycleuncover">Example</a> ·
   <a href="#how-it-works">How it works</a> ·
@@ -683,6 +688,10 @@ Dockerfile, CITATION.cff, LICENSE, NOTICE
 * **Few repetitions.** Runs are expensive, so most configurations in the paper were run once.
 
 ## Citation
+
+Please cite the paper for the method and results. The archived software release is
+[AlgLeaner v0.1.0](https://github.com/algleaner/algleaner/releases/tag/v0.1.0),
+DOI [10.5281/zenodo.25065830](https://doi.org/10.5281/zenodo.25065830).
 
 ```bibtex
 @article{lehre2026agentic,

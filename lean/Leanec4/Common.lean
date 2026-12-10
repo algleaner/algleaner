@@ -50,30 +50,6 @@ open ENNReal PMF Nat Finset Filter
 noncomputable section
 open Classical
 
-/- Attempt at defining an explicit sample space suitable for evolutionary algorithms.
-def UnitInterval : Type := Set.Icc (0 : ℝ) (1 : ℝ)
-
-abbrev sampleSpace : Type := ℕ → ℕ → UnitInterval
-instance : MeasurableSpace UnitInterval := by
-  dsimp[UnitInterval]
-  exact Subtype.instMeasurableSpace
-instance : MeasurableSpace (ℕ → UnitInterval) := by exact MeasurableSpace.pi
-instance : MeasurableSpace sampleSpace := by
-  dsimp[sampleSpace]
-  exact MeasurableSpace.pi
-
-
-noncomputable def baseMeasure : Measure UnitInterval := (volume : Measure ℝ).comap Subtype.val
-instance : IsProbabilityMeasure baseMeasure := by
-  dsimp[baseMeasure]
-  sorry
-
-noncomputable def seqMeasure : Measure (ℕ → UnitInterval) := infinitePi (fun _ => baseMeasure)
-noncomputable def seq2Measure : Measure sampleSpace := Measure.infinitePi (fun _ => seqMeasure)
-variable { Ω : sampleSpace }
-noncomputable def sampleMeasure : Measure sampleType :=
-
--/
 variable {α : Type*} [MeasurableSpace α] [MeasurableSingletonClass α]
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 variable {Ω : Type u_1}
@@ -1330,17 +1306,6 @@ lemma runtime_bound_from_truncated
     apply Measurable.comp (measurable_discrete _) (h_meas N)
 
 
-
-/-
-have pos_jump_to_opt : ∃ p : ENNReal, 0 < p.toReal ∧ p.toReal < 1 ∧
-    (∀ t, condexp (G t) μ ({ω | (fun t ω => x t ω) (t + 1) ω ≠ all_ones_bitstring ↑n}.indicator 1) ≤ᶠ[ae μ] fun a => 1-p.toReal) := by sorry
-
-  have hitting_time_integrable : Integrable ((fun (a : Ω) =>  ↑(hitting (fun t ω => potential1 (x t ω)) non_positive 0 N a)) : Ω → ℝ) μ := by
-    rcases pos_jump_to_opt with ⟨p, p_pos, p_lt_one, pos_jump_to_opt'⟩
-    apply integrable_generic_runtime fm prob_meas n hm x x_adapt onemax potential1 valid_pot ?h p p_pos p_lt_one pos_jump_to_opt'
-    exact fun x a => onemax_all_ones_is_optimal n x a
-
--/
 
 lemma algorithm_opt_prob_rev
   (fm : IsFiniteMeasure μ)

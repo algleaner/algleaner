@@ -26,6 +26,8 @@ keywords:
 repository-code: "https://github.com/algleaner/algleaner"
 url: "https://algleaner.github.io/"
 version: "0.1.0"
+date-released: "2026-12-10"
+doi: "10.5281/zenodo.25065830"
 preferred-citation:
   type: article
   title: "Agentic Algorithm Design: LLMs that Propose, Formalise, and Prove Runtime Bounds for Evolutionary Algorithms in Lean"
