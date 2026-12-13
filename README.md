@@ -18,7 +18,6 @@
 <p align="center">
   <a href="https://arxiv.org/abs/2610.35595"><img src="docs/assets/badges/arxiv.svg" alt="arXiv: 2610.35595" height="20"></a>
   <a href="https://www.youtube.com/watch?v=dSW4s8LgRRw"><img src="docs/assets/badges/video.svg" alt="Video: YouTube" height="20"></a>
-  <a href="docs/index.md"><img src="docs/assets/badges/project-page.svg" alt="Project page" height="20"></a>
   <a href="LICENSE"><img src="docs/assets/badges/licence.svg" alt="Licence: Apache 2.0" height="20"></a>
   <a href="https://lean-lang.org"><img src="docs/assets/badges/lean.svg" alt="Lean: 4.9.0-rc1" height="20"></a>
   <a href="https://www.python.org"><img src="docs/assets/badges/python.svg" alt="Python: 3.10+" height="20"></a>
@@ -97,8 +96,7 @@ This repository contains the code, the Lean library and the results of the paper
 > Per Kristian Lehre. *Agentic Algorithm Design: LLMs that Propose, Formalise, and Prove Runtime
 > Bounds for Evolutionary Algorithms in Lean.* [arXiv:2610.35595](https://arxiv.org/abs/2610.35595), 2026.
 
-[`docs/index.md`](docs/index.md) is an introduction for a general audience, with pictures. The
-name combines *alg*orithm, *Lean* and *learner*.
+The name combines *alg*orithm, *Lean* and *learner*.
 
 ## Quickstart
 
